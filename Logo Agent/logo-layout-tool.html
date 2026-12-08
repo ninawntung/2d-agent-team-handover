@@ -469,6 +469,8 @@ aside>.tool-menu,#logoPick .tool-menu{padding:0}
 
 <script>
 "use strict";
+/* Interface language when this browser has no saved choice: "en" = English, "zh" = 中文 (Traditional Chinese, Hong Kong). The 中文 / English button in the top bar overrides it per browser. */
+const UI_LANG_DEFAULT = "zh";
 /* ---------------- constants & state ---------------- */
 const PT_PER_MM = 72 / 25.4;
 const PRESETS = {
@@ -2498,11 +2500,11 @@ function studioWorkspace() {
   const hand = $('#btnSelectAll').closest('section'); hand.classList.add('toolbar-group', 'hand-tools'); hand.setAttribute('aria-label', 'Hand editing'); hand.querySelector('h2')?.remove();
   toolbar.replaceChildren(group($('#zoom'), $('#btnGrid'), $('#btnGridMm')), sep(), group($('#btnRefresh')), gap, hand);
   // Status tone: green dot when saved/connected, amber when something needs attention.
-  const status = $('#status'), tone = () => { const t = status.textContent; status.classList.toggle('is-warn', /fail|conflict|interrupt|could not|error|unavailable/i.test(t)); status.classList.toggle('is-ok', !status.classList.contains('is-warn') && /^(saved|connected|settings (loaded|downloaded))/i.test(t)); };
+  const status = $('#status'), tone = () => { const t = window.LogoI18n ? LogoI18n.source(status) : status.textContent; status.classList.toggle('is-warn', /fail|conflict|interrupt|could not|error|unavailable/i.test(t)); status.classList.toggle('is-ok', !status.classList.contains('is-warn') && /^(saved|connected|settings (loaded|downloaded))/i.test(t)); };
   new MutationObserver(tone).observe(status, { childList: true, characterData: true, subtree: true }); tone();
   // Properties: Reference image first, then Page setup, Position (move the whole layout), Spacing, Headings, Advanced.
   const accordion = (label, ...nodes) => { const d = document.createElement('details'); d.className = 'tool-menu'; const s = document.createElement('summary'); s.textContent = label; d.append(s, ...nodes); return d; };
-  const menuNamed = label => [...inspector.querySelectorAll(':scope > details.tool-menu')].find(d => d.querySelector('summary').textContent === label);
+  const menuNamed = label => [...inspector.querySelectorAll(':scope > details.tool-menu')].find(d => (window.LogoI18n ? LogoI18n.source(d.querySelector('summary')) : d.querySelector('summary').textContent) === label);
   const pos = document.createElement('section');
   pos.innerHTML = '<div class="row"><label>Move all up / down</label><input type="number" id="offY" step="any" aria-label="Move all logos up or down"> <span class="u"></span></div><div class="row"><label></label><button type="button" id="offReset">Re-centre</button></div><div class="hint">Or turn on <b>Move all</b> above the canvas and drag up or down. Logos stay centred left to right.</div>';
   menuNamed('Page setup').after(accordion('Position', pos));
@@ -2637,6 +2639,295 @@ studioWorkspace();
   undo.innerHTML=icon('M6 4 3 7l3 3M3.5 7H10a3 3 0 0 1 0 6H8');undo.setAttribute('aria-label','Undo');undo.title='Undo (Ctrl+Z)';
   redo.innerHTML=icon('M10 4l3 3-3 3M12.5 7H6a3 3 0 0 0 0 6h2');redo.setAttribute('aria-label','Redo');redo.title='Redo (Ctrl+Shift+Z or Ctrl+Y)';
   bar.append(undo,redo);if(!wrap.children.length)wrap.remove();document.querySelector('header .file-menu').before(bar);
+})();
+</script>
+<script>
+// 中文 / English interface (8 Dec 2026). Display text only: ids, data attributes, settings, layout,
+// exported SVG, the live-service API and undo history are unchanged. User data (category, logo,
+// group and file names) is never translated.
+(()=>{
+  const STORE = "logoLayout:uiLang";
+  const ZH = {
+    // Top bar
+    "Logo Layout Tool — group scaling": "標誌排版工具", "Logo Layout Tool": "標誌排版工具", "Logo Layout": "標誌排版",
+    "Open folder": "開啟資料夾", "Choose folder…": "選擇資料夾…", "Choose folder (one-off)…": "選擇資料夾（一次性）…", "Reconnect folder": "重新連接資料夾",
+    "No folder loaded": "未載入資料夾", "Settings": "設定", "Save settings": "儲存設定", "Download settings": "下載設定", "Load settings": "載入設定",
+    "Help": "說明", "How to use Logo Layout": "如何使用標誌排版", "Export SVG": "匯出 SVG",
+    "Undo": "復原", "Redo": "重做", "Undo (Ctrl+Z)": "復原（Ctrl+Z）", "Redo (Ctrl+Shift+Z or Ctrl+Y)": "重做（Ctrl+Shift+Z 或 Ctrl+Y）", "Ctrl+Shift+Z or Ctrl+Y": "Ctrl+Shift+Z 或 Ctrl+Y",
+    // Left panel
+    "Logos on this page": "此頁標誌", "Logos on this page / Scale": "此頁標誌 / 比例", "Search logos…": "搜尋標誌…",
+    "Show all": "全部顯示", "Show every logo": "顯示每個標誌", "Add group": "新增群組", "Reset defaults": "重設預設",
+    "Reset checked categories to their default scale": "把已勾選的類別重設為預設比例", "Reset checked defaults": "重設已勾選類別的預設值",
+    "Reset selected": "重設所選", "Delete": "刪除", "Load a folder to see logos.": "載入資料夾以查看標誌。", "Load a folder to see categories.": "載入資料夾以查看類別。",
+    "Add": "新增", "Add a logo": "新增標誌", "Add a logo…": "新增標誌…", "Quick add": "快速新增", "Into": "加入至",
+    "Category": "類別", "Categories": "類別", "+ New category…": "+ 新類別…", "Name": "名稱", "e.g. Wine Partner": "例如：酒品合作夥伴",
+    "Size no.": "尺寸編號", "Logos": "標誌", "Same row as": "與此類別同一行", "Place it": "放置位置", "on the right": "在右邊", "on the left": "在左邊",
+    "Add category": "新增類別", "Cancel": "取消", "— its own row —": "— 獨立一行 —",
+    "Type a name first.": "請先輸入名稱。", "Choose at least one PNG, JPG or SVG logo.": "請至少選擇一個 PNG、JPG 或 SVG 標誌。",
+    "Kept in this page only (no writable folder loaded): it is gone after a reload.": "只保留在此頁面（未載入可寫入的資料夾）：重新載入後便會消失。",
+    "Above": "上方", "Below": "下方", "Group": "群組", "Left": "左邊", "Right": "右邊", "Per row": "每行數量",
+    "Drag beside another category": "拖到另一類別旁邊", "Duplicate category": "複製類別", "Heading": "標題", "No logos.": "沒有標誌。",
+    "(unreadable)": "（無法讀取）", "Show on this page": "在此頁顯示", "Drop categories here": "把類別拖放到這裏", "Outside group": "群組以外",
+    "Group name": "群組名稱", "Group colour": "群組顏色", "Group HEX colour": "群組 HEX 顏色",
+    "Logo scale (%)": "標誌比例（%）", "Logo size scale": "標誌尺寸比例", "Custom %": "自訂 %",
+    // Canvas toolbar and canvas
+    "Canvas": "畫布", "Canvas view": "畫布檢視", "Zoom": "縮放", "Fit page": "符合頁面", "Grid": "格線", "10-unit grid": "10 單位格線", "10 mm grid": "10 mm 格線", "50 px grid": "50 px 格線",
+    "Move all": "全部移動", "Drag on the page to move all logos up or down together": "在頁面上拖動，把所有標誌一起上下移動",
+    "Refresh": "重新整理", "Hand editing": "手動編輯", "Select all visible": "選取所有可見標誌", "Clear selection": "清除選取",
+    "Reset selected hand edits": "重設所選的手動調整",
+    "A place for every logo.": "每個標誌都有它的位置。", "Open your logo folder to start arranging.": "開啟你的標誌資料夾，開始排版。",
+    "Try sample": "試用範例", "Your canvas is clear.": "畫布目前是空白的。", "Check a category to show its chosen logos.": "勾選類別，即可顯示其所選標誌。",
+    "New here? See how it works": "第一次使用？看看如何操作",
+    "Choose a logo folder to start.": "選擇標誌資料夾以開始。", "Load demo logos": "載入示範標誌",
+    // Size table & checks
+    "Size table & checks": "尺寸表及檢查", "Logo": "標誌", "Width": "闊度", "Height": "高度", "Area": "面積", "% of top": "佔最高級別 %",
+    "Hand size": "手動尺寸", "Note": "備註", "Check": "檢查", "Everything fits. No warnings.": "全部放得下，沒有警告。",
+    "min height": "最小高度", "max height": "最大高度",
+    "same logo sizes for this paper": "此紙張使用相同標誌尺寸", "fixed size": "固定尺寸", "shrunk to fit this page": "已縮小以配合此頁", "fitted to this page": "已配合此頁",
+    "No categories with logos are selected.": "未選取任何含標誌的類別。",
+    "This layout exceeds the page margins. Logo sizes are kept fixed for this paper; use fewer rows/categories, smaller gaps, or larger paper.": "此排版超出頁面邊距。此紙張的標誌尺寸保持固定；請減少行數或類別、縮小間距，或使用較大的紙張。",
+    "This layout exceeds the page margins. Logo sizes are kept fixed for this paper; adjust spacing or use larger paper.": "此排版超出頁面邊距。此紙張的標誌尺寸保持固定；請調整間距或使用較大的紙張。",
+    "At this fixed size the logos do not fit the page. Lower the top-tier size or switch to Fit to page.": "以此固定尺寸，標誌放不進頁面。請調低最高級別尺寸，或改為按頁面調整。",
+    "Even at a tiny size the content does not fit: reduce heading size, gaps or margins.": "即使縮到很小，內容仍然放不下：請縮小標題、間距或邊距。",
+    "This page is too full to use the full-layout sizes, so logos are smaller than on the full layout.": "此頁太滿，無法使用完整排版的尺寸，因此標誌比完整排版時小。",
+    "Hand sizes or extra spacing now reach into the page margin. Make them a little smaller, or give the page more room.": "手動尺寸或額外間距已伸入頁面邊距。請稍為縮小，或給頁面多一點空間。",
+    // Properties panel
+    "Properties": "屬性", "Reference image": "參考圖片", "Page setup": "頁面設定", "Position": "位置", "Spacing": "間距", "Headings": "標題", "Advanced": "進階",
+    "Load image…": "載入圖片…", "Replace image…": "更換圖片…", "Remove": "移除", "No reference image": "沒有參考圖片", "Opacity": "不透明度", "Fit": "適配",
+    "Whole image (fit inside)": "完整圖片（放入頁內）", "Fill page (crop)": "填滿頁面（裁切）", "Stretch to page": "拉伸至頁面大小", "Show": "顯示",
+    "Include in SVG export (as background)": "包括在 SVG 匯出中（作為背景）", "Reference image size": "參考圖片尺寸",
+    "Page": "頁面", "Size": "尺寸", "Orientation": "方向", "Portrait": "直向", "Landscape": "橫向", "Width × height": "闊 × 高", "Margin": "邊距",
+    "Custom (mm)": "自訂（mm）", "Custom (px)": "自訂（px）", "IG post 1080 × 1080": "IG 帖子 1080 × 1080", "IG post 1080 × 1350": "IG 帖子 1080 × 1350",
+    "IG post 1080 × 1440": "IG 帖子 1080 × 1440", "Screen 1920 × 1080": "螢幕 1920 × 1080",
+    "Move all up / down": "全部上下移動", "Move all logos up or down": "把所有標誌上下移動", "Re-centre": "重新置中",
+    "Or turn on": "或在畫布上方開啟", "above the canvas and drag up or down. Logos stay centred left to right.": "，然後上下拖動。標誌會保持左右置中。",
+    "Gap G": "間距 G", "Between categories": "類別之間", "Extra between logos": "標誌之間額外間距", "Extra between rows": "行與行額外間距",
+    "Heading to logos": "標題與標誌距離", "Show category headings": "顯示類別標題", "Keep heading space when hidden (logos stay the same size)": "隱藏標題時保留空間（標誌尺寸不變）",
+    "Font family": "字體", "Font style": "字款", "Regular": "常規", "Bold": "粗體", "Italic": "斜體", "Bold italic": "粗斜體", "Text size": "文字大小",
+    "Text colour": "文字顏色", "Text colour HEX": "文字顏色 HEX", "Lines either side": "兩側加線", "Line colour": "線條顏色", "Line colour HEX": "線條顏色 HEX",
+    "Include headings in exports": "匯出時包括標題",
+    "Detailed sizing": "詳細尺寸設定", "Sizing": "尺寸方式", "Proportional to paper (stable sizes)": "按紙張比例（尺寸穩定）", "Set top-tier size for this paper": "為此紙張設定最高級別尺寸",
+    "Same sizes on every page": "每頁使用相同尺寸", "Top tier L": "最高級別 L", "Height limits for extreme shapes": "為極端形狀設定高度限制", "Min / max height": "最小 / 最大高度",
+    "Trimming": "修剪", "White tolerance": "白色容差",
+    // Selected logo
+    "Selected logo": "已選標誌", "Size:": "尺寸：", "Selected logo scale": "所選標誌比例", "Order": "次序", "Back to its own folder": "返回原本的資料夾",
+    "Move X / Y": "移動 X / Y", "Reset to auto size": "重設為自動尺寸", "Reset size + position": "重設尺寸及位置",
+    "Move this logo into another category (layout only, the file is not moved)": "把此標誌移到另一類別（只影響排版，檔案不會移動）",
+    "One place earlier (left / up)": "向前一位（左 / 上）", "One place later (right / down)": "向後一位（右 / 下）",
+    // Help dialog
+    "Close help": "關閉說明", "Get started": "開始使用", "Arrange": "排列", "Save & export": "儲存及匯出", "Shortcuts": "快捷鍵",
+    // Status, hints, warnings and validation
+    "Browser storage full or unavailable; download settings to keep changes": "瀏覽器儲存空間已滿或無法使用；請下載設定以保留修改",
+    "Saved to logo-layout.json": "已儲存至 logo-layout.json", "Saved in this browser ? download settings for a portable copy": "已儲存在此瀏覽器 · 如需可攜帶的副本，請下載設定",
+    "Selection is at its size limit": "所選標誌已達尺寸上限", "That logo is hidden: tick it to show it on the page first": "該標誌已隱藏：請先勾選，讓它在頁面上顯示",
+    "Re-trimming…": "正在重新修剪…", "Building PDF…": "正在建立 PDF…", "PDF library did not load (needs internet the first time).": "PDF 程式庫未能載入（首次使用需要上網）。",
+    "Rendering PNG…": "正在產生 PNG…", "Building layered PSD…": "正在建立分層 PSD…", "Only PNG, JPG or SVG logo files can be added": "只可加入 PNG、JPG 或 SVG 標誌檔案",
+    "Could not read this image's pixel size": "無法讀取此圖片的像素尺寸", "Open a logo folder first": "請先開啟標誌資料夾", "Settings downloaded": "已下載設定",
+    "Open the matching logo folder first": "請先開啟相應的標誌資料夾", "Settings loaded": "已載入設定", "Show a category to continue your current layout": "請顯示一個類別，以繼續目前的排版",
+    "Undid previous step": "已復原上一步", "Redid step": "已重做一步", "Revision conflict — pending edits preserved; save paused": "版本衝突 — 未儲存的修改已保留；已暫停儲存",
+    "Conflicting edits preserved in this page. Copy pending settings with LogoService.pending(); reopen a new page to read current state.": "此頁面已保留有衝突的修改。請用 LogoService.pending() 複製待儲存的設定，再開啟新頁面讀取目前狀態。",
+    "Asset read failed": "讀取素材失敗", "Not a valid SVG": "不是有效的 SVG", "Could not decode image": "無法解碼圖片",
+    "Image is empty (all white or transparent)": "圖片是空白的（全白或透明）", "SVG is empty (all white or transparent)": "SVG 是空白的（全白或透明）",
+    "Choose a Logo Layout settings JSON file": "請選擇標誌排版設定 JSON 檔案",
+    "Enter a HEX colour such as #A57A45 (six digits).": "請輸入 HEX 顏色，例如 #A57A45（六位數）。", "Use #RRGGBB": "請使用 #RRGGBB 格式",
+    "Enter a percentage greater than zero.": "請輸入大於零的百分比。"
+  };
+  // Messages that carry names or numbers. Captured names stay exactly as written.
+  const P = (re, fn) => [re, fn];
+  const PATTERNS = [
+    P(/^Trimming logos… (\d+)\/(\d+)$/, (m, a, b) => `正在修剪標誌… ${a}/${b}`),
+    P(/^Re-trimmed with tolerance (\d+)$/, (m, a) => `已按容差 ${a} 重新修剪`),
+    P(/^(.*) · no changes · checked (.+)$/, (m, a, b) => `${a} · 沒有變更 · 已於 ${b} 檢查`),
+    P(/^(.*) · (\d+) categories · (\d+) logos(?: · (\d+) failed)? · updated (.+)$/, (m, a, c, n, f, t) => `${a} · ${c} 個類別 · ${n} 個標誌${f ? ` · ${f} 個失敗` : ""} · 已於 ${t} 更新`),
+    P(/^(.*) · this browser can't watch folders: use Chrome or Edge for auto-refresh$/, (m, a) => `${tr(a)} · 此瀏覽器無法監察資料夾：請使用 Chrome 或 Edge 以自動重新整理`),
+    P(/^Connected · (.*) · revision (\d+)$/, (m, a, r) => `已連接 · ${a} · 版本 ${r}`),
+    P(/^Save failed — (.*)$/, (m, e) => `儲存失敗 — ${tr(e)}`),
+    P(/^Connection interrupted — pending edits preserved\. ?(.*)$/, (m, e) => `連線中斷 — 未儲存的修改已保留。${tr(e)}`),
+    P(/^Could not open folder — (.*)$/, (m, e) => `無法開啟資料夾 — ${tr(e)}`),
+    P(/^Created (.+?)( \(hidden\))?$/, (m, a, h) => `已建立 ${a}${h ? "（隱藏）" : ""}`),
+    P(/^Removed (\d+) categories and (\d+) groups from this layout$/, (m, a, b) => `已從此排版移除 ${a} 個類別及 ${b} 個群組`),
+    P(/^Could not save settings: (.*)$/, (m, e) => `無法儲存設定：${tr(e)}`),
+    P(/^Could not read folder settings: (.*)$/, (m, e) => `無法讀取資料夾設定：${tr(e)}`),
+    P(/^Could not read folder: (.*)$/, (m, e) => `無法讀取資料夾：${tr(e)}`),
+    P(/^Could not open folder: (.*)$/, (m, e) => `無法開啟資料夾：${tr(e)}`),
+    P(/^Could not add the category: (.*)$/, (m, e) => `無法新增類別：${tr(e)}`),
+    P(/^Could not add the logos: (.*)$/, (m, e) => `無法加入標誌：${tr(e)}`),
+    P(/^Could not load settings: (.*)$/, (m, e) => `無法載入設定：${tr(e)}`),
+    P(/^PNG export failed: (.*)$/, (m, e) => `PNG 匯出失敗：${tr(e)}`),
+    P(/^PSD export failed: (.*)$/, (m, e) => `PSD 匯出失敗：${tr(e)}`),
+    P(/^Reset size and position hand edits on (\d+) selected logo\(s\)$/, (m, n) => `已重設 ${n} 個所選標誌的尺寸及位置手動調整`),
+    P(/^There is already a category called “(.+)”\.$/, (m, a) => `已有名為「${a}」的類別。`),
+    P(/^Added category “(.+)” with (\d+) logo\(s\)$/, (m, a, n) => `已新增類別「${a}」，共 ${n} 個標誌`),
+    P(/^Creates the subfolder in “(.+)” and copies the logos into it\.$/, (m, a) => `會在「${a}」內建立子資料夾，並把標誌複製進去。`),
+    P(/^Added (\d+) logo\(s\) to “(.+)”(?: · (\d+) file\(s\) skipped \(not PNG, JPG or SVG\))?$/, (m, n, a, s) => `已把 ${n} 個標誌加入「${a}」${s ? ` · 已略過 ${s} 個檔案（不是 PNG、JPG 或 SVG）` : ""}`),
+    P(/^Page set to (\d+) × (\d+) px to match the reference image$/, (m, w, h) => `頁面已設為 ${w} × ${h} px，以配合參考圖片`),
+    P(/^Reopen “(.+)”$/, (m, a) => `重新開啟「${a}」`),
+    P(/^(\d+)×(\d+) px is too large for the browser: choose a lower resolution$/, (m, w, h) => `${w}×${h} px 對瀏覽器來說太大：請選擇較低解像度`),
+    P(/^Exported (.+) · (\d+)×(\d+) px · (\d+) layers in (\d+) groups · transparent background$/, (m, w, a, b, n, g) => `已匯出 ${where(w)} · ${a}×${b} px · ${g} 個群組共 ${n} 個圖層 · 透明背景`),
+    P(/^Exported (.+) · (\d+)×(\d+) px · transparent background$/, (m, w, a, b) => `已匯出 ${where(w)} · ${a}×${b} px · 透明背景`),
+    P(/^(Auto-exported|Exported) (.+?)(?: · (\d+) SVG logo\(s\) placed as high-res images)?$/, (m, k, w, f) => `${k === "Exported" ? "已匯出" : "已自動匯出"} ${where(w)}${f ? ` · ${f} 個 SVG 標誌以高解像度圖片放置` : ""}`),
+    P(/^Saved (.+)$/, (m, p) => `已儲存 ${p}`),
+    P(/^(\d+) categories [?·] (\d+) selected$/, (m, c, n) => `${c} 個類別 · 已選取 ${n} 個`),
+    P(/^(\d+) selected$/, (m, n) => `已選取 ${n} 個`),
+    P(/^of (\d+)$/, (m, n) => `共 ${n} 個`),
+    P(/^file is in (.+)$/, (m, a) => `檔案位於 ${a}`),
+    P(/^· (\d+) shown of (\d+)$/, (m, a, b) => `· 顯示 ${a} 個，共 ${b} 個`),
+    P(/^Row (\d+)$/, (m, n) => `第 ${n} 行`),
+    P(/^(\d+) categories, (\d+) groups$/, (m, a, b) => `${a} 個類別、${b} 個群組`),
+    P(/^Show all (.+) logos$/, (m, a) => `顯示「${a}」的所有標誌`),
+    P(/^Show all (.+) categories$/, (m, a) => `顯示「${a}」的所有類別`),
+    P(/^(.+) scale percentage$/, (m, a) => `「${a}」縮放百分比`),
+    P(/^(.+) logos per row$/, (m, a) => `「${a}」每行標誌數量`),
+    P(/^Sizes · top-tier L = (.+?) · gap G = (.+?)(?: · (.+))?$/, (m, l, g, n) => `尺寸 · 最高級別 L = ${l} · 間距 G = ${g}${n ? " · " + tr(n) : ""}`),
+    P(/^same sizes as the full layout \((.*)\)$/, (m, a) => `與完整排版尺寸相同（${a}）`),
+    P(/^moved (.+)$/, (m, a) => `已移動 ${a}`),
+    P(/^“(.+)” is very long: raised to the minimum height so it stays readable\.$/, (m, a) => `「${a}」很長：已提高至最小高度，以保持清晰可讀。`),
+    P(/^“(.+)” is tall\/compact: capped at the maximum height\.$/, (m, a) => `「${a}」較高或較緊湊：已限制在最大高度。`),
+    P(/^“(.+)” could not be read: (.*)$/, (m, a, e) => `無法讀取「${a}」：${tr(e)}`),
+    P(/^(.*) · row (\d+)$/, (m, a, n) => `${a} · 第 ${n} 行`),
+    P(/^(.*) \(\+(\d+) more selected\)$/, (m, a, n) => `${a}（另選取 ${n} 個）`),
+    P(/^(.*) · original (\d+)×(\d+) → trimmed ([\d.]+)×([\d.]+) \(ratio ([\d.]+)\)$/, (m, f, a, b, c, d, r) => `${f} · 原始 ${a}×${b} → 修剪後 ${c}×${d}（比例 ${r}）`),
+    P(/^\+ New category “(.+)”$/, (m, a) => `+ 新類別「${a}」`),
+    P(/^(.*) \(not shown\)$/, (m, a) => `${a}（不顯示）`)
+  ];
+  const where = w => w.replace(/ \(downloaded\)$/, "（已下載）");
+  // Help panels have mixed formatting, so each is swapped whole.
+  const HELP = {
+    start: `<p>把贊助商或合作夥伴的標誌排在同一頁上，並將結果匯出為 SVG 檔案。</p><ol>
+<li><b>準備標誌資料夾</b><span>每個類別建立一個子資料夾，把標誌檔案（PNG、JPG 或 SVG）放進去。每個資料夾名稱以數字或字母開頭：</span><ul>
+<li><b>數字（1、2、3…）</b> – 尺寸級別，按數字由小至大排列。1 最大；數字越大，標誌越小。</li>
+<li><b>字母（A、B、C…）</b> – 暫未設定尺寸級別。這些類別排在數字資料夾之後，先用暫定尺寸，稍後再設定。</li>
+</ul><pre>My logos/
+  1-Diamond Sponsors/      最大
+  2-Gold Sponsors/         較小
+  3-Silver Sponsors/       再小一點
+  A-Supporting Partners/   稍後設定尺寸</pre></li>
+<li><b>開啟資料夾</b><span>按頂部的<b>開啟資料夾</b>，選擇該資料夾。建議使用 Chrome 或 Edge。如想先試試，可在空白畫布上按<b>試用範例</b>。</span></li>
+<li><b>選擇要顯示的內容</b><span>在左邊的<b>此頁標誌</b>勾選類別即可顯示。按類別名稱可展開清單，取消勾選個別標誌。</span></li>
+<li><b>設定頁面</b><span>在右邊的<b>屬性</b>開啟<b>頁面設定</b>，選擇尺寸，例如 A4 或 Instagram 帖子。</span></li>
+<li><b>匯出</b><span>排版滿意後，按右上角的<b>匯出 SVG</b>。</span></li>
+</ol><p class="help-note">你的標誌只會留在你的電腦，不會上載。</p>`,
+    arrange: `<ul>
+<li><b>類別尺寸：</b>在每個類別旁的方格輸入百分比。灰色數字是建議尺寸；留空即沿用建議尺寸。</li>
+<li><b>每行數量（Per row）：</b>在<b>每行數量</b>輸入數字，或輸入排列方式，例如 <b>3,3,1</b>。</li>
+<li><b>放大或縮小單一標誌：</b>在頁面上按一下該標誌，然後把指標放在標誌上轉動滑鼠滾輪。</li>
+<li><b>移動標誌：</b>在頁面上直接拖動。頁面上方的<b>重設所選的手動調整</b>可把所選標誌還原。</li>
+<li><b>一次移動所有標誌：</b>開啟頁面上方的<b>全部移動</b>，然後上下拖動（虛線標示頁面中線；標誌會保持左右置中），或在屬性 &rarr; <b>位置</b>輸入準確數值。按<b>重新置中</b>即可還原。</li>
+<li><b>配合背景排版：</b>在屬性 &rarr; <b>參考圖片</b>載入你的設計稿。頁面會變成圖片的準確尺寸，圖片會填滿頁面（可用<b>適配</b>選擇方式）。如要使用其他頁面尺寸，在頁面設定 &rarr; 尺寸選擇；選回<b>參考圖片尺寸</b>即可切換回來。然後把所有標誌移到圖片的空白位置。</li>
+<li><b>群組與行：</b>按<b>新增群組</b>，然後按住類別的 &#x283F; 把手，把它拖進群組。放在另一類別的左邊或右邊可共用同一行；放在上方或下方則另起一行。</li>
+<li><b>複製類別：</b>拖動時按住 <kbd>Ctrl</kbd>。複本使用相同的標誌檔案，但可以顯示不同的標誌。</li>
+<li><b>從排版中移除：</b>勾選類別或群組，然後按<b>刪除</b>。你的標誌檔案永遠不會被刪除；可以用<b>新增</b>把類別加回來。</li>
+</ul>`,
+    save: `<ul>
+<li><b>會自動儲存。</b>左上角的狀態欄在工作已儲存時顯示綠點，有需要留意的地方時顯示橙點。</li>
+<li>如瀏覽器獲准寫入你的資料夾，設定會儲存在該資料夾的 <b>logo-layout.json</b>；否則只會儲存在此瀏覽器。</li>
+<li><b>設定 &rarr; 下載設定</b>可保留一份備份。開啟同一資料夾後，用<b>設定 &rarr; 載入設定</b>即可還原。</li>
+<li><b>匯出 SVG</b> 會儲存完成的設計。開啟<b>匯出時包括標題</b>（屬性 &rarr; 標題）時，標題會保持為可編輯文字。</li>
+<li>如要一併匯出背景，在屬性 &rarr; 參考圖片勾選<b>包括在 SVG 匯出中</b>。背景會按畫面上的位置、以完整不透明度放在標誌後面。</li>
+</ul>`,
+    keys: `<dl class="help-keys">
+<dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>復原</dd>
+<dt><kbd>Ctrl</kbd> + <kbd>Y</kbd></dt><dd>重做（或 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>）</dd>
+<dt><kbd>Ctrl</kbd> + 拖動</dt><dd>複製類別</dd>
+<dt>在標誌上轉動滾輪</dt><dd>調整所點選標誌的大小</dd>
+<dt><kbd>Esc</kbd></dt><dd>關閉此說明</dd>
+</dl>`
+  };
+  // Never translated: the artwork, user-named items and the switch itself.
+  const SKIP = "#page, script, style, pre, [data-i18n-block], #btnLang";
+  const DATA = ".nm, #selName, #selInfo, #afCat option, #selCat option, #restoreCategory option, #ncRowWith option, .report td:not(.warn)";
+  const ATTR_SKIP = ".nm, [data-category-heading]";
+  const ATTRS = ["title", "placeholder", "aria-label"];
+  let lang = "en";
+  try { lang = localStorage.getItem(STORE); } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = typeof UI_LANG_DEFAULT !== "undefined" && UI_LANG_DEFAULT === "zh" ? "zh" : "en";
+
+  function lookup(s, data) {
+    if (!data && Object.prototype.hasOwnProperty.call(ZH, s)) return ZH[s];
+    if (data && (s === "(unreadable)" || s === "— its own row —")) return ZH[s];
+    for (const [re, fn] of PATTERNS) if (re.test(s)) return s.replace(re, fn);
+    if (!data && s.includes(" · ")) {   // e.g. report notes "min height · moved 1, 2 mm"
+      const parts = s.split(" · "), out = parts.map(p => lookup(p, false) ?? p);
+      if (out.some((p, i) => p !== parts[i])) return out.join(" · ");
+    }
+    return null;
+  }
+  function tr(en, data) {
+    if (lang !== "zh" || typeof en !== "string") return en;
+    const m = en.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!m[2] || !/[A-Za-z]/.test(m[2])) return en;
+    const z = lookup(m[2], data);
+    return z == null ? en : m[1] + z + m[3];
+  }
+  const texts = new WeakMap(), attrs = new WeakMap();
+  function sourceOf(node) { const r = texts.get(node); return r && node.nodeValue === r.shown ? r.en : node.nodeValue; }
+  function doText(node) {
+    const el = node.parentElement; if (!el || el.closest(SKIP)) return;
+    const r = texts.get(node), en = r && node.nodeValue === r.shown ? r.en : node.nodeValue;
+    if (el.tagName === "OPTION" && !el.hasAttribute("value") && el.closest("select")) el.setAttribute("value", en.trim());   // keep option values English
+    const shown = tr(en, !!el.closest(DATA));
+    texts.set(node, { en, shown });
+    if (node.nodeValue !== shown) node.nodeValue = shown;
+  }
+  function doAttrs(el) {
+    if (el.closest(SKIP)) return;
+    const skip = !!el.closest(ATTR_SKIP), data = !!el.closest(DATA);
+    let map = attrs.get(el); if (!map) attrs.set(el, map = {});
+    for (const a of ATTRS) {
+      if (!el.hasAttribute(a) || (skip && a !== "aria-label")) continue;
+      const v = el.getAttribute(a), r = map[a], en = r && v === r.shown ? r.en : v, shown = tr(en, data);
+      map[a] = { en, shown };
+      if (v !== shown) el.setAttribute(a, shown);
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 || root.closest(SKIP)) return;
+    doAttrs(root); root.querySelectorAll("[title],[placeholder],[aria-label]").forEach(doAttrs);
+    const it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n; (n = it.nextNode());) doText(n);
+  }
+  // Whole-block swaps (mixed formatting): help panels and the Position hint.
+  const blocks = [];
+  function addBlock(el, zh) { if (!el) return; el.setAttribute("data-i18n-block", ""); blocks.push({ el, en: el.innerHTML, zh }); }
+  document.querySelectorAll("[data-help-panel]").forEach(p => addBlock(p, HELP[p.dataset.helpPanel]));
+  addBlock($("#offReset")?.closest("section")?.querySelector(".hint"), "或開啟畫布上方的<b>全部移動</b>，然後上下拖動。標誌會保持左右置中。");
+  const titleEn = document.title;
+  // Switch: one small button in the top bar.
+  const btn = document.createElement("button"); btn.type = "button"; btn.id = "btnLang";
+  btn.innerHTML = '<span data-lang="zh">中文</span><span aria-hidden="true">/</span><span data-lang="en">English</span>';
+  btn.onclick = () => setLang(lang === "zh" ? "en" : "zh");
+  const bar = document.querySelector("header .history-group"); (bar || $("#btnHelp")).before(btn);
+  const css = document.createElement("style");
+  css.textContent = '#btnLang{gap:4px;padding:4px 9px;color:var(--subtle);font-weight:500}#btnLang span[data-lang]{color:var(--muted)}#btnLang span.on{color:var(--text);font-weight:650}'
+    + 'html[lang="zh-HK"] .copy-drag .drag-over::after{content:" 複製"}html[lang="zh-HK"] .copy-drag .outside-group::after{content:" - 複製"}';
+  document.head.append(css);
+  function apply() {
+    document.documentElement.lang = lang === "zh" ? "zh-HK" : "en";
+    document.title = lang === "zh" ? (ZH[titleEn] || titleEn) : titleEn;
+    for (const b of blocks) { const html = lang === "zh" ? b.zh : b.en; if (b.el.innerHTML !== html) b.el.innerHTML = html; }
+    btn.querySelectorAll("[data-lang]").forEach(s => s.classList.toggle("on", s.dataset.lang === lang));
+    { const t = lang === "zh" ? "Switch to English / 切換至英文" : "切換至中文 / Switch to Chinese"; btn.title = t; btn.setAttribute("aria-label", t); }
+    walk(document.body);
+  }
+  function setLang(next) {
+    lang = next === "zh" ? "zh" : "en";
+    try { localStorage.setItem(STORE, lang); } catch (e) {}
+    apply();
+  }
+  // Validation messages go through the same dictionary.
+  const nativeValidity = HTMLInputElement.prototype.setCustomValidity;
+  HTMLInputElement.prototype.setCustomValidity = function (m) { return nativeValidity.call(this, m ? tr(m) : m); };
+  // Re-rendered panels (renderCats, Properties, report, status) are translated before the next paint.
+  new MutationObserver(list => {
+    for (const m of list) {
+      if (m.type === "characterData") { doText(m.target); continue; }
+      if (m.type === "attributes") { if (m.target.nodeType === 1) doAttrs(m.target); continue; }
+      m.addedNodes.forEach(walk);
+    }
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  window.LogoI18n = { get lang() { return lang; }, set: setLang, source: el => { let s = ""; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) s += sourceOf(n); return s; } };
+  apply();
 })();
 </script>
 </body>

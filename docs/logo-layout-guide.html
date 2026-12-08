@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>標誌更新流程：詳細教學</title>
+<style>
+/* Same design as 交接 SOP.html: variables, type, top bar, hero, pills, notes, sections, fade-in and print. */
+:root{
+ --bg:#ffffff;--ink:#0d0d0d;--muted:#5d5d5d;--faint:#8f8f8f;--panel:#f4f4f4;--panel2:#ebebeb;--line:#e3e3e3;
+ --pill:#3446c8;--pillink:#ffffff;--code:#efefef;
+ --t-amber:#fff3d9;--c-amber:#8a5300;
+ --font:"Microsoft JhengHei","PingFang HK","Noto Sans TC","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+ :root{--bg:#121212;--ink:#ececec;--muted:#a8a8a8;--faint:#7a7a7a;--panel:#1e1e1e;--panel2:#2a2a2a;--line:#2f2f2f;
+  --pill:#8d9bff;--pillink:#0f1020;--code:#262626;--t-amber:#2b2312;--c-amber:#f1b95f}
+}
+/* GUIDE COLOURS: copied from 交接 SOP.html section 5 (#daily, job card 4 and the walkthrough) — change only this block to switch.
+   SYNC-START */
+:root{--g-accent:#3f536c;--g-soft:#edf1f5;--g-stage:linear-gradient(135deg,#f1f3f6,#e9eef4);--g-strong:#eef1f4;--g-card:#f6eff1;--g-line:#dce1e7;--g-heading:#000000;--g-hi:#0c6b64}
+@media (prefers-color-scheme:dark){:root{--g-accent:#afc3dc;--g-soft:#202a36;--g-stage:linear-gradient(135deg,#20252c,#1c2733);--g-strong:#222830;--g-card:#302429;--g-line:#39414b;--g-heading:#ececec;--g-hi:#0c6b64}}
+/* SYNC-END */
+:root{--accent:var(--g-accent);--accent-soft:var(--g-soft)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 var(--font);overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+main a:not(.pill){color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap.wide{max-width:1440px}
+
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none;letter-spacing:-.01em}
+.topbar nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;white-space:nowrap}
+.topbar nav a{display:block;padding:6px 10px;border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none}
+.topbar nav a:hover{background:var(--panel);color:var(--ink)}
+.topbar nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+.hero{padding:72px 0 32px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(40px,7vw,72px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0}
+.hero h1 .hl{color:var(--accent)}
+.hero p{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:440px}
+.hero .eyebrow{margin-bottom:14px}
+.meta{font-size:13.5px;color:var(--faint);margin-top:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:11px 22px;font-size:15.5px;font-weight:600;text-decoration:none;line-height:1.2;white-space:nowrap;border:1px solid transparent}
+.pill.solid{background:var(--pill);color:var(--pillink)}
+.pill.ghost{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.pill.small{padding:8px 16px;font-size:14px}
+.pill:hover{opacity:.85}
+.shot{background:var(--g-stage);border-radius:28px;padding:clamp(12px,2.6vw,30px);margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 8px 28px rgba(20,30,45,.16)}
+.caption{font-size:13.5px;color:var(--faint);text-align:center;margin:10px 0 0}
+
+section{padding:72px 0 8px;border-top:1px solid var(--line)}
+section.first{border-top:0}
+.eyebrow{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 10px}
+h2{font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:0 0 16px;color:var(--g-heading)}
+h2 .hl{color:var(--accent)}
+.lead{font-size:18.5px;color:var(--muted);max-width:740px;margin:0 0 28px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}li{margin:5px 0}
+.k{font-family:Consolas,"Cascadia Mono",var(--font);background:var(--code);border-radius:6px;padding:1px 6px;font-size:.9em;white-space:nowrap}
+.btn{display:inline-block;background:var(--panel2);border-radius:999px;padding:0 9px;font-weight:600;font-size:.92em;white-space:nowrap}
+.small{font-size:14.5px;color:var(--muted)}
+.note{background:var(--g-soft);border-radius:18px;padding:16px 20px;margin:18px 0;break-inside:avoid}
+.note.strong{background:var(--g-strong);border-left:6px solid var(--accent)}
+.say{font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:1px 8px}
+.copy{display:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);vertical-align:1px}
+html.js .copy{display:inline-block}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Section 1: the six steps of job card 4 */
+.card{background:var(--g-card);border-radius:20px;padding:28px;break-inside:avoid}
+.card .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 36px}
+.card dl{margin:0;display:grid;grid-template-columns:88px 1fr;gap:10px 16px;align-content:start}
+.card dt{font-weight:650;font-size:14.5px;color:var(--muted)}
+.card dd{margin:0;font-size:15.5px;line-height:1.65}
+.card h3{font-size:21px;margin:0 0 14px;letter-spacing:-.01em}
+.flow{list-style:none;counter-reset:f;margin:0;padding:0}
+.flow>li{counter-increment:f;position:relative;padding-left:32px;margin:0 0 10px}
+.flow>li::before{content:counter(f);position:absolute;left:0;top:0;width:24px;text-align:center;font-weight:700;color:var(--accent);font-size:17px;line-height:1.65}
+.flow .see{display:block;font-size:13.5px;color:var(--muted)}
+.flow .k{white-space:normal}
+.flow .mini{display:block;max-width:360px;margin:6px 0 2px;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:"Segoe UI","Microsoft JhengHei",var(--font);font-size:13px}
+.flow .mini-h{display:block;padding:4px 10px;background:var(--panel);color:var(--muted);border-bottom:1px solid var(--line)}
+.flow .mini-r{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px;padding:2px 10px}
+.flow .mini-r:nth-of-type(2){color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}
+.flow .mini-r span:last-child{color:var(--muted)}.flow .mini-r b{color:var(--accent)}
+.flow .see a{font-weight:600}
+.flow>li.tool{background:color-mix(in srgb,var(--bg) 55%,transparent);border-radius:12px;padding:8px 10px 8px 38px;margin-left:-6px}
+.flow>li.tool::before{left:6px;top:8px}
+
+/* Section 2: the real tool, step by step */
+.player{display:block;margin:8px 0 12px;scroll-margin-top:4px}
+.stagecol{display:none;min-width:0}
+html.js .stagecol{display:block}
+.stage{background:var(--g-stage);border-radius:18px;padding:6px;position:relative}
+.stage{width:min(100%,1292px,calc((100vh - 160px)*16/9 + 12px));margin:0 auto}
+.frame{position:relative;width:100%;aspect-ratio:1280/720;overflow:hidden;border-radius:12px;background:#f4f5f7;box-shadow:0 .4em 1.6em rgba(20,30,45,.14)}
+.frame iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;transform:scale(var(--k,.5));pointer-events:none}
+.frame .fail{display:none;position:absolute;inset:0;z-index:3;background:#f4f5f7;color:#1d2b3a;padding:20px;font-size:14px}
+.frame.failed .fail{display:block}
+.pnav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:8px 0 0}
+.pnav .cur{font-weight:700;font-size:14px;margin-right:10px;white-space:nowrap}
+.pnav .cur .n{display:inline-block;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:12.5px;margin-right:6px}
+.wn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:13px;font-weight:650;cursor:pointer;padding:0}
+.wn:hover{border-color:var(--accent);color:var(--ink)}
+.wn[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.wn:focus-visible,.wtext:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wtext{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;border-radius:999px;padding:3px 14px;cursor:pointer}
+.wtext:hover{border-color:var(--accent)}
+.wtext.play{margin-left:6px}
+.phint{font-size:13px;color:var(--faint);text-align:center;margin:6px 0 0}
+.linkbtn{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gsteps{list-style:none;margin:0;padding:0}
+.gsteps>li{margin:0 0 18px;padding:18px 20px;background:var(--panel);border-radius:18px;break-inside:avoid}
+.gsteps h3{display:flex;align-items:baseline;gap:10px;font-size:19px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+.gsteps h3 .n{flex:0 0 auto;display:inline-block;min-width:30px;text-align:center;padding:1px 9px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:13.5px;font-weight:700;line-height:1.6}
+.gsteps h3 .n .of{display:none}
+.gsteps .tie{display:inline-block;font-size:12.5px;font-weight:650;color:var(--c-amber);background:var(--t-amber);border-radius:999px;padding:0 9px;margin:0 0 6px}
+.gsteps .what{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.gsteps dl{margin:0}
+.gsteps dt{font-weight:700;font-size:13.5px;color:var(--accent);margin:8px 0 2px}
+.gsteps dd{margin:0;font-size:15px;line-height:1.65}
+.gsteps .tip{font-size:13.5px;color:var(--muted);margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.gsteps figure{margin:12px 0 0}
+.savetab{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14.5px;line-height:1.55}
+.savetab th,.savetab td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+.savetab th{font-size:13px;color:var(--muted);font-weight:650}
+.savetab tr.rec td{background:var(--accent-soft)}
+.savetab .k{white-space:normal}
+.rectag{display:inline-block;margin-left:4px;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:12px;font-weight:700;line-height:1.7;vertical-align:1px}
+@media (max-width:640px){.savetab thead{display:none}.savetab tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.savetab td{display:block;border:0;padding:2px 8px}.savetab td:first-child{font-weight:700}}
+@media print{.savetab tr.rec td,.rectag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.gsteps figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+/* With JS: one step at a time beside the live tool. "全部步驟" lists them all with real screenshots. */
+html.js .player:not(.all) .gsteps>li{display:none}
+html.js .player:not(.all) .gsteps{margin-top:16px}
+html.js .player:not(.all) .gsteps>li.on{display:block;margin:0}
+@media (min-width:900px){html.js .player:not(.all) .gsteps>li.on dl{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}html.js .player:not(.all) .gsteps>li.on dt{grid-row:1}html.js .player:not(.all) .gsteps>li.on dd{grid-row:2}}
+html.js .player:not(.all) .gsteps figure{display:none}
+html.js .player:not(.all) .gsteps h3 .n .of{display:inline}
+html.js .player.all .stagecol{display:none}
+html.js .player.all .gsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html.js .player.all .gsteps>li{margin:0}
+.listbar{display:none;justify-content:flex-end;margin:0 0 8px}
+html.js .player.all .listbar{display:flex}
+
+/* Naming rules: an emphasised block like the SOP's strong note */
+.naming{padding:22px 26px}
+.naming h3{font-size:18px;margin:16px 0 6px}.naming h3:first-child{margin-top:0}
+.naming ul{margin:4px 0 6px}.naming li{margin:6px 0}
+.tree{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:12px 0}
+.troot{font-weight:700;margin:0 0 6px}
+.trow{display:grid;grid-template-columns:minmax(0,15em) minmax(60px,1fr) 5.5em;align-items:center;gap:12px;padding:6px 0 6px 1.6em;border-top:1px dashed var(--line)}
+.tname{font-family:Consolas,"Cascadia Mono",var(--font);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tname b{color:var(--accent);font-size:17px}
+.tbar{height:12px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.trow.later .tbar i{background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 10px)}
+.tlab{font-weight:700;font-size:14px}
+.naming ul.fine li{font-size:15px}
+.naming ul.rules{list-style:none;padding:0;margin:0 0 4px;font-size:17px}
+.naming ul.rules li{margin:4px 0}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:8px 0 10px}
+.ba-col{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:"Segoe UI","Microsoft JhengHei",var(--font);font-size:14px;line-height:1.7}
+.ba-col .f{padding-left:1.7em;color:var(--muted)}.ba-col .f::before{content:"📄 "}
+.ba-t{margin:0 0 4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ba .before{opacity:.75}.ba .before div:not(.ba-t){text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 45%,transparent)}
+.ba .after{border-color:var(--accent)}.ba .after b{color:var(--accent)}
+.ba-arrow{font-size:24px;font-weight:700;color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.ba .after{animation:baIn 1.4s ease .3s both}.ba-arrow{animation:baIn .8s ease .1s both}}
+@keyframes baIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.naming details.more{margin:12px 0 0;font-size:14.5px}
+.naming details.more summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.naming details.more ul{margin:6px 0 0}
+@media (max-width:640px){.ba{grid-template-columns:1fr}.ba-arrow{transform:rotate(90deg);justify-self:center;animation:none}}
+@media print{.naming details.more>*{display:block}}
+@media print{.tbar,.tbar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.naming dl.ask{margin:6px 0 0}
+.naming dl.ask dt{font-weight:700;color:var(--accent);margin:10px 0 2px}
+.naming dl.ask dd{margin:0}
+.naming .remind{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--bg)}
+@media (max-width:640px){.naming{padding:16px}.tree{padding:10px 12px}.trow{grid-template-columns:minmax(0,1fr) 4.8em;padding-left:.6em}.trow .tbar{grid-column:1/-1;grid-row:2}.tname{font-size:13.5px}}
+/* Section 3: checks */
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.checks>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.checks>li::before{content:"✓";color:var(--accent);font-weight:700}
+
+footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 56px;font-size:13.5px;color:var(--muted)}
+footer p{margin:4px 0}
+
+/* Fade-in, as in the SOP: only after JS adds html.reveal; never with reduced motion or in print. */
+html.reveal main section:not(.in)>*{opacity:0;transform:translateY(40px)}
+html.reveal main section.in>*{opacity:1;transform:none;transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+html.reveal .now>*{transition:none!important}
+@media (prefers-reduced-motion:reduce){html.reveal main section>*{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+}
+@media (max-width:880px){
+ .hero{grid-template-columns:1fr;gap:24px;padding-top:48px}
+ .card .cols{grid-template-columns:1fr}
+ html.js .player.all .gsteps{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ body{font-size:16px}
+ .brand{display:none}
+ section{padding-top:52px}
+ .lead{font-size:17px}
+ .card{padding:20px}
+ .card dl{grid-template-columns:1fr;gap:2px}
+ .card dd{margin-bottom:10px}
+ .k{white-space:normal}
+ .gsteps>li{padding:16px}
+}
+@page{size:A4;margin:15mm 14mm 16mm}
+@media print{
+ :root{--bg:#fff;--ink:#000;--muted:#444;--faint:#666;--panel:#f4f4f4;--panel2:#e8e8e8;--line:#d6d6d6;--code:#efefef}
+ body{font-size:10.5pt;line-height:1.6;background:#fff;color:#000}
+ .topbar,.actions,.stagecol,.listbar,html.js .player.all .listbar,.copy,.phint{display:none!important}
+ .wrap,.wrap.wide{max-width:none;padding:0}
+ .hero{padding:0 0 8mm;grid-template-columns:1fr;gap:4mm}
+ .hero h1{font-size:30pt}
+ .hero p{max-width:none;margin-bottom:0}
+ .shot{display:none}
+ section{padding:7mm 0 0;border-top:0}
+ h2{font-size:21pt;break-after:avoid}
+ .eyebrow,h3{break-after:avoid}
+ .lead{font-size:12pt;margin-bottom:5mm}
+ .card,.note,.gsteps>li{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card{padding:5mm;border-radius:10px}
+ .card .cols{grid-template-columns:1fr 1fr;gap:0 6mm}
+ .card dl{grid-template-columns:20mm 1fr}
+ .note.strong{background:#fff;border:1.5pt solid #000}
+ .player,html.js .player.all{display:block}
+ .gsteps,html.js .player.all .gsteps{display:block}
+ .gsteps>li,html.js .player .gsteps>li{display:block!important;max-height:none!important;overflow:visible!important;margin:0 0 4mm!important;padding:4mm}
+ .gsteps figure,html.js .player .gsteps figure{display:block!important}
+ .gsteps figure img{max-height:85mm;width:auto;max-width:100%}
+ .gsteps h3 .n .of{display:none!important}
+ html.reveal main section>*{opacity:1!important;transform:none!important;transition:none!important}
+ a{text-decoration:none}
+ footer{margin-top:8mm;padding:4mm 0 0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap">
+  <a class="brand back-sop" href="交接 SOP.html#daily">← 2D 團隊交接指南</a>
+  <nav aria-label="章節">
+   <ul>
+    <li><a href="#flow">整個流程</a></li>
+    <li><a href="#naming">命名規則</a></li>
+    <li><a href="#demo">跟住做</a></li>
+    <li><a href="#check">最後檢查</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="wrap">
+ <div class="hero">
+  <div>
+   <p class="eyebrow">交接指南 · 第 5 節 · 工作卡 4</p>
+   <h1>標誌更新流程<br><span class="hl">詳細教學</span></h1>
+  </div>
+  <div>
+   <p>工作卡 4 的六個步驟，加上標誌排版工具的逐步示範。示範用的是<b>真正的工具</b>和<b>虛構的示例標誌</b>。</p>
+   <div class="actions">
+    <a class="pill solid" href="#demo">看示範 ↓</a>
+    <a class="pill ghost back-sop" href="交接 SOP.html#daily">← 返回工作卡 4</a>
+   </div>
+  </div>
+ </div>
+ <figure class="shot">
+  <img src="assets/logo-guide/shots/step-10.jpg" width="960" height="540" alt="標誌排版工具（Logo Layout）：左邊是類別和標誌清單，中間是頁面，右邊是 Properties。頁面上是虛構的示例標誌和示例底圖。">
+ </figure>
+ <p class="caption">標誌排版工具的真實畫面；標誌和底圖都是虛構的示例。</p>
+</div>
+
+<div class="wrap">
+<section id="flow" class="first">
+ <p class="eyebrow">1. 整個流程</p>
+ <h2>由新標誌到最後檢查，<span class="hl">六步</span>。</h2>
+ <p class="lead">跟交接指南工作卡 4 一樣：你在控制台傳送一次，團隊統籌會按次序安排。第 4 至 6 步用到標誌排版工具，下面第 2 部分逐步示範。</p>
+ <div class="card">
+  <h3>標誌更新流程</h3>
+  <div class="cols">
+   <dl>
+    <dt>填甚麼</dt><dd>附上新收到的 SVG 標誌，以及新的 Excel 清單（如有）。項目資料夾。<b>剔選「標誌更新任務」</b>。剔「新視窗」。</dd>
+    <dt>揀邊個</dt><dd><b>團隊統籌（預設）</b>（它會用 Excel 記錄、標誌歸檔，再按需要用標誌排版）。記得剔「標誌更新任務」。</dd>
+   </dl>
+   <dl>
+    <dt>預期結果</dt><dd><ol class="flow">
+     <li>Excel 記錄讀取清單（類別和次序）；有新清單會保留舊版、比較兩份，並列出要歸檔、改名、移動或標示缺少的標誌。如果找不到清單，統籌會先問你。</li>
+     <li>標誌歸檔按次序把標誌放入類別資料夾（<span class="k">NN_名稱</span>），並核實每個檔案。<span class="see">標誌排版工具會跟這個編號排次序。</span><span class="mini" aria-label="例子：2-Keystone Partners 資料夾內的 01_Example North.svg、02_Sample Cedar.png、03_Example Lumen.svg"><span class="mini-h">📁 2-Keystone Partners</span><span class="mini-r"><span>名稱</span><span>修改日期</span></span><span class="mini-r"><span><b>01_</b>Example North.svg</span><span>2026/12/08</span></span><span class="mini-r"><span><b>02_</b>Sample Cedar.png</span><span>2026/12/08</span></span><span class="mini-r"><span><b>03_</b>Example Lumen.svg</span><span>2026/12/08</span></span></span></li>
+     <li>Excel 記錄更新狀態，並讀回改動的行。統籌向你報告。</li>
+     <li class="tool">統籌問你是否需要新的標誌排版。要的話會問：<b>總尺寸</b>、<b>包括哪些類別</b>、<b>每個類別每行幾多個</b>。<span class="see">示範：總尺寸 → <a href="#demo" data-go="9">第 9 步</a>；類別 → <a href="#demo" data-go="3">第 3 步</a>；每行幾多個 → <a href="#demo" data-go="5">第 5 步 Per row</a></span></li>
+     <li class="tool">標誌排版先彈出標誌排版工具網頁，讓你即時看到調整。<span class="see">示範：<a href="#demo" data-go="1">第 1–2 步</a></span></li>
+     <li class="tool">統籌通知你排版完成，等你在網頁上最後檢查。<span class="see">示範：最後微調用 <a href="#demo" data-go="8">第 8 步 Move all</a>，再看 <a href="#check">最後檢查</a></span></li>
+    </ol></dd>
+   </dl>
+  </div>
+ </div>
+ <div class="note strong"><b>兩個最常用的功能：</b><b>Per row</b> 就是統籌問你的「每個類別每行幾多個」（第 5 步）；<b>Move all</b> 用來在最後檢查時把全部標誌一起上下移，左右保持置中（第 8 步）。</div>
+</section>
+
+<section id="naming">
+ <p class="eyebrow">重要：先準備好標誌資料夾</p>
+ <h2>資料夾名稱前面的數字，<span class="hl">就是大小級別</span>。</h2>
+ <div class="note strong naming">
+  <ul class="rules">
+   <li><b>資料夾：</b><span class="k">數字-類別名</span>（1 最大，數字越大越細）</li>
+   <li><b>未定大小：</b>用字母，例如 <span class="k">A-</span></li>
+   <li><b>資料夾內的標誌：</b><span class="k">01_</span>、<span class="k">02_</span>、<span class="k">03_</span>……（決定先後次序）</li>
+  </ul>
+  <div class="tree" role="img" aria-label="例子：1-Platinum Partner 最大；2-Keystone Partners 較小；3-Wine Partner 再小；A-Venue Partner 稍後設定大小。">
+   <div class="troot">📁 Sample Event 2026 標誌/</div>
+   <div class="trow"><span class="tname">📁 <b>1</b>-Platinum Partner/</span><span class="tbar"><i style="width:100%"></i></span><span class="tlab">最大</span></div>
+   <div class="trow"><span class="tname">📁 <b>2</b>-Keystone Partners/</span><span class="tbar"><i style="width:60%"></i></span><span class="tlab">較小</span></div>
+   <div class="trow"><span class="tname">📁 <b>3</b>-Wine Partner/</span><span class="tbar"><i style="width:35%"></i></span><span class="tlab">再小</span></div>
+   <div class="trow later"><span class="tname">📁 <b>A</b>-Venue Partner/</span><span class="tbar"><i style="width:30%"></i></span><span class="tlab">稍後設定</span></div>
+  </div>
+  <h3>名稱亂？請代理改好</h3>
+  <div class="ba" role="img" aria-label="改名前：platinum、Keystone logos、wine、venue 資料夾，檔案 north-logo-final.svg、IMG_2031.png。改名後：1-Platinum Partner、2-Keystone Partners、3-Wine Partner、A-Venue Partner，檔案 01_Example North.svg、02_Sample Cedar.png。">
+   <div class="ba-col before"><p class="ba-t">改名前</p>
+    <div>📁 platinum</div><div>📁 Keystone logos</div><div class="f">north-logo-final.svg</div><div class="f">IMG_2031.png</div><div>📁 wine</div><div>📁 venue</div></div>
+   <div class="ba-arrow" aria-hidden="true">→</div>
+   <div class="ba-col after"><p class="ba-t">改名後</p>
+    <div>📁 <b>1</b>-Platinum Partner</div><div>📁 <b>2</b>-Keystone Partners</div><div class="f"><b>01_</b>Example North.svg</div><div class="f"><b>02_</b>Sample Cedar.png</div><div>📁 <b>3</b>-Wine Partner</div><div>📁 <b>A</b>-Venue Partner</div></div>
+  </div>
+  <dl class="ask">
+   <dt>經團隊統籌（剔「標誌更新任務」）</dt>
+   <dd><span class="say">請用標誌更新流程整理標誌資料夾：類別資料夾改名為 1-Platinum Partner、2-Keystone Partners、3-Wine Partner、A-Venue Partner（數字 = 大小級別，1 最大；字母 = 未定大小），每個資料夾內的標誌檔按清單次序改名為 01_、02_、03_……，改完告訴我改了甚麼。</span><button type="button" class="copy" data-copy="請用標誌更新流程整理標誌資料夾：類別資料夾改名為 1-Platinum Partner、2-Keystone Partners、3-Wine Partner、A-Venue Partner（數字 = 大小級別，1 最大；字母 = 未定大小），每個資料夾內的標誌檔按清單次序改名為 01_、02_、03_……，改完告訴我改了甚麼。">複製</button></dd>
+   <dt>直接交給標誌歸檔</dt>
+   <dd><span class="say">請把類別資料夾改名為 1-Platinum Partner、2-Keystone Partners、A-Venue Partner……（數字 = 大小級別，1 最大；字母 = 未定大小），並把資料夾內的標誌檔按清單次序改名為 01_、02_、03_……，改完核實每個檔案。</span><button type="button" class="copy" data-copy="請把類別資料夾改名為 1-Platinum Partner、2-Keystone Partners、A-Venue Partner……（數字 = 大小級別，1 最大；字母 = 未定大小），並把資料夾內的標誌檔按清單次序改名為 01_、02_、03_……，改完核實每個檔案。">複製</button> <span class="small">（Excel 清單的改動交給 Excel 記錄。）</span></dd>
+  </dl>
+  <p class="remind"><b>改名後：</b>在工具按 <span class="btn">Refresh</span>，或再按 <span class="btn">Open folder</span>。</p>
+  <details class="more"><summary>更多細節</summary>
+   <ul>
+    <li>數字後面用 <span class="k">-</span>、<span class="k">_</span>、空格或句號都可以；<span class="k">1</span> 和 <span class="k">01</span> 是同一級。</li>
+    <li>同一個數字 = 同一個大小；大小之後可以在工具內再調（第 4 步）。</li>
+    <li>頁面上的標題不顯示前面的數字或字母。</li>
+    <li>名稱一定要有數字或字母開頭，否則第一個英文字會被當成編號。</li>
+   </ul>
+  </details>
+ </div>
+</section>
+
+<section id="demo">
+ <p class="eyebrow">2. 標誌排版工具</p>
+ <h2>真正的工具，<span class="hl">一步一步</span>示範。</h2>
+ <p class="lead">下面是真正的標誌排版工具（同一個程式檔），載入了虛構的示例標誌；每一步的說明在示範下面。每一步都有「自己操作」和「交給標誌排版代理」兩個做法，代理的指示可以直接複製。</p>
+</section>
+</div>
+
+<div class="wrap wide">
+ <div class="player" id="player">
+  <div class="stagecol">
+   <div class="stage">
+    <div class="frame" id="frame">
+     <iframe id="tool" title="標誌排版工具示範（真正的工具，虛構的示例標誌）" sandbox="allow-scripts" tabindex="-1" loading="lazy" data-src="assets/logo-guide/tool/logo-layout-tool.html"></iframe>
+     <div class="fail">示範未能載入。請按下面的「列出全部步驟」看每一步的截圖。</div>
+    </div>
+   </div>
+   <div class="pnav" role="group" aria-label="示範控制">
+    <span class="cur" id="cur" aria-live="polite"></span>
+    <button type="button" class="wtext" id="prev">← 上一步</button>
+    <span id="dots" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center"></span>
+    <button type="button" class="wtext" id="next">下一步 →</button>
+    <button type="button" class="wtext play" id="play">⏸ 暫停</button>
+   </div>
+   <div class="phint"><span id="phint">示範不會儲存任何東西。自動播放：每一步做完會停幾秒再到下一步；按數字可以揀一步重複看。</span> <button type="button" class="linkbtn" id="listToggle" aria-pressed="false">列出全部步驟</button></div>
+  </div>
+
+  <div class="listbar"><button type="button" class="wtext" id="listBack">返回示範</button></div>
+  <ol class="gsteps" id="steps" aria-live="polite">
+   <li data-n="1">
+    <h3><span class="n">1<span class="of"> / 15</span></span>打開標誌排版工具</h3>
+    <span class="tie">工作卡第 5 步</span>
+    <p class="what">示範：工具剛打開，頁面是空的。按右上角 Help 看內置說明，再看中間的 Open folder。</p>
+    <dl>
+     <dt>自己操作</dt><dd>在團隊資料夾的 <span class="k">Logo Agent</span> 資料夾：Windows 雙擊 <span class="k">Open Logo Tool.vbs</span>，Mac 雙擊 <span class="k">Open Logo Tool.command</span>。瀏覽器會打開「Logo Layout」網頁。第一次用可以按右上角 <span class="btn">Help</span>。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請打開標誌排版工具。</span><button type="button" class="copy" data-copy="請打開標誌排版工具。">複製</button></dd>
+    </dl>
+    <p class="tip">用標誌更新流程時，統籌會自動叫標誌排版代理彈出這個網頁，你不用自己打開。</p>
+    <figure><img src="assets/logo-guide/shots/step-01.jpg" width="960" height="540" loading="lazy" alt="第 1 步：空白的標誌排版工具，中間有 Open folder 和 Try sample。"></figure>
+   </li>
+   <li data-n="2">
+    <h3><span class="n">2<span class="of"> / 15</span></span>開啟標誌資料夾</h3>
+    <span class="tie">工作卡第 5 步</span>
+    <p class="what">示範：按 Open folder，載入示例資料夾：4 個類別、13 個標誌。</p>
+    <dl>
+     <dt>自己操作</dt><dd>按頂部 <span class="btn">Open folder</span>，選項目的標誌資料夾。入面每個子資料夾是一個類別，例如 <span class="k">1-Platinum Partner</span>；前面的數字是大小級別（1 最大）。示範資料夾用底線 <span class="k">1_</span>，效果一樣。左上角會顯示「… categories · … logos」，數一數對不對。資料夾要怎樣命名，見上面的<a href="#naming">命名規則</a>。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請在標誌排版工具開啟這個項目的標誌資料夾，並告訴我有幾多個類別和標誌。</span><button type="button" class="copy" data-copy="請在標誌排版工具開啟這個項目的標誌資料夾，並告訴我有幾多個類別和標誌。">複製</button></dd>
+    </dl>
+    <p class="tip">標誌檔名前面的 <span class="k">NN_</span> 編號由標誌歸檔按清單排好，工具就按這個次序排列。</p>
+    <figure><img src="assets/logo-guide/shots/step-02.jpg" width="960" height="540" loading="lazy" alt="第 2 步：載入了 4 個類別、13 個示例標誌。"></figure>
+   </li>
+   <li data-n="3">
+    <h3><span class="n">3<span class="of"> / 15</span></span>揀顯示哪些類別和標誌</h3>
+    <span class="tie">工作卡第 4 步：包括哪些類別</span>
+    <p class="what">示範：取消剔選 Venue Partner，整個類別從頁面消失；再剔返。打開 Keystone Partners，取消剔選一個標誌再剔返。</p>
+    <dl>
+     <dt>自己操作</dt><dd>在左邊 <span class="btn">Logos on this page</span>，剔或取消剔選類別旁邊的方格。按類別名稱打開它，可以逐個標誌剔選。<span class="btn">Show all</span> 全部顯示。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">這次只包括 Platinum Partner 和 Keystone Partners，其他類別先隱藏。</span><button type="button" class="copy" data-copy="這次只包括 Platinum Partner 和 Keystone Partners，其他類別先隱藏。">複製</button></dd>
+    </dl>
+    <p class="tip">取消剔選只是不放在頁面和匯出，原檔不會刪除。</p>
+    <figure><img src="assets/logo-guide/shots/step-03.jpg" width="960" height="540" loading="lazy" alt="第 3 步：左邊類別清單，Keystone Partners 已打開，可以逐個標誌剔選。"></figure>
+   </li>
+   <li data-n="4">
+    <h3><span class="n">4<span class="of"> / 15</span></span>類別大小（%）</h3>
+    <p class="what">示範：Keystone Partners 由 60 改為 40（標誌細啲，每行可以放多啲）；Venue Partner 由 21 改為 35。</p>
+    <dl>
+     <dt>自己操作</dt><dd>在類別名稱旁邊的 <span class="btn">%</span> 方格輸入數字，按 Enter。灰色數字是建議大小，留空就用建議值。也可以點一下方格，滑鼠留在格內轉動滾輪微調。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把 Keystone Partners 設為 40%，Venue Partner 設為 35%。</span><button type="button" class="copy" data-copy="請把 Keystone Partners 設為 40%，Venue Partner 設為 35%。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-04.jpg" width="960" height="540" loading="lazy" alt="第 4 步：Keystone Partners 40%，Venue Partner 35%。"></figure>
+   </li>
+   <li data-n="5">
+    <h3><span class="n">5<span class="of"> / 15</span></span>每行幾多個（Per row）</h3>
+    <span class="tie">工作卡第 4 步：每個類別每行幾多個</span>
+    <p class="what">示範：Keystone Partners 的 Per row 先輸入 <b>2</b>（每行 2 個，排成 5 行），再輸入 <b>3,4,3</b>（第一行 3 個、第二行 4 個、第三行 3 個）。</p>
+    <dl>
+     <dt>自己操作</dt><dd>在類別下面的 <span class="btn">Per row</span> 輸入：
+      <ul>
+       <li>一個數字：每行一樣多，例如 <span class="k">4</span>；</li>
+       <li>用逗號分開的次序：例如 <span class="k">3,3,1</span>，最後一個數字會一直用落去；</li>
+       <li><span class="k">auto</span>：由工具自動排，盡量少行而平均。</li>
+      </ul>按 Enter，頁面即時更新。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把 Keystone Partners 排成每行 3、4、3 個（Per row 3,4,3）。</span><button type="button" class="copy" data-copy="請把 Keystone Partners 排成每行 3、4、3 個（Per row 3,4,3）。">複製</button></dd>
+    </dl>
+    <p class="tip">一行放太多，標誌會超出頁面：先減少類別大小（第 4 步），或看 Size table &amp; checks（第 14 步）。</p>
+    <figure><img src="assets/logo-guide/shots/step-05.jpg" width="960" height="540" loading="lazy" alt="第 5 步：Keystone Partners 的 Per row 是 3,4,3，頁面排成 3、4、3 個一行。"></figure>
+   </li>
+   <li data-n="6">
+    <h3><span class="n">6<span class="of"> / 15</span></span>群組和並排</h3>
+    <p class="what">示範：按 Add group 新增 Group 1，把 Wine Partner 和 Venue Partner 拖入群組，再拖到同一行（Wine 左、Venue 右）。</p>
+    <dl>
+     <dt>自己操作</dt><dd>按 <span class="btn">Add group</span>。用類別左邊的 <span class="k">⠿</span> 把手把類別拖入群組。拖到另一個類別的左邊或右邊：同一行並排；拖到上面或下面：另起一行。按住 Ctrl 拖動：複製類別。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把 Wine Partner 和 Venue Partner 放在同一行，Wine 在左、Venue 在右。</span><button type="button" class="copy" data-copy="請把 Wine Partner 和 Venue Partner 放在同一行，Wine 在左、Venue 在右。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-06.jpg" width="960" height="540" loading="lazy" alt="第 6 步：Group 1 入面 Wine Partner 和 Venue Partner 排在同一行。"></figure>
+   </li>
+   <li data-n="7">
+    <h3><span class="n">7<span class="of"> / 15</span></span>單一標誌：大小和位置</h3>
+    <p class="what">示範：在頁面點選 Example Lumen，用滾輪放大，拖動位置，再按 Reset selected hand edits 還原。</p>
+    <dl>
+     <dt>自己操作</dt><dd>在頁面點一下標誌（上面會顯示百分比）。滑鼠留在標誌上轉動滾輪：放大或縮小；直接拖動：移位；方向鍵：微調。<span class="btn">Reset selected hand edits</span> 還原選中的標誌，<span class="btn">Clear selection</span> 取消選取。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把 Example Lumen 放大 10%。</span><button type="button" class="copy" data-copy="請把 Example Lumen 放大 10%。">複製</button></dd>
+    </dl>
+    <p class="tip">標誌的先後次序跟檔名的 <span class="k">NN_</span> 編號。要改次序，告訴統籌，它會先更新清單和檔名，比在頁面逐個拖更準確。</p>
+    <figure><img src="assets/logo-guide/shots/step-07.jpg" width="960" height="540" loading="lazy" alt="第 7 步：選取單一標誌，再按 Reset selected hand edits 還原。"></figure>
+   </li>
+   <li data-n="8">
+    <h3><span class="n">8<span class="of"> / 15</span></span>全部一起移動（Move all）</h3>
+    <span class="tie">工作卡第 6 步：最後微調</span>
+    <p class="what">示範：開啟 Move all，在頁面向下拖。虛線是頁面中線，全部標誌一起上下移動，左右保持置中。然後在 Properties → Position 看數值，按 Re-centre 回到中間。</p>
+    <dl>
+     <dt>自己操作</dt><dd>按頁面上方的 <span class="btn">Move all</span>（按下後會變色），在頁面按住向上或向下拖，放手就完成；再按一次 Move all 關閉。要精確數值：右邊 Properties → <span class="btn">Position</span> → <span class="btn">Move all up / down</span> 輸入數字；<span class="btn">Re-centre</span> 回到正中。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把全部標誌一起向下移 20 mm，左右保持置中。</span><button type="button" class="copy" data-copy="請把全部標誌一起向下移 20 mm，左右保持置中。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-08.jpg" width="960" height="540" loading="lazy" alt="第 8 步：Properties 的 Position，有 Move all up / down 和 Re-centre。"></figure>
+   </li>
+   <li data-n="9">
+    <h3><span class="n">9<span class="of"> / 15</span></span>頁面尺寸（Page setup）</h3>
+    <span class="tie">工作卡第 4 步：總尺寸</span>
+    <p class="what">示範：Properties → Page setup → Size 改為 IG post 1080 × 1440（和下一步的示例底圖一樣大）。</p>
+    <dl>
+     <dt>自己操作</dt><dd>右邊 Properties → <span class="btn">Page setup</span>：<span class="btn">Size</span> 揀 A4、A3、IG post 等；或揀 Custom (mm)／Custom (px)，再填 Width × height。<span class="btn">Portrait</span>／<span class="btn">Landscape</span> 轉方向，<span class="btn">Margin</span> 是四邊留白。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把頁面設為 3000 × 4000 px，四邊留白 36 px。</span><button type="button" class="copy" data-copy="請把頁面設為 3000 × 4000 px，四邊留白 36 px。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-09.jpg" width="960" height="540" loading="lazy" alt="第 9 步：Page setup 的 Size 是 IG post 1080 × 1440。"></figure>
+   </li>
+   <li data-n="10">
+    <h3><span class="n">10<span class="of"> / 15</span></span>參考圖（底圖）</h3>
+    <p class="what">示範：Reference image → Load image… 載入一張示例底圖（虛構的「Sample Event 2026」：上下深藍色橫條、金色線、中間白色），頁面自動變成底圖的尺寸 1080 × 1440；再用 Position 把全部標誌移入中間的白色位置。</p>
+    <dl>
+     <dt>自己操作</dt><dd>Properties → <span class="btn">Reference image</span> → <span class="btn">Load image…</span>，揀你的設計稿。頁面會變成圖片的尺寸；<span class="btn">Opacity</span> 調透明度，<span class="btn">Fit</span> 揀擺放方式。底圖預設不會匯出；要一併匯出，剔 <span class="btn">Include in SVG export (as background)</span>。</dd>
+     <dt>交給標誌排版代理</dt><dd>底圖要你自己按 Load image… 載入。載入後可以說：<span class="say">請把全部標誌移入底圖中間的白色位置，避開上下的深色橫條。</span><button type="button" class="copy" data-copy="請把全部標誌移入底圖中間的白色位置，避開上下的深色橫條。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-10.jpg" width="960" height="540" loading="lazy" alt="第 10 步：示例底圖已載入，標誌放在中間的白色位置。"></figure>
+   </li>
+   <li data-n="11">
+    <h3><span class="n">11<span class="of"> / 15</span></span>間距（Spacing）</h3>
+    <p class="what">示範：Properties → Spacing，把 Gap G（標誌之間的基本間距）改為 40，再把 Extra between rows（行與行之間額外加的距離）改為 24，頁面即時拉開。</p>
+    <dl>
+     <dt>自己操作</dt><dd>右邊 Properties → <span class="btn">Spacing</span>：
+      <ul>
+       <li><span class="btn">Gap G</span>：標誌之間的基本間距；</li>
+       <li><span class="btn">Between categories</span>：類別之間的距離，以 G 的倍數計（例如 2 = 兩個 G）；</li>
+       <li><span class="btn">Extra between logos</span>：同一行標誌之間再加的距離；</li>
+       <li><span class="btn">Extra between rows</span>：行與行之間再加的距離。</li>
+      </ul>單位跟頁面一樣（px 或 mm）。輸入數字後按 Enter。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把標誌之間的間距（Gap G）改為 40 px，行與行之間再加 24 px。</span><button type="button" class="copy" data-copy="請把標誌之間的間距（Gap G）改為 40 px，行與行之間再加 24 px。">複製</button></dd>
+    </dl>
+    <p class="tip">間距加大，標誌可能要縮細才放得下；改完看看 Size table &amp; checks（第 14 步）。</p>
+    <figure><img src="assets/logo-guide/shots/step-11.jpg" width="960" height="540" loading="lazy" alt="第 11 步：Spacing 已打開，Gap G 是 40，Extra between rows 是 24。"></figure>
+   </li>
+   <li data-n="12">
+    <h3><span class="n">12<span class="of"> / 15</span></span>標題文字（Headings）</h3>
+    <p class="what">示範：把 Platinum Partner 的標題改為「白金伙伴 Platinum Partner」；再打開 Properties → Headings，把字型改為 Times New Roman、Bold、22 pt、深藍色 #274c69，最後剔選 Include headings in exports。</p>
+    <dl>
+     <dt>自己操作</dt><dd>打開類別，在 <span class="btn">Heading</span> 輸入頁面上的標題（不會改資料夾名稱）。右邊 Properties → <span class="btn">Headings</span>：
+      <ul>
+       <li><span class="btn">Font family</span>、<span class="btn">Font style</span>、<span class="btn">Text size</span>（pt）、<span class="btn">Text colour</span>（可以直接輸入 #RRGGBB）；</li>
+       <li><span class="btn">Heading to logos</span>：標題和標誌之間的距離；<span class="btn">Lines either side</span> 和 <span class="btn">Line colour</span>：標題兩邊的線；</li>
+       <li><span class="btn">Show category headings</span>：顯示或隱藏標題；<span class="btn">Include headings in exports</span>：要標題出現在匯出的 SVG 就剔選。</li>
+      </ul></dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把 Platinum Partner 的標題改為「白金伙伴 Platinum Partner」，標題用 Times New Roman、粗體、22 pt、顏色 #274c69，匯出時包括標題。</span><button type="button" class="copy" data-copy="請把 Platinum Partner 的標題改為「白金伙伴 Platinum Partner」，標題用 Times New Roman、粗體、22 pt、顏色 #274c69，匯出時包括標題。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-12.jpg" width="960" height="540" loading="lazy" alt="第 12 步：Headings 已打開，字型、大小、顏色已改，Include headings in exports 已剔選。"></figure>
+   </li>
+   <li data-n="13">
+    <h3><span class="n">13<span class="of"> / 15</span></span>復原（Undo）</h3>
+    <p class="what">示範：把 Per row 改為 2，然後按頂部的復原箭咀，回到 3,4,3。</p>
+    <dl>
+     <dt>自己操作</dt><dd>頂部的 <span class="btn">↶ Undo</span>（Ctrl + Z）復原上一步，<span class="btn">↷ Redo</span>（Ctrl + Y）重做。最多記錄 60 步，重新開資料夾後會清空。它只復原設定，不會改動標誌原檔。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請把剛才的改動改返之前的樣子。</span><button type="button" class="copy" data-copy="請把剛才的改動改返之前的樣子。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-13.jpg" width="960" height="540" loading="lazy" alt="第 13 步：按 Undo 之後，Per row 回到 3,4,3。"></figure>
+   </li>
+   <li data-n="14">
+    <h3><span class="n">14<span class="of"> / 15</span></span>檢查尺寸（Size table &amp; checks）</h3>
+    <span class="tie">工作卡第 6 步：最後檢查</span>
+    <p class="what">示範：按頁面下面的 Size table &amp; checks，查看每個標誌的尺寸和警告。</p>
+    <dl>
+     <dt>自己操作</dt><dd>按頁面下方 <span class="btn">Size table &amp; checks</span> 展開表格，看看有沒有超出頁面或太細的警告。</dd>
+     <dt>交給標誌排版代理</dt><dd><span class="say">請檢查 Size table &amp; checks，告訴我有沒有警告。</span><button type="button" class="copy" data-copy="請檢查 Size table &amp; checks，告訴我有沒有警告。">複製</button></dd>
+    </dl>
+    <figure><img src="assets/logo-guide/shots/step-14.jpg" width="960" height="540" loading="lazy" alt="第 14 步：Size table &amp; checks 已展開。"></figure>
+   </li>
+   <li data-n="15">
+    <h3><span class="n">15<span class="of"> / 15</span></span>儲存設定和匯出 SVG</h3>
+    <span class="tie">只在你明確說時</span>
+    <p class="what">示範：打開 Settings 看 Save settings、Download settings 和 Load settings，再按 Export SVG（示範內已關閉，不會真的儲存）。三個設定按鈕的分別見下表。</p>
+    <dl>
+     <dt>自己操作</dt><dd>按 <span class="btn">Settings</span> → <span class="btn">Save settings</span>（<b>建議</b>）：設定存入標誌資料夾內的 <span class="k">logo-layout.json</span>，下次開同一個資料夾會自動讀回。你親手改動時，工具約 1 秒後也會自動存入同一個檔案。<span class="btn">Download settings</span> 只是另外一份備份。成品按右上角 <span class="btn">Export SVG</span>。</dd>
+     <dt>交給標誌排版代理</dt><dd>代理只會在你明確說時才儲存或匯出：<span class="say">請儲存設定。</span><button type="button" class="copy" data-copy="請儲存設定。">複製</button> <span class="say">請匯出 SVG。</span><button type="button" class="copy" data-copy="請匯出 SVG。">複製</button></dd>
+    </dl>
+    <table class="savetab">
+     <thead><tr><th>按鈕</th><th>存去邊</th><th>用途</th></tr></thead>
+     <tbody>
+      <tr class="rec"><td><b>Save settings</b> <span class="rectag">建議</span></td><td>標誌資料夾內的 <span class="k">logo-layout.json</span></td><td>儲存這次排版；下次開同一個資料夾自動讀回</td></tr>
+      <tr><td>Download settings</td><td>瀏覽器的「下載」資料夾（<span class="k">logo-layout.json</span>）</td><td>額外備份，可以保留或傳給別人</td></tr>
+      <tr><td>Load settings</td><td>你揀的 <span class="k">.json</span> 檔</td><td>把以前存的設定套用到已開啟的同一個標誌資料夾</td></tr>
+      <tr><td>Export SVG</td><td>標誌資料夾內的 <span class="k">_exports</span>／<span class="k">資料夾名_layout_日期-時間.svg</span></td><td>成品檔</td></tr>
+     </tbody>
+    </table>
+    <p class="tip">自動儲存：寫入同一個 <span class="k">logo-layout.json</span>（瀏覽器也會記住一份）。如果瀏覽器沒有寫入資料夾的權限，設定只存在瀏覽器內，SVG 會改為下載到「下載」資料夾。</p>
+    <figure><img src="assets/logo-guide/shots/step-15.jpg" width="960" height="540" loading="lazy" alt="第 15 步：右上角的 Settings 和 Export SVG。"></figure>
+   </li>
+  </ol>
+ </div>
+</div>
+
+<div class="wrap">
+<section id="check">
+ <p class="eyebrow">3. 最後檢查</p>
+ <h2>排好之後，<span class="hl">你要檢查甚麼</span>。</h2>
+ <p class="lead">統籌通知你排版完成後（工作卡第 6 步），在網頁上逐項看一看。</p>
+ <ul class="checks">
+  <li><span>統籌報告中<b>「未解決」</b>的項目：例如缺少的標誌、要改名或移動的檔案。</span></li>
+  <li><span><b>清單狀態</b>：Excel 清單上已歸檔的標誌是否標示完成。</span></li>
+  <li><span><b>網頁上的排版</b>：類別齊不齊、次序對不對、每行數量（Per row）、全部標誌是否置中（Move all／Re-centre）、Size table &amp; checks 有沒有警告。</span></li>
+  <li><span><b>儲存和匯出</b>：要儲存設定或匯出 SVG，要你明確說 <span class="say">儲存</span> 或 <span class="say">匯出 SVG</span>。代理不會自己儲存或匯出。</span></li>
+ </ul>
+ <div class="note">你親手在工具內改動會自動儲存；代理則只在你說「儲存」時才儲存。不肯定時，先用 Settings → Download settings 備份。</div>
+</section>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>標誌更新流程：詳細教學</b> · 版本 2026-12-08 · 配合<a class="back-sop" href="交接 SOP.html#daily">交接指南</a>工作卡 4</p>
+  <p>示範用的是標誌排版工具的原裝程式檔，配上虛構的示例標誌和示例底圖；示範在本頁內執行，不會讀取、儲存或匯出任何檔案。Mac 的啟動方法見 <a href="https://github.com/ninawntung/2d-agent-team-handover/blob/main/MAC.md">Mac 設定指南</a>。</p>
+ </div>
+</footer>
+
+<noscript><style>.listbar,.stagecol,.phint{display:none!important}</style></noscript>
+<script>
+(function(){
+'use strict';
+var root=document.documentElement; root.classList.add('js');
+
+/* Back links: the offline package opens 交接 SOP.html; the website copy opens index.html. */
+if(location.pathname.indexOf('/docs/')>=0||/github\.io$/.test(location.hostname)){
+ [].forEach.call(document.querySelectorAll('a.back-sop'),function(a){a.href='index.html#daily';});
+}
+
+/* Copy buttons, as in the SOP. */
+[].forEach.call(document.querySelectorAll('button.copy'),function(b){
+ b.addEventListener('click',function(){
+  var t=b.getAttribute('data-copy'),done=function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製';},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+ });
+});
+
+/* The walkthrough: the real tool in a sandboxed iframe, driven step by step through postMessage.
+   Auto-play moves through the steps; choosing a step stops auto-play and repeats that step.
+   Hover or keyboard focus pauses auto-play; off-screen, nothing runs. Reduced motion: no animation, final state only. */
+var player=document.getElementById('player'), frame=document.getElementById('frame'), tool=document.getElementById('tool');
+var lis=[].slice.call(document.querySelectorAll('#steps>li')), N=lis.length;
+var dotsBox=document.getElementById('dots'), play=document.getElementById('play'), hint=document.getElementById('phint');
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var st={i:0,auto:!reduce,hover:false,focus:false,visible:false,ready:false,running:false,listMode:false}, timer=null, started=false;
+var dots=lis.map(function(li,k){
+ var b=document.createElement('button'); b.type='button'; b.className='wn'; b.textContent=k+1;
+ b.setAttribute('aria-label','第 '+(k+1)+' 步：'+li.querySelector('h3').textContent.replace(/^\d+\s*\/\s*\d+/,'').trim());
+ b.addEventListener('click',function(){ stopAuto(); show(k); });
+ dotsBox.appendChild(b); return b;
+});
+function fit(){ var w=frame.clientWidth; if(w) frame.style.setProperty('--k',w/1280); }
+if('ResizeObserver' in window) new ResizeObserver(fit).observe(frame); else window.addEventListener('resize',fit);
+fit();
+function hi(){ return getComputedStyle(root).getPropertyValue('--g-hi').trim()||'#0c6b64'; }
+function send(){
+ if(!st.ready||!tool.contentWindow) return;
+ clearTimeout(timer); st.running=true;
+ tool.contentWindow.postMessage({lg:'go',step:st.i+1,mode:reduce?'final':'animate',hi:hi()},'*');
+}
+function mark(){
+ lis.forEach(function(li,k){ li.classList.toggle('on',k===st.i); });
+ dots.forEach(function(d,k){ d.setAttribute('aria-current',k===st.i?'true':'false'); });
+ var h=lis[st.i].querySelector('h3').cloneNode(true), nn=h.querySelector('.n'); if(nn) nn.remove();
+ document.getElementById('cur').innerHTML='<span class="n">'+(st.i+1)+' / '+N+'</span>'+h.textContent.trim().replace(/[<>&]/g,'');
+}
+function show(k){ st.i=(k+N)%N; mark(); if(st.visible||started) send(); }
+function stopAuto(){ st.auto=false; showPlay(); }
+function showPlay(){ play.textContent=st.auto?'⏸ 暫停':'▶ 自動播放'; play.setAttribute('aria-pressed',st.auto?'true':'false');
+ hint.textContent='示範不會儲存任何東西。'+(reduce?'已設定減少動態效果：每一步直接顯示結果，請用數字或「下一步」。':st.auto?'自動播放：每一步做完會停幾秒再到下一步；按數字可以揀一步重複看。':'這一步會重複示範。按「下一步」繼續，或按「▶ 自動播放」。'); }
+function after(){
+ st.running=false; if(reduce) return;
+ timer=setTimeout(function(){
+  if(!st.visible||st.listMode||document.hidden){ return; }
+  if(st.auto&&!st.hover&&!st.focus) show(st.i+1); else send();
+ }, st.auto?2600:3200);
+}
+window.addEventListener('message',function(e){
+ if(e.source!==tool.contentWindow||!e.data||typeof e.data!=='object') return;
+ if(e.data.lg==='ready'){ st.ready=true; if(st.visible){ started=true; send(); } }
+ else if(e.data.lg==='done'&&e.data.step===st.i+1) after();
+ else if(e.data.lg==='error'){ st.running=false; frame.classList.add('failed'); }
+});
+document.getElementById('prev').addEventListener('click',function(){ stopAuto(); show(st.i-1); });
+document.getElementById('next').addEventListener('click',function(){ stopAuto(); show(st.i+1); });
+play.addEventListener('click',function(){ st.auto=!st.auto; showPlay(); if(st.auto&&!st.running) show(st.i+1); });
+player.addEventListener('mouseenter',function(){st.hover=true;});
+player.addEventListener('mouseleave',function(){st.hover=false;});
+player.addEventListener('focusin',function(){st.focus=true;});
+player.addEventListener('focusout',function(){st.focus=player.contains(document.activeElement);});
+player.addEventListener('keydown',function(e){
+ if(e.target.closest&&e.target.closest('.gsteps')) return;
+ if(e.key==='ArrowLeft'){e.preventDefault();stopAuto();show(st.i-1);}
+ else if(e.key==='ArrowRight'){e.preventDefault();stopAuto();show(st.i+1);}
+});
+/* Load the tool only now, so its "ready" message always finds this listener.
+   Website: a fully sandboxed iframe (no storage, downloads or pop-ups).
+   Opened from the package folder (file://): the browser will not let a fully sandboxed file load the demo script
+   next to it, so the iframe keeps scripts and its own file origin, still without downloads or pop-ups; the demo
+   script switches off every save, export and folder action. */
+if(location.protocol==='file:') tool.setAttribute('sandbox','allow-scripts allow-same-origin');
+tool.src=tool.getAttribute('data-src');
+document.addEventListener('visibilitychange',function(){ if(!document.hidden&&st.visible&&!st.running&&started) send(); });
+if('IntersectionObserver' in window){
+ new IntersectionObserver(function(es){
+  var was=st.visible; st.visible=es[0].isIntersecting;
+  if(st.visible&&!was&&st.ready&&!st.running&&!st.listMode){ started=true; send(); }
+ },{threshold:.35}).observe(frame);
+} else st.visible=true;
+/* Links in section 1 open the matching step. */
+[].forEach.call(document.querySelectorAll('a[data-go]'),function(a){
+ a.addEventListener('click',function(){ if(st.listMode) toggleList(); stopAuto(); show(+a.getAttribute('data-go')-1); started=true;
+  setTimeout(function(){ player.scrollIntoView({block:'start'}); },0); });
+});
+/* Reading mode: every step with its real screenshot. */
+var listBtn=document.getElementById('listToggle');
+function toggleList(){
+ st.listMode=!st.listMode; player.classList.toggle('all',st.listMode);
+ listBtn.textContent=st.listMode?'返回示範':'列出全部步驟'; listBtn.setAttribute('aria-pressed',st.listMode?'true':'false');
+ if(!st.listMode){ fit(); send(); } else { clearTimeout(timer); }
+}
+listBtn.addEventListener('click',toggleList);
+document.getElementById('listBack').addEventListener('click',function(){ toggleList(); player.scrollIntoView({block:'start'}); });
+mark(); showPlay();
+window.__guide={state:function(){return {i:st.i,auto:st.auto,ready:st.ready,running:st.running,visible:st.visible,listMode:st.listMode};},show:show,stopAuto:stopAuto};
+})();
+
+/* Fade each section in once as it scrolls into view (as in the SOP). */
+(function(){
+ if(!('IntersectionObserver' in window)) return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var items=[].slice.call(document.querySelectorAll('main section'));
+ items.forEach(function(el){ [].forEach.call(el.children,function(c,i){ c.style.setProperty('--i',Math.min(i,5)); }); });
+ var vh=window.innerHeight||document.documentElement.clientHeight;
+ items.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<vh&&r.bottom>0) el.classList.add('in','now'); });
+ document.documentElement.classList.add('reveal');
+ var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); },{rootMargin:'0px 0px -6% 0px',threshold:0});
+ items.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
+ window.addEventListener('hashchange',function(){ var el=document.getElementById(decodeURIComponent(location.hash.slice(1))); var sec=el&&(el.matches('section')?el:el.closest('section')); if(sec) sec.classList.add('in'); });
+})();
+
+/* Nav: highlight the section in view. */
+(function(){
+ var links={}; [].forEach.call(document.querySelectorAll('.topbar nav a'),function(a){ links[a.getAttribute('href').slice(1)]=a; });
+ if(!('IntersectionObserver' in window)) return;
+ var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ for(var k in links) links[k].classList.toggle('active',k===en.target.id); } }); },{rootMargin:'-60px 0px -55% 0px'});
+ ['flow','naming','demo','check'].forEach(function(id){ var s=document.getElementById(id); if(s) io.observe(s); });
+})();
+</script>
+</body>
+</html>

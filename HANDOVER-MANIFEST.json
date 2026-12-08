@@ -1,12 +1,12 @@
 {
   "schema": "handover-distribution-inventory-v1",
-  "updated": "2026-12-08T14:34:34",
+  "updated": "2026-12-08T16:31:20",
   "purpose": "Current clean distribution inventory; historical preparation records are retained outside the deliverable.",
   "inventory_excludes": [
     "HANDOVER-MANIFEST.json (self hash would be recursive)"
   ],
-  "file_count_excluding_manifest": 120,
-  "bytes_excluding_manifest": 128602949,
+  "file_count_excluding_manifest": 157,
+  "bytes_excluding_manifest": 130861931,
   "excluded_runtime_and_development": [
     "Requests",
     "Live",
@@ -18,7 +18,8 @@
     "Information",
     "Preview Support",
     "section-5-colour-options.html",
-    "__pycache__"
+    "__pycache__",
+    ".local"
   ],
   "retained_dependencies": [
     "Logo Agent/runtime/node.exe is used by Open Logo Tool.vbs",
@@ -379,9 +380,14 @@
       "sha256": "201973f753fb808fb08fb06cb1ec5c949da743afdfb384ddd343644d9f6c727d"
     },
     {
+      "path": "Logo Agent/logo-i18n-tests.cjs",
+      "bytes": 13851,
+      "sha256": "ec629439fea26ce57520247646c984ef3b60504213aec76b81030bd7247ab3cc"
+    },
+    {
       "path": "Logo Agent/logo-layout-tool.html",
-      "bytes": 192602,
-      "sha256": "66a46e318564c2e07a8517845f1250835f1bfa5c294cb59f1b3f2042ff3e67c8"
+      "bytes": 222239,
+      "sha256": "dcccc351dae80ba45d2dc1c9773c8e6e66e765e908f2271c85f55d6dfc6e336c"
     },
     {
       "path": "Logo Agent/logo-platform-tests.cjs",
@@ -460,8 +466,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8606,
-      "sha256": "0ab4d15ef44b71871fe65dcb72372ac527401e2a1cf60ad2e696b53b94230ec5"
+      "bytes": 9208,
+      "sha256": "6519957a208efe5712ed5271d421379576759522ad51e6a33fa7e56ead4aeff9"
     },
     {
       "path": "SETUP.md",
@@ -610,8 +616,93 @@
     },
     {
       "path": "WEBSITE.md",
-      "bytes": 656,
-      "sha256": "b58ab91fbcc9e25c0171705f959068c6226bd79cbd890e0a640dd1019149a1c1"
+      "bytes": 1488,
+      "sha256": "31bca10a32fa51b2eb57d6213b6e360b05039c1dee26fff82756ee550b941eb0"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-01.jpg",
+      "bytes": 31162,
+      "sha256": "b25323fd54b2097cbd4e2f2f9c823ffc795f9d6bbc4e3ed99a39714ea9af6341"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-02.jpg",
+      "bytes": 53412,
+      "sha256": "780d54d5ef8a35f8987b99809b0ebff32ee6b5c6f3f2aecd44fdc8ef9a972254"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-03.jpg",
+      "bytes": 55723,
+      "sha256": "a1b59d4ffab246e30fb87efe93b48ef03f816ef7757aebf91676a855b21b6af4"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-04.jpg",
+      "bytes": 49781,
+      "sha256": "f58730c0c43e7db49998d78f122497274d399b9c56780226a084e40595dfd89a"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-05.jpg",
+      "bytes": 49650,
+      "sha256": "2bcd4a009eb885e0ff5d5cf1670d8e9f432a1d01f602d3cbd50984aec3be0153"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-06.jpg",
+      "bytes": 53004,
+      "sha256": "c1de64368f6c8f36ff48e6ac78aecd4369e299e99180518851e47afba932b16e"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-07.jpg",
+      "bytes": 51070,
+      "sha256": "7a41bdd2eff765a9b5588ec99c71ffbc4131aa0583acc2bf572be8ea5003c4f6"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-08.jpg",
+      "bytes": 55361,
+      "sha256": "a824f61e66da05d183bcf623934344fa0354492f49760c1bdef4029d60f8ef41"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-09.jpg",
+      "bytes": 57918,
+      "sha256": "5313628b8500117062ca946a87a69fe4b53be1bfa4ee456e36c45160331171df"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-10.jpg",
+      "bytes": 64686,
+      "sha256": "98c09aa48734d3f9553a4d12532226eb514785513047a51b220f30945604690b"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-11.jpg",
+      "bytes": 59164,
+      "sha256": "d8c012eda6d13463c09eb861299b6dc6b8af78f9bec0b66aafee05b106891321"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-12.jpg",
+      "bytes": 64845,
+      "sha256": "84a8d8f85d8c472c8a0d21c9e79a2175ee0d691e626f4e08048f3216e00526de"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-13.jpg",
+      "bytes": 54655,
+      "sha256": "ee16474a509e7e8652d03a6c0c6975d1971c0b7bb17480f702c269ae713a7d86"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-14.jpg",
+      "bytes": 70241,
+      "sha256": "bc57dcb32249565858d48c380222fd4ff8e48c1587d959660cbddef09102c83e"
+    },
+    {
+      "path": "assets/logo-guide/shots/step-15.jpg",
+      "bytes": 56456,
+      "sha256": "f55646502650238c893932ce7df487a0cff7ff21a001854302b94f0dc74776e4"
+    },
+    {
+      "path": "assets/logo-guide/tool/logo-bridge.js",
+      "bytes": 26890,
+      "sha256": "5b27e8982bb317a02f5a27bfc3006e06b13b8027897a83d62ade5fa5060485b6"
+    },
+    {
+      "path": "assets/logo-guide/tool/logo-layout-tool.html",
+      "bytes": 192602,
+      "sha256": "66a46e318564c2e07a8517845f1250835f1bfa5c294cb59f1b3f2042ff3e67c8"
     },
     {
       "path": "docs/.nojekyll",
@@ -619,14 +710,135 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "docs/assets/logo-guide/shots/step-01.jpg",
+      "bytes": 31162,
+      "sha256": "b25323fd54b2097cbd4e2f2f9c823ffc795f9d6bbc4e3ed99a39714ea9af6341"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-02.jpg",
+      "bytes": 53412,
+      "sha256": "780d54d5ef8a35f8987b99809b0ebff32ee6b5c6f3f2aecd44fdc8ef9a972254"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-03.jpg",
+      "bytes": 55723,
+      "sha256": "a1b59d4ffab246e30fb87efe93b48ef03f816ef7757aebf91676a855b21b6af4"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-04.jpg",
+      "bytes": 49781,
+      "sha256": "f58730c0c43e7db49998d78f122497274d399b9c56780226a084e40595dfd89a"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-05.jpg",
+      "bytes": 49650,
+      "sha256": "2bcd4a009eb885e0ff5d5cf1670d8e9f432a1d01f602d3cbd50984aec3be0153"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-06.jpg",
+      "bytes": 53004,
+      "sha256": "c1de64368f6c8f36ff48e6ac78aecd4369e299e99180518851e47afba932b16e"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-07.jpg",
+      "bytes": 51070,
+      "sha256": "7a41bdd2eff765a9b5588ec99c71ffbc4131aa0583acc2bf572be8ea5003c4f6"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-08.jpg",
+      "bytes": 55361,
+      "sha256": "a824f61e66da05d183bcf623934344fa0354492f49760c1bdef4029d60f8ef41"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-09.jpg",
+      "bytes": 57918,
+      "sha256": "5313628b8500117062ca946a87a69fe4b53be1bfa4ee456e36c45160331171df"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-10.jpg",
+      "bytes": 64686,
+      "sha256": "98c09aa48734d3f9553a4d12532226eb514785513047a51b220f30945604690b"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-11.jpg",
+      "bytes": 59164,
+      "sha256": "d8c012eda6d13463c09eb861299b6dc6b8af78f9bec0b66aafee05b106891321"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-12.jpg",
+      "bytes": 64845,
+      "sha256": "84a8d8f85d8c472c8a0d21c9e79a2175ee0d691e626f4e08048f3216e00526de"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-13.jpg",
+      "bytes": 54655,
+      "sha256": "ee16474a509e7e8652d03a6c0c6975d1971c0b7bb17480f702c269ae713a7d86"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-14.jpg",
+      "bytes": 70241,
+      "sha256": "bc57dcb32249565858d48c380222fd4ff8e48c1587d959660cbddef09102c83e"
+    },
+    {
+      "path": "docs/assets/logo-guide/shots/step-15.jpg",
+      "bytes": 56456,
+      "sha256": "f55646502650238c893932ce7df487a0cff7ff21a001854302b94f0dc74776e4"
+    },
+    {
+      "path": "docs/assets/logo-guide/tool/logo-bridge.js",
+      "bytes": 26890,
+      "sha256": "5b27e8982bb317a02f5a27bfc3006e06b13b8027897a83d62ade5fa5060485b6"
+    },
+    {
+      "path": "docs/assets/logo-guide/tool/logo-layout-tool.html",
+      "bytes": 192602,
+      "sha256": "66a46e318564c2e07a8517845f1250835f1bfa5c294cb59f1b3f2042ff3e67c8"
+    },
+    {
       "path": "docs/index.html",
-      "bytes": 111779,
-      "sha256": "5914988e20976b3ed7c591b314a20acefc33bf82cd2b8812f48f326611290093"
+      "bytes": 111996,
+      "sha256": "49d97d66074738f36eee01fba48885eb2db39818f87faea82b1ae2ace9bcc1e8"
+    },
+    {
+      "path": "docs/logo-layout-guide.html",
+      "bytes": 60193,
+      "sha256": "b98d63b95ef8a401a39ddad4e9ba905f355a34c3c3c1cacdd255c0cfa70fa5a0"
+    },
+    {
+      "path": "logo-layout-guide.html",
+      "bytes": 60193,
+      "sha256": "b98d63b95ef8a401a39ddad4e9ba905f355a34c3c3c1cacdd255c0cfa70fa5a0"
     },
     {
       "path": "交接 SOP.html",
-      "bytes": 111354,
-      "sha256": "d1d32e8f88c620327f4029e228a416d785d4bacf1dd6199a2e09e5306e493d40"
+      "bytes": 111571,
+      "sha256": "8bc85a5f50c287fb33010cb0f43c83ea6849df2f09e4d739e5f7d874b709f80a"
     }
-  ]
+  ],
+  "round12": {
+    "date": "2026-12-08",
+    "summary": "Rounds 12 to 12e. Logo update guide redone as the detailed guide for SOP job card 4: card 4 overview (with a file-name example), an emphasised folder naming section (number = size tier, letter = size later, 01_ file order, before/after rename example), and a 15-step walkthrough of the real Logo Layout Tool, full width, with fictional sample logos and a fictional 1080 x 1440 backdrop. Step 15 explains Save settings (recommended), Download settings, Load settings, auto-save and Export SVG. SOP job card 4 gains one detailed-guide link.",
+    "guide_files": [
+      "logo-layout-guide.html",
+      "docs/logo-layout-guide.html (identical copy)"
+    ],
+    "added": [
+      "assets/logo-guide/tool/logo-layout-tool.html (unmodified English copy of the Logo Layout Tool used by the guide)",
+      "assets/logo-guide/tool/logo-bridge.js (demo-only driver: fictional logos and backdrop drawn in memory; saving, export, downloads and folder access switched off)",
+      "assets/logo-guide/shots/step-01.jpg to step-15.jpg (screenshots of the real tool with fictional logos)",
+      "docs/assets/logo-guide/ (identical mirror of the above)",
+      "Logo Agent/logo-i18n-tests.cjs (tests for the language switch)"
+    ],
+    "removed": "The 26 client logo files formerly in the guide asset folders (assets/logo-guide/ and docs/assets/logo-guide/); backed up outside the package.",
+    "changed": [
+      "logo-layout-guide.html",
+      "docs/logo-layout-guide.html",
+      "交接 SOP.html (job card 4 link only)",
+      "docs/index.html (job card 4 link only)",
+      "WEBSITE.md",
+      "README.md",
+      "Logo Agent/logo-layout-tool.html (Logo Agent: 中文/English language switch)"
+    ],
+    "published": false
+  }
 }

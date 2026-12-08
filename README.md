@@ -77,3 +77,7 @@ Keep client files in their own project folders. Select that folder in the dashbo
 The website publishes only `docs/`. Download the full ZIP for local use; browsing the website does not install or launch any desktop tools.
 
 網站只發佈 `docs/`。本機使用請下載完整 ZIP；瀏覽網站不會安裝或啟動任何桌面工具。
+
+## 標誌排版教學 / Logo layout guide
+
+[標誌更新流程詳細教學 / Logo update guide](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html) — 工作卡 4 的六個步驟，加上真正標誌排版工具的 14 步示範（虛構示例標誌），每步有手動操作及代理指示；示範不會儲存或更改任何檔案。 The six steps of job card 4 plus a 14-step demo of the real Logo Layout Tool with fictional sample logos, manual controls and agent prompts; the demo saves and changes nothing. Offline: [logo-layout-guide.html](logo-layout-guide.html).
