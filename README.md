@@ -80,4 +80,4 @@ The website publishes only `docs/`. Download the full ZIP for local use; browsin
 
 ## 標誌排版教學 / Logo layout guide
 
-[標誌更新流程詳細教學 / Logo update guide](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html) — 工作卡 4 的六個步驟，加上真正標誌排版工具的 14 步示範（虛構示例標誌），每步有手動操作及代理指示；示範不會儲存或更改任何檔案。 The six steps of job card 4 plus a 14-step demo of the real Logo Layout Tool with fictional sample logos, manual controls and agent prompts; the demo saves and changes nothing. Offline: [logo-layout-guide.html](logo-layout-guide.html).
+**[Open online / 線上開啟：標誌更新流程詳細教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)** — 工作卡 4 的六個步驟，加上真正標誌排版工具的 14 步示範（虛構示例標誌），每步有手動操作及代理指示；示範不會儲存或更改任何檔案。 The six steps of job card 4 plus a 14-step demo of the real Logo Layout Tool with fictional sample logos, manual controls and agent prompts; the demo saves and changes nothing. Offline: [logo-layout-guide.html](logo-layout-guide.html).
