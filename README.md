@@ -4,11 +4,11 @@ A local design workspace with nine specialist agents and a Team Coordinator for 
 
 本機設計工作平台，設有九個專責代理及團隊統籌，協助管理項目標準、圖像分層、標誌歸檔及 Excel 記錄。支援 Windows，並附 macOS 預覽版啟動程式；創作方向、視覺檢查及最後發佈由你決定。
 
-**[Browse the SOP / 瀏覽操作說明](https://ninawntung.github.io/2d-agent-team-handover/)** · **[Logo guide online / 線上標誌教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)** · **[Download ZIP / 下載完整套件](https://github.com/ninawntung/2d-agent-team-handover/archive/refs/heads/main.zip)**
+**[Browse the SOP / 瀏覽操作說明](https://ninawntung.github.io/2d-agent-team-handover/)** · **[Open Logo Layout Tool / 線上開啟標誌排版工具](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-tool.html)** · **[Logo guide online / 線上標誌教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)** · **[Download ZIP / 下載完整套件](https://github.com/ninawntung/2d-agent-team-handover/archive/refs/heads/main.zip)**
 
-The website is a browsable SOP, not a hosted dashboard. The dashboard, Logo Layout Tool and native applications run on your own computer. The dashboard supports **繁體中文 / English**; the detailed SOP is in Traditional Chinese.
+The website provides the SOP, tutorial and a manual browser version of the Logo Layout Tool. The dashboard, agent-controlled Logo Layout Tool and native applications run on your own computer. The dashboard supports **繁體中文 / English**; the detailed SOP is in Traditional Chinese.
 
-網站提供操作說明，並非網上控制台。控制台、標誌排版工具及原生應用程式在你的電腦執行。控制台可切換**繁體中文／English**；詳細 SOP 為繁體中文。
+網站提供操作說明、教學及可手動操作的標誌排版工具，並非網上控制台。控制台、代理控制的標誌排版工具及原生應用程式在你的電腦執行。控制台可切換**繁體中文／English**；詳細 SOP 為繁體中文。
 
 ## Quick start / 快速開始
 
@@ -78,9 +78,15 @@ The website publishes only `docs/`. Download the full ZIP for local use; browsin
 
 網站只發佈 `docs/`。本機使用請下載完整 ZIP；瀏覽網站不會安裝或啟動任何桌面工具。
 
+## Online Logo Layout Tool / 線上標誌排版工具
+
+**[Open the working tool / 開啟可操作工具](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-tool.html)** — select your logo folder and arrange logos manually in the browser. This is separate from the tutorial demonstration. Local agent scripts and live agent control require the downloaded package and its Open Logo Tool launcher.
+
+選取你的標誌資料夾，即可在瀏覽器手動排版；這是可操作的工具，與教學示範不同。代理腳本及即時代理控制需要下載完整套件，並透過 Open Logo Tool 啟動程式執行。
+
 ## 標誌排版教學 / Logo layout guide
 
-**[Open online / 線上開啟：標誌更新流程詳細教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)** — 工作卡 4 的六個步驟，加上真正標誌排版工具的 14 步示範（虛構示例標誌），每步有手動操作及代理指示；示範不會儲存或更改任何檔案。 The six steps of job card 4 plus a 14-step demo of the real Logo Layout Tool with fictional sample logos, manual controls and agent prompts; the demo saves and changes nothing. 
+**[Open online / 線上開啟：標誌更新流程詳細教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)** — 工作卡 4 的六個步驟，加上真正標誌排版工具的 14 步示範（虛構示例標誌），每步有手動操作及代理指示；示範不會儲存或更改任何檔案。 The six steps of job card 4 plus a 14-step demo of the real Logo Layout Tool with fictional sample logos, manual controls and agent prompts; the demo saves and changes nothing.
 
 **[logo-layout-guide.html — open online / 線上開啟](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)**
 

@@ -1,12 +1,12 @@
 {
   "schema": "handover-distribution-inventory-v1",
-  "updated": "2026-12-08T17:23:53",
+  "updated": "2026-12-08T17:26:46",
   "purpose": "Current clean distribution inventory; historical preparation records are retained outside the deliverable.",
   "inventory_excludes": [
     "HANDOVER-MANIFEST.json (self hash would be recursive)"
   ],
-  "file_count_excluding_manifest": 159,
-  "bytes_excluding_manifest": 135825651,
+  "file_count_excluding_manifest": 160,
+  "bytes_excluding_manifest": 136051761,
   "excluded_runtime_and_development": [
     "Requests",
     "Live",
@@ -466,8 +466,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9628,
-      "sha256": "fe119a0c91e13a94e297c8dd3e7fcfa6e594914faae38a42a056dc1c8cc06d03"
+      "bytes": 10522,
+      "sha256": "e07376345e73abca4a9b52d318584c2ee5c82109754180fb5451175a57561d22"
     },
     {
       "path": "SETUP.md",
@@ -813,6 +813,11 @@
       "path": "docs/logo-layout-guide.html",
       "bytes": 60348,
       "sha256": "7803f3f7de3828267bdc09f5d20616057264fa13874915e33720810310c01d1b"
+    },
+    {
+      "path": "docs/logo-layout-tool.html",
+      "bytes": 225216,
+      "sha256": "5b7da9910f71cda1474a6643b1d2d4bd6f875dfd4a2c5ad25b3d817a5be892c3"
     },
     {
       "path": "logo-layout-guide.html",
