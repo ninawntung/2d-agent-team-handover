@@ -4,6 +4,8 @@ import json
 import os
 import subprocess
 import sys
+import shlex
+import time
 import threading
 import uuid
 
@@ -91,6 +93,8 @@ class SessionManager:
             if number:
                 data['number'] = number
             atomic_json(folder / 'session.json', data)
+            if sys.platform == 'darwin':
+                return self._create_mac(folder)
             process = subprocess.Popen(
                 [sys.executable, str(Path(__file__).with_name('agent_console.py')), str(folder)],
                 cwd=self.team, env=console_environment(),
@@ -99,9 +103,29 @@ class SessionManager:
             atomic_json(folder / 'session.json', data)
             return data
 
+    def _create_mac(self, folder):
+        """Terminal owns the real runner PID; never mistake the short-lived open process for it."""
+        command = [sys.executable, str(Path(__file__).with_name('mac_console.py')), str(folder)]
+        script = folder / 'Open Agent.command'
+        script.write_text('#!/bin/bash\ncd -- ' + shlex.quote(str(self.team)) + '\nexec ' + shlex.join(command) + '\n', encoding='utf-8')
+        script.chmod(0o700)
+        try:
+            subprocess.run(['open', '-a', 'Terminal', str(script)], check=True, timeout=10)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise ValueError('Could not open Terminal. 無法開啟 Terminal。') from error
+        for _ in range(100):
+            data = json.loads((folder / 'session.json').read_text(encoding='utf-8'))
+            if data.get('pid') and self._alive(data):
+                return data
+            time.sleep(.1)
+        raise ValueError('Terminal did not start. Check macOS permissions, then choose New window. 請檢查 Terminal 權限，再開新視窗。')
+
     def send(self, session_id, engine, agent, command, project_path, follow_up=None):
         with self.lock:
             data = self.validate(session_id, engine, agent)
+            if sys.platform == 'darwin' and (any((self._path(session_id) / 'inbox').glob('*.json')) or
+                                           any((self._path(session_id) / 'delivered').glob('*.json'))):
+                raise ValueError('macOS: continue in the existing Terminal window, or select New window. 請在現有 Terminal 視窗繼續，或選取新視窗。')
             # Never mix explicitly different client project folders in one conversation.
             if project_path and data['project_path'] and os.path.normcase(project_path) != os.path.normcase(data['project_path']):
                 raise ValueError('This session belongs to another project. Check New Agent, then send for this project.')

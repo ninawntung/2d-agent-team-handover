@@ -16,7 +16,7 @@
 
 完整說明在 **`交接 SOP.html`**（雙擊即可，用瀏覽器開，可以列印）。
 
-**Mac：** 第 1–6 步一樣可以做（Claude／Codex、Affinity 技能和 Affinity 連接都可用）；但控制台（Open Dashboard.cmd）和標誌排版工具目前只支援 Windows，Mac 版本需要另外安排。
+**Mac（預覽版）：** 先讀 [MAC.md](MAC.md)，安裝 Python 3.11 或以上，雙擊 `Open Dashboard.command`。首次開啟會建立本機 Python 環境及下載依賴。代理在 Terminal 開啟，後續對話直接在該視窗輸入；控制台後續訊息注入及 Windows 截圖貼上助手不適用於 Mac。標誌工具使用 `Logo Agent/Open Logo Tool.command`，需要 Node.js 22 或以上。原生 Intel／Apple Silicon 實機測試仍待完成。
 
 ## 團隊成員
 

@@ -42,19 +42,19 @@ Codex normally works inside a sandbox: it may write only inside this folder and 
    - Both: 「Claude 和 Codex 都有：全部功能都可以用。」
    - Claude only: 「只有 Claude：全部功能都可以用，控制台的「使用」請揀 Claude。」
    - Codex only: 「只有 Codex：分層、圖像、標誌、Excel 等工作都可以做；但 Affinity 程式內的工作（組合 .af、修改圖像、儲存）要用 Claude 帳戶，或你自己在 Affinity 手動做。」
-5. On macOS also say: 「Mac 上可以設定 Claude／Codex 和 Affinity；控制台和標誌排版工具目前只支援 Windows，Mac 版本需要另外安排。」
+5. On macOS say: 「Mac 版本屬預覽版，實機測試待完成。控制台用 Open Dashboard.command；代理在 Terminal 開啟，後續對話直接在該視窗輸入。」 Read MAC.md for prerequisites and limitations.
 
 ## Step 2. Python (3.11 or newer)
 
 The dashboard uses Python's `tomllib`, so it needs Python 3.11 or newer (3.8 is not enough).
 
 - **Windows**: try `python`, then `py -3`, then `%LOCALAPPDATA%\Programs\Python\Python311\python.exe`. Test with `<python> -c "import sys; print(sys.version)"`; the Microsoft Store shortcut that only opens the Store counts as missing. If none is 3.11+, ask: 「這部電腦未有 Python。我可以用資料夾內的安裝程式幫你安裝嗎？（只裝給你自己的帳戶）」 With a yes, run `Installers\python-3.11.9-amd64.exe /quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1` and use the full path `%LOCALAPPDATA%\Programs\Python\Python311\python.exe` for the rest of this session (PATH changes need a new window). Under Codex this needs approval; if refused, give the double-click alternative above.
-- **macOS**: try `python3`. Python is optional on a Mac (the dashboard does not run there). If `python3` is 3.11+, use it for step 3; otherwise do steps 4–5 by hand and do not install anything.
+- **macOS**: check `python3 --version`; Python 3.11+ is required for the dashboard. Use the official python.org universal2 installer if missing. With approval, run `Tools/Setup Check.command`; it creates `.venv-mac/` and runs the shared check with that environment's Python. Never install packages into Apple's system Python. See MAC.md for download/security guidance.
 
 ## Step 3. Run the bundled check
 
 Run `<python> Dashboard/setup_check.py --details` from the team folder (under Codex, request approval: it installs packages and may write to `~/.claude/`). It asks no questions and, on its own:
-- Windows: installs the dashboard packages (flask, psutil, pywin32) offline from `Installers/wheels` (internet only as a fallback); macOS: skips them;
+- Windows: installs dashboard packages (flask, psutil, pywin32) offline from `Installers/wheels` (internet fallback). macOS: installs Flask/psutil into `.venv-mac/` from PyPI; Windows wheels and pywin32 are not used;
 - checks that at least one of Claude Code and Codex CLI is installed (one missing is only a note);
 - checks `.codex/local-paths.json`, `Logo Agent/` and `Skills/Affinity/`;
 - only if Claude Code is installed: copies the 11 Affinity skills into `~/.claude/skills/` (never overwrites a different version) and registers the Affinity MCP server with Claude Code; otherwise skips both with a note;
@@ -111,7 +111,7 @@ Finish with this shape, filled with real results only:
 
 Codex only: replace the two Affinity lines with 「ℹ️ Affinity 程式內的工作（組合、修改、儲存）要用 Claude 帳戶，或你自己在 Affinity 手動做；其他工作都可以用 Codex。」 and add 「控制台的「使用」請揀 Codex。」 Claude only: add 「控制台的「使用」請揀 Claude。」
 
-On macOS, replace the last line with: 「Mac：控制台目前只支援 Windows。你可以直接在 Claude 或 Codex 用團隊，例如在這個資料夾開新對話，說你要哪個代理做甚麼。」
+On macOS, replace the last line with: 「Mac：雙擊 Open Dashboard.command。代理在 Terminal 開啟，後續對話直接在該視窗輸入。此版本仍待 Mac 實機測試；標誌工具另需 Node.js 22 或以上。」
 
 For 「請幫我檢查設定」 follow the same steps: check first, fix only what is missing, and report the same way.
 

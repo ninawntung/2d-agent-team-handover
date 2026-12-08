@@ -6,6 +6,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import sys
 import threading
 import tomllib
 import uuid
@@ -119,12 +120,12 @@ def private_response(response):
 
 def installed_engines():
     """Which agent CLIs this PC has, so the page can default to an installed one (Round 9: Claude OR Codex)."""
-    return {"claude": bool(find_claude()), "codex": bool(shutil.which("codex.exe"))}
+    return {"claude": bool(find_claude()), "codex": bool(shutil.which("codex") if sys.platform == 'darwin' else shutil.which("codex.exe"))}
 
 
 @app.get("/")
 def home():
-    return render_template("index.html", token=TOKEN, roles=all_roles(), engines=installed_engines())
+    return render_template("index.html", token=TOKEN, roles=all_roles(), engines=installed_engines(), macos=sys.platform == 'darwin')
 
 HEALTH = "astra-team-dashboard-v1"
 
@@ -176,6 +177,9 @@ def find_claude():
     exe = shutil.which("claude.exe") or shutil.which("claude")
     if exe:
         return exe
+    if sys.platform == 'darwin':
+        local = Path.home() / '.local' / 'bin' / 'claude'
+        return str(local) if local.is_file() else None
     bundled = Path(os.environ.get("LOCALAPPDATA", "")) / "Claude-Data"
     found = [p for p in bundled.glob("*/claude-code/*/*/claude.exe") if p.is_file()]
     return str(max(found, key=lambda p: p.stat().st_mtime)) if found else None
@@ -389,7 +393,7 @@ def launch(engine, agent, prompt):
             raise FileNotFoundError("Claude Code was not found. Open this team folder in the Claude app and use the saved request.")
         command = [exe, "--model", CLAUDE_MODEL, "Follow the team rules in AGENTS.md. " + prompt]
     else:
-        exe = shutil.which("codex.exe")
+        exe = shutil.which("codex") if sys.platform == 'darwin' else shutil.which("codex.exe")
         if not exe:
             raise FileNotFoundError("Codex CLI was not found. Open this team folder in Codex and use the saved request.")
         defaults = tomllib.loads(CODEX_CONFIG.read_text(encoding="utf-8"))
@@ -447,6 +451,15 @@ def folder_path(value, label, must_exist=False):
     value = value.strip()
     if not value:
         return ""
+    if sys.platform == 'darwin':
+        if len(value) > 4096 or not value.startswith('/') or any(ord(ch) < 32 for ch in value):
+            raise ValueError(f'{label}: enter an absolute macOS path, e.g. /Users/name/Projects. 請輸入完整的 Mac 路徑。')
+        target = Path(value)
+        if must_exist and not target.is_dir():
+            raise ValueError(f'{label} folder does not exist or is inaccessible.')
+        if target.exists() and not target.is_dir():
+            raise ValueError(f'{label} must point to a folder, not a file.')
+        return str(target)
     windows = PureWindowsPath(value)
     if (len(value) > 4096 or not windows.is_absolute() or
             value.startswith(("\\\\?\\", "\\\\.\\")) or

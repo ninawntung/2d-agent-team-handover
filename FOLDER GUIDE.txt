@@ -4,6 +4,8 @@
 交接 SOP.html            負責人的中文操作說明（先讀這個）。
 START HERE.md            簡短入門。
 Open Dashboard.cmd       打開控制台（只支援 Windows）；請放在團隊根資料夾。
+Open Dashboard.command   Mac 預覽版控制台；需 Python 3.11+，首次下載依賴，詳見 MAC.md。
+MAC.md                   Mac 設定、Terminal 後續對話限制及實機測試清單。
 SETUP.md                 第一次設定：在 Claude 或 Codex 打開本資料夾，輸入「請幫我完成第一次設定」，
                          AI 照這個檔案裝好套件；有 Claude 時再裝 Affinity 技能並連接 Claude 與 Affinity；
                          詳細記錄寫在 Logs\setup-check-日期.txt。

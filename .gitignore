@@ -34,3 +34,6 @@ desktop.ini
 .DS_Store
 
 # Keep bundled runtime, offline installers, tests, skills and relative local-path defaults.
+
+# macOS local Python environment
+/.venv-mac/

@@ -1,12 +1,12 @@
 {
   "schema": "handover-distribution-inventory-v1",
-  "updated": "2026-12-08T12:14:19",
+  "updated": "2026-12-08T14:21:08",
   "purpose": "Current clean distribution inventory; historical preparation records are retained outside the deliverable.",
   "inventory_excludes": [
     "HANDOVER-MANIFEST.json (self hash would be recursive)"
   ],
-  "file_count_excluding_manifest": 111,
-  "bytes_excluding_manifest": 128569103,
+  "file_count_excluding_manifest": 120,
+  "bytes_excluding_manifest": 128591969,
   "excluded_runtime_and_development": [
     "Requests",
     "Live",
@@ -24,7 +24,8 @@
     "Logo Agent/runtime/node.exe is used by Open Logo Tool.vbs",
     "Installers/python-3.11.9-amd64.exe and Installers/wheels support documented offline setup",
     "Tests and diagnostic tools support future maintenance",
-    ".codex/local-paths.json provides relative portable defaults"
+    ".codex/local-paths.json provides relative portable defaults",
+    "macOS uses Python 3.11+ in .venv-mac and separately installed Node.js 22+; native Mac smoke test pending."
   ],
   "files": [
     {
@@ -119,8 +120,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 697,
-      "sha256": "992be7acc0fc4b934da80bcef9a9907fd0d74d301783d66ba63b2b977b91ce1d"
+      "bytes": 746,
+      "sha256": "0d9b0c70fba87b24acd2c838d971af9198600c076df446b35ba66f505e21bd4e"
     },
     {
       "path": "AGENTS.md",
@@ -144,13 +145,13 @@
     },
     {
       "path": "Dashboard/agent_sessions.py",
-      "bytes": 7848,
-      "sha256": "2ddcdfdcae8b4878148bd1619f2d5e73da20468e8d9a156835d8710a6caa865f"
+      "bytes": 9437,
+      "sha256": "0a6815b56c0fe837ce80652d59f33dc5140f2c8c3fe637d682f2e8854251449e"
     },
     {
       "path": "Dashboard/app.py",
-      "bytes": 34420,
-      "sha256": "6eb78434a60320044f34860843e723f5079d9771fdd4f7dc797a1e94d24709ad"
+      "bytes": 35308,
+      "sha256": "ab6ca665533d34ffa261c326ccad19979563e775dd214e2ad2c4a22213bb98a0"
     },
     {
       "path": "Dashboard/check_console_delivery.py",
@@ -183,6 +184,16 @@
       "sha256": "8672fd5fcb55e68c31e1bd9951ed111e6bbb89a7abe5431d6517219e80a659f7"
     },
     {
+      "path": "Dashboard/mac_console.py",
+      "bytes": 1892,
+      "sha256": "926dbc51763e58bc6c5bad80f83af24567e7657dba8fa311379eac236712eeee"
+    },
+    {
+      "path": "Dashboard/mac_launcher.py",
+      "bytes": 1509,
+      "sha256": "deb09ad690c82c511679bd3e9dd8d5b7eb588313e77eba11f9915c44ee13126f"
+    },
+    {
       "path": "Dashboard/messages/python-missing.txt",
       "bytes": 368,
       "sha256": "c4b9c9d2ca8d716494b0125f7046400caaa889fe7f8e9227d41365fa20c34b4d"
@@ -209,13 +220,13 @@
     },
     {
       "path": "Dashboard/setup_check.py",
-      "bytes": 16754,
-      "sha256": "78d7ef9f480903bb2393e061633a0be94e437740303bb57c1e107477c0b21934"
+      "bytes": 16548,
+      "sha256": "551860837a77a7c4605bf483dba6ec1e5feef891c7edd6fda36e1b078e52fa35"
     },
     {
       "path": "Dashboard/templates/index.html",
-      "bytes": 65302,
-      "sha256": "346398de33b2cce9e03917486971fe66275aca0503c215ad61ce31bcabf0dcc1"
+      "bytes": 65588,
+      "sha256": "67014a1563d7df156d610b0e806bbcc1b493a9c2376286a399be448916e29d78"
     },
     {
       "path": "Dashboard/test_agent_log.py",
@@ -254,8 +265,13 @@
     },
     {
       "path": "Dashboard/test_local_paths.py",
-      "bytes": 16044,
-      "sha256": "8743d55b122b1157f28d9889c94c439509d414c350e8c1a768980cf043b22485"
+      "bytes": 16049,
+      "sha256": "9bc972d5804edada2e2b224e38f7c4a6359268166f770252b50ea045d5bc3027"
+    },
+    {
+      "path": "Dashboard/test_mac_portability.py",
+      "bytes": 3700,
+      "sha256": "3b3d5ad520701fda67acf1da0ae6975f03a478a5431fc35020644f9e6b9f5158"
     },
     {
       "path": "Dashboard/test_project_paths.py",
@@ -284,8 +300,8 @@
     },
     {
       "path": "FOLDER GUIDE.txt",
-      "bytes": 4212,
-      "sha256": "79d4dc9de0651787cfb403cdb950bc3f899ba3a80ed1979fb6e5db8a0a940a89"
+      "bytes": 4411,
+      "sha256": "564530daca83a64b03c05c44330b8cbdc16ea91b057797e2e8c1571a0c551ba9"
     },
     {
       "path": "Installers/README.txt",
@@ -343,6 +359,11 @@
       "sha256": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"
     },
     {
+      "path": "Logo Agent/Open Logo Tool.command",
+      "bytes": 908,
+      "sha256": "2de9479ae1f9fea3a65c9f80ce88f0a278e28ac091fed1198a2185976136916a"
+    },
+    {
       "path": "Logo Agent/Open Logo Tool.vbs",
       "bytes": 438,
       "sha256": "d2568c31c342ea13cd4407a12c85197a220bceb747c236983ea8fe648fff076a"
@@ -354,8 +375,8 @@
     },
     {
       "path": "Logo Agent/logo-cli.cjs",
-      "bytes": 5765,
-      "sha256": "daaa2f127c442859874c91236ad380d152794e0559135af5229d8d6254b3b76c"
+      "bytes": 5006,
+      "sha256": "201973f753fb808fb08fb06cb1ec5c949da743afdfb384ddd343644d9f6c727d"
     },
     {
       "path": "Logo Agent/logo-layout-tool.html",
@@ -363,9 +384,19 @@
       "sha256": "66a46e318564c2e07a8517845f1250835f1bfa5c294cb59f1b3f2042ff3e67c8"
     },
     {
+      "path": "Logo Agent/logo-platform-tests.cjs",
+      "bytes": 2579,
+      "sha256": "9125cd56d3068521d65c288d02b0563a88375dec46ef8bdddc22056c9499d99f"
+    },
+    {
+      "path": "Logo Agent/logo-platform.cjs",
+      "bytes": 2610,
+      "sha256": "62fbba6d188e0aef1a613afa3e7093d30e30d59c29778c5b4937276ff0331564"
+    },
+    {
       "path": "Logo Agent/logo-service.cjs",
-      "bytes": 9645,
-      "sha256": "0d2ffac8ca204e3e6ed109ddd3bb55702f490432675556e321fc2ff9fc8025b8"
+      "bytes": 9367,
+      "sha256": "cbde52c314938ab456ece0a4c0a4397f829cc9476b5c796a8a59d8f4d101bb17"
     },
     {
       "path": "Logo Agent/logo-settings-merge.cjs",
@@ -381,6 +412,11 @@
       "path": "Logo Agent/runtime/node.exe",
       "bytes": 93580104,
       "sha256": "ba4e6d110e8c1592a1ecd390f6b05f3da124b13871a5be62b341a07a853c6c32"
+    },
+    {
+      "path": "MAC.md",
+      "bytes": 5333,
+      "sha256": "c4107ca88cfe6c8e7a0591205249b98a6c189812aa67d32bba3c2c5cc8126937"
     },
     {
       "path": "Memory/MEMORY.md",
@@ -418,19 +454,24 @@
       "sha256": "f55aa4c4ef2d8c94ba75fe3ea23477bd4f714323a02dc7a8d3dcf2e044804906"
     },
     {
+      "path": "Open Dashboard.command",
+      "bytes": 916,
+      "sha256": "20ea31a705a7e84a3af72333b61ecb839d86381d445e0f58522634d8e43f3b01"
+    },
+    {
       "path": "README.md",
-      "bytes": 7943,
-      "sha256": "61509066a7b31871e0c6394d494821b27fdce47f2cd6cd6476d587e77ee300b0"
+      "bytes": 8606,
+      "sha256": "0ab4d15ef44b71871fe65dcb72372ac527401e2a1cf60ad2e696b53b94230ec5"
     },
     {
       "path": "SETUP.md",
-      "bytes": 12459,
-      "sha256": "fa152242e9547b117793350fd3ea2ca41a61550764ec855a7b80231a3ecc983b"
+      "bytes": 12778,
+      "sha256": "3e0eb71d0af9752e7a6b89cab30d50ec953aef2bf773938a5207583f09082a0a"
     },
     {
       "path": "START HERE.md",
-      "bytes": 5093,
-      "sha256": "093bb72dfa22c2ee37678037aa07ec288ecce35dcd22ce31d61626d96c703ce8"
+      "bytes": 5333,
+      "sha256": "f3e553901d02c3d1ad5a731e9ec6e4453f5fa2fc943b0dec461faa0e215baaa1"
     },
     {
       "path": "Skills/Affinity/affinity-bleeding/SKILL.md",
@@ -563,6 +604,11 @@
       "sha256": "ac4189574551397975acc592f4f106c995edad507e74a81bcc94b086395f5b3c"
     },
     {
+      "path": "Tools/Setup Check.command",
+      "bytes": 102,
+      "sha256": "75044ffecccfa7deda67ffd2fddae3b8bbaaa456547db249e2b3478de5382a3b"
+    },
+    {
       "path": "WEBSITE.md",
       "bytes": 656,
       "sha256": "b58ab91fbcc9e25c0171705f959068c6226bd79cbd890e0a640dd1019149a1c1"
@@ -574,13 +620,13 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 106128,
-      "sha256": "e56b1dab5715c83755e9004696d02316b38cf359e5de6a89e96c26e4c00874e2"
+      "bytes": 106289,
+      "sha256": "3f0d2abd1a69ab7818acaf3747faf2ca1c98e079ef8627584fc4079060b035c6"
     },
     {
       "path": "交接 SOP.html",
-      "bytes": 105703,
-      "sha256": "81f8c6b9b38522d529ed64489c9ab393ea226b6c069bfef87153b49c72f51d81"
+      "bytes": 105864,
+      "sha256": "39bf3b993da0772b1a18a9f24ddb84200c6b8a4b2390b5ba631e6a19da510107"
     }
   ]
 }

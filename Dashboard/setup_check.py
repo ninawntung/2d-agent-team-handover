@@ -7,7 +7,7 @@ The person does not run this themselves: they open the team folder in Claude Cod
 No questions. With no options it does everything that is safe to do automatically:
   - checks Python 3.11 or newer (the dashboard uses tomllib)
   - Windows: installs the dashboard's Python packages (flask, psutil, pywin32) from Installers\\wheels without
-    internet (from the internet only when the offline install fails). macOS: skipped, the dashboard is Windows-only
+    internet (from the internet only when the offline install fails). macOS: installs into the launcher virtual environment
   - checks Claude Code and Codex CLI: at least one is required (Round 9); one missing is only a note
   - checks the folders in .codex/local-paths.json (Logo Layout Tool, Affinity skills)
   - only when Claude Code is installed: copies missing Affinity skills into ~/.claude/skills (%USERPROFILE%\\.claude\\skills on Windows; never overwrites a different version)
@@ -45,7 +45,7 @@ OK, WARN, BAD, INFO = "✅", "⚠️", "❌", "ℹ️"
 LOG_DIR = TEAM / "Logs"
 
 DEFAULTS = {"logo_tool_root": "Logo Agent", "affinity_skills": "Skills/Affinity"}
-PACKAGES = [("flask", "flask"), ("psutil", "psutil"), ("pywin32", "win32api")]
+PACKAGES = [("flask", "flask"), ("psutil", "psutil")] + ([("pywin32", "win32api")] if WINDOWS else [])
 AFFINITY_MCP_URL = "http://localhost:6767/sse"
 AFFINITY_MCP_ADD = ["mcp", "add", "--transport", "sse", "--scope", "user", "affinity", AFFINITY_MCP_URL]
 
@@ -180,19 +180,17 @@ def main(argv):
     step("正在檢查 Python…")
     v = sys.version_info
     note(f"Python {v.major}.{v.minor}.{v.micro} at {sys.executable}")
-    note(f"System: {sys.platform}" + ("" if WINDOWS else " (dashboard, agent windows and Logo Layout Tool are Windows-only)"))
+    note(f"System: {sys.platform}")
     if v < (3, 11):
         must("請安裝 Python 3.11（Windows：資料夾內 Installers 有安裝程式）。", "Python older than 3.11")
 
-    missing = [name for name, module in PACKAGES if importlib.util.find_spec(module) is None] if WINDOWS else []
-    if not WINDOWS:
-        note("Dashboard packages: skipped (the dashboard runs on Windows only)")
+    missing = [name for name, module in PACKAGES if importlib.util.find_spec(module) is None]
     note("Packages missing: " + (", ".join(missing) or "none"))
     if missing:
         step("正在安裝控制台套件…")
         if allowed("要現在安裝缺少的套件嗎？"):
             result = None
-            if WHEELS.is_dir() and any(WHEELS.glob("*.whl")):
+            if WINDOWS and WHEELS.is_dir() and any(WHEELS.glob("*.whl")):
                 note(f"pip install offline from {WHEELS}")
                 result = subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--find-links", str(WHEELS),
                                          "-r", str(REQUIREMENTS)], capture_output=True, text=True, errors="replace")
@@ -299,7 +297,7 @@ def main(argv):
         print(f"{OK} 全部完成，可以雙擊 Open Dashboard.cmd 開始。")
     else:
         print(f"{OK} 全部完成。")
-        print("提醒：控制台（Open Dashboard.cmd）和標誌排版工具目前只支援 Windows；在 Mac 上請直接在 Claude 或 Codex 使用團隊。")
+        print("Mac：雙擊 Open Dashboard.command；代理在 Terminal 開啟，後續對話請直接在該視窗繼續。")
     if claude and not codex:
         print("提醒：這部電腦只有 Claude，控制台的「使用」請揀 Claude。")
     if codex and not claude:

@@ -139,7 +139,7 @@ class LocalPathsTests(unittest.TestCase):
             code, text, _ = self.run_check('--no-write', listed=True)
         self.assertEqual(code, 0)
         self.assertNotIn('Open Dashboard.cmd 開始', text)
-        self.assertIn('只支援 Windows', text)
+        self.assertIn('Open Dashboard.command', text)
         requirements = (dashboard.TEAM / 'Dashboard' / 'requirements.txt').read_text(encoding='utf-8')
         self.assertIn('pywin32>=306; sys_platform == "win32"', requirements)
 

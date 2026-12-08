@@ -1,8 +1,8 @@
 # 2D Agent Team · 2D 設計代理團隊
 
-A local Windows workspace with nine specialist agents and a Team Coordinator for design workflows, project standards, image separation, logo filing and Excel records. You retain creative direction, visual review and final-release decisions.
+A local design workspace with nine specialist agents and a Team Coordinator for project standards, image separation, logo filing and Excel records. Windows support plus macOS preview launchers are included. You retain creative direction, visual review and final-release decisions.
 
-本機 Windows 設計工作平台，設有九個專責代理及團隊統籌，協助管理設計流程、項目標準、圖像分層、標誌歸檔及 Excel 記錄。創作方向、視覺檢查及最後發佈由你決定。
+本機設計工作平台，設有九個專責代理及團隊統籌，協助管理項目標準、圖像分層、標誌歸檔及 Excel 記錄。支援 Windows，並附 macOS 預覽版啟動程式；創作方向、視覺檢查及最後發佈由你決定。
 
 **[Browse the SOP / 瀏覽操作說明](https://ninawntung.github.io/2d-agent-team-handover/)** · **[Download ZIP / 下載完整套件](https://github.com/ninawntung/2d-agent-team-handover/archive/refs/heads/main.zip)**
 
@@ -18,8 +18,8 @@ The website is a browsable SOP, not a hosted dashboard. The dashboard, Logo Layo
    安裝 **Codex CLI 或 Claude Code**，並以自己的帳戶登入。最少需要其中一個，毋須兩個都有；控制台透過相應 CLI 開啟代理視窗。
 3. Open this folder in Codex or Claude Code and ask: **「請幫我完成第一次設定」** / **“Please complete the first-time setup using SETUP.md.”** Follow any installation, sign-in or approval prompts.
    在 Codex 或 Claude Code 開啟本資料夾，輸入上述句子，按提示完成安裝、登入及必要批准。
-4. After setup, double-click **`Open Dashboard.cmd`**. Use the language switch at the top right to choose Traditional Chinese or English.
-   設定完成後，雙擊 **`Open Dashboard.cmd`**；在右上角切換繁體中文或 English。
+4. After setup, double-click **`Open Dashboard.cmd`** on Windows or **`Open Dashboard.command`** on Mac. Use the language switch at the top right to choose Traditional Chinese or English.
+   設定完成後，Windows 雙擊 **`Open Dashboard.cmd`**，Mac 雙擊 **`Open Dashboard.command`**；在右上角切換繁體中文或 English。
 
 The launcher deliberately refuses to run from a folder named exactly `Handover Package` (case-insensitive). `2D Agent Team` is the recommended working folder name; the GitHub ZIP's default folder name is not blocked by that guard.
 
@@ -29,15 +29,15 @@ The launcher deliberately refuses to run from a folder named exactly `Handover P
 
 | Component / 項目 | Requirement / 要求 |
 |---|---|
-| Windows | Dashboard and Logo Layout Tool launchers currently support Windows. / 控制台及標誌排版工具啟動程式目前支援 Windows。 |
+| Platforms / 平台 | Windows launchers plus macOS preview `.command` launchers. Native Mac smoke test pending. / Windows 啟動程式及 macOS 預覽版 `.command`；Mac 實機測試待完成。 |
 | Python | Dashboard requires Python **3.11+**. A Windows 64-bit Python 3.11.9 installer and matching offline packages are included. Setup checks and installs required packages. / 控制台需要 Python **3.11 或以上**；附 Windows 64 位元 Python 3.11.9 安裝程式及配套離線套件，設定程序會檢查並安裝所需套件。 |
 | AI tools | Your own account and applicable access for at least one CLI: Codex or Claude Code. Accounts and subscriptions are not included. / 最少一個 CLI：Codex 或 Claude Code，使用自己的帳戶及相應使用權限；不包含帳戶或訂閱。 |
 | Affinity workflows only | Install and sign in to Affinity, enable its MCP server, and use **Claude Code** for work inside Affinity. Codex cannot directly operate this integration. These applications are not bundled. / 如需在 Affinity 內工作，須安裝並登入 Affinity、啟用 MCP，並使用 **Claude Code**；Codex 無法直接操作此連接，套件亦不包含這些應用程式。 |
-| Logo Layout Tool | Its local Node runtime is bundled. / 已附所需的本機 Node 執行環境。 |
+| Logo Layout Tool | Windows Node runtime bundled; Mac requires native Node.js 22+. / 附 Windows Node 執行環境；Mac 需要原生 Node.js 22 或以上。 |
 
-Mac users can use the team instructions and applicable AI/Affinity setup, but the bundled dashboard and Logo Tool launchers are Windows-only. See [setup details](SETUP.md).
+Mac users: read [MAC.md](MAC.md) first. Python 3.11+ is required; the launcher creates a local virtual environment and downloads Mac-compatible dependencies. New agent requests open in Terminal; continue follow-ups directly there. Dashboard follow-up injection and the Windows console screenshot-paste helper are not supported on Mac. Native Intel/Apple Silicon operation still needs a real-Mac smoke test.
 
-Mac 可使用團隊指引及適用的 AI／Affinity 設定，但附帶的控制台和標誌工具啟動程式只支援 Windows。詳見[設定說明](SETUP.md)。
+Mac 請先閱讀 [MAC.md](MAC.md)：需要 Python 3.11 或以上，啟動程式會建立本機虛擬環境及下載 Mac 套件。新要求在 Terminal 開啟，後續對話直接在該視窗輸入；不支援控制台訊息注入及 Windows 截圖貼上助手。Intel／Apple Silicon 的實機測試仍待完成。
 
 ## Team roles / 團隊分工
 

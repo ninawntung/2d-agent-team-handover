@@ -1,4 +1,4 @@
-// Loopback service. No third-party packages; uses the bundled Node runtime.
+// Loopback service. No third-party packages; uses bundled Windows Node or installed macOS Node 22+.
 const http=require('node:http'), fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto');
 const {merge:mergeVersions,equal}=require('./logo-settings-merge.cjs');
 const APP=__dirname, PORT=18765, ORIGIN=`http://127.0.0.1:${PORT}`;
@@ -51,7 +51,7 @@ try{
  let chunks=[],size=0;for await(const c of req){size+=c.length;if(size>25000000)throw Error('Request too large');chunks.push(c)}const b=JSON.parse(Buffer.concat(chunks).toString()||'{}');
  if(u.pathname==='/api/shutdown'){reply(200,{ok:true});return setTimeout(()=>server.close(()=>process.exit()),100)}
  if(b.revision!==revision||b.project!==(current?.project||null))return reply(409,{error:'Revision conflict: pending edits preserved; read current state before retrying',...state()});
- if(u.pathname==='/api/pick-folder'){const {execFile}=require('node:child_process');const folder=await new Promise((resolve,reject)=>execFile('powershell.exe',['-NoProfile','-STA','-Command','Add-Type -AssemblyName System.Windows.Forms; $d=New-Object System.Windows.Forms.FolderBrowserDialog; $d.Description="Choose logo project folder"; if($d.ShowDialog() -eq "OK"){[Console]::Write($d.SelectedPath)}'],{windowsHide:true},(e,out)=>e?reject(e):resolve(out.trim())));if(!folder)return reply(200,state());if(b.revision!==revision)return reply(409,{error:'Project changed while choosing folder'});if(current?.settings)save();const c=config();if(!c.projects.includes(folder)){c.projects.push(folder);atomic(configPath,JSON.stringify(c))}activate(folder);return reply(200,state())}
+ if(u.pathname==='/api/pick-folder'){const folder=await require('./logo-platform.cjs').pickFolder();if(!folder)return reply(200,state());if(b.revision!==revision)return reply(409,{error:'Project changed while choosing folder'});if(current?.settings)save();const c=config();if(!c.projects.includes(folder)){c.projects.push(folder);atomic(configPath,JSON.stringify(c))}activate(folder);return reply(200,state())}
  if(u.pathname==='/api/load'){if(current?.settings)save();activate(b.folder);return reply(200,state())}
  if(!current)throw Error('Load an authorized folder first');
  if(u.pathname==='/api/settings'){validate(b.settings);const result=mergeVersions(revisionBases.get(revision)??current.settings,b.settings,current.settings);if(result.conflicts.length)return reply(409,{error:'Concurrent settings edits preserved',conflicts:result.conflicts,...state()});current.settings=result.settings;revision++;remember();return reply(200,state())}
