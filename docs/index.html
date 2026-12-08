@@ -477,6 +477,15 @@ html.reveal .now>*{transition:none!important}
  #daily .job{box-shadow:none}
 }
 </style>
+
+<style id="install-system-tab-styles">
+#s2 .install-system-tabs{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+#s2 .install-system-tabs[hidden],#s2 .install-system-panel[hidden]{display:none}
+#s2 .install-system-tabs button{cursor:pointer}
+#s2 .install-system-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#s2 .install-system-panel{margin-top:20px}
+@media print{#s2 .install-system-tabs{display:none!important}#s2 .install-system-panel[hidden]{display:block!important}}
+</style>
 </head>
 <body>
 
@@ -640,21 +649,43 @@ html.reveal .now>*{transition:none!important}
 <section id="s2" class="tint-green">
  <p class="eyebrow">2. 第一次安裝</p>
  <h2>裝好程式，再叫 AI 設定。</h2>
- <p class="oneline">你只要裝好 Claude 或 Codex 和 Affinity、說一句話；檢查和安裝由 AI 做。</p>
+ <p class="oneline">揀你的電腦系統，跟住步驟開始。</p>
+ <div id="install-system-tabs" class="install-system-tabs" role="tablist" aria-label="選擇電腦系統" hidden>
+  <button type="button" id="install-tab-windows" class="pill solid" role="tab" aria-selected="true" aria-controls="install-panel-windows" tabindex="0">Windows</button>
+  <button type="button" id="install-tab-mac" class="pill ghost" role="tab" aria-selected="false" aria-controls="install-panel-mac" tabindex="-1">Mac</button>
+ </div>
+ <div id="install-panel-windows" class="install-system-panel" role="tabpanel" aria-labelledby="install-tab-windows" tabindex="0">
+  <h3>Windows 安裝步驟</h3>
  <ol class="steps">
-  <li><span>把整個資料夾複製到這部電腦，改名為「<b>2D Agent Team</b>」（未改名不會啟動）。</span></li>
+  <li><span>把整個資料夾複製到這部電腦，改名為「<b>2D Agent Team</b>」（名稱仍為 Handover Package 時不會啟動）。</span></li>
   <li><span>安裝 <b>Claude Code</b> 或 <b>Codex CLI</b>（按你有的帳戶，最少一個；兩個都有最好）。</span>
    <div class="go"><a class="pill solid small ext" href="https://claude.com/download" target="_blank" rel="noopener">Claude Code ↗</a><a class="pill solid small ext" href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">Codex CLI ↗</a></div>
    <span class="sub">Claude：用 Claude 桌面版最簡單（已包括 Claude Code，要有 Pro、Max、Team 或 Enterprise 方案）。Codex：用 <a class="ext" href="https://developers.openai.com/codex/app" target="_blank" rel="noopener">Codex 桌面版 ↗</a>最簡單（ChatGPT 帳戶）。控制台開代理視窗要用 Codex CLI，第 6 步時 AI 會檢查，需要時幫你裝。</span></li>
   <li><span>用你自己的帳戶登入你裝了的 Claude 或 Codex。</span></li>
-  <li><span>安裝並登入 Affinity，再照<a href="#s2a">第 2A 節</a>開啟 MCP。</span>
+  <li><span>如需在 Affinity 內工作，安裝並登入 Affinity，再照<a href="#s2a">第 2A 節</a>開啟 MCP。</span>
    <div class="go"><a class="pill solid small ext" href="https://www.affinity.studio/" target="_blank" rel="noopener">Affinity ↗</a><a class="pill ghost small" href="#s2a">第 2A 節</a></div></li>
   <li><span>在 AI 打開團隊資料夾：<b>Claude</b> 桌面版 → 上方的 <span class="btn">Code</span> 分頁 → 在輸入框下面按<b>資料夾</b>按鈕（project folder），揀「2D Agent Team」；或 <b>Codex</b> 桌面版 → <span class="btn">Add new project</span>（Windows 也可按 Ctrl+O），揀「2D Agent Team」。</span></li>
   <li><span>輸入 <span class="say">請幫我完成第一次設定</span><button type="button" class="copy" data-copy="請幫我完成第一次設定">複製</button>，按 Enter。Claude 或 Codex 會檢查和安裝 Python 和控制台套件；有 Claude 時再裝 Affinity 技能和連接 Affinity。只在要你做事時才問你；它請你批准時，按允許（Allow／Approve）。</span></li>
   <li><span>見到「✅ 全部完成」後，雙擊 <b>Open Dashboard.cmd</b> 開始。</span></li>
  </ol>
+ </div>
+ <div id="install-panel-mac" class="install-system-panel" role="tabpanel" aria-labelledby="install-tab-mac" tabindex="0">
+  <h3>Mac 安裝步驟</h3>
+  <p class="small"><b>Mac 預覽版：</b>已完成程式檢查，仍待 Intel／Apple Silicon Mac 實機測試。</p>
+  <ol class="steps">
+   <li><span>解壓整個套件到可寫入的資料夾，改名為「<b>2D Agent Team</b>」。不要在 ZIP 內或仍名為 Handover Package 的資料夾執行。</span></li>
+   <li><span>安裝 <b>Python 3.11 或以上</b>，選 macOS <b>universal2</b> 安裝程式（適用 Intel 及 Apple Silicon）。</span>
+    <div class="go"><a class="pill solid small ext" href="https://www.python.org/downloads/macos/" target="_blank" rel="noopener">Python 官方下載 ↗</a></div></li>
+   <li><span>安裝 <b>Claude Code 或 Codex CLI</b>（最少一個），並用自己的帳戶登入。在該 AI 程式開啟「2D Agent Team」資料夾。</span>
+    <div class="go"><a class="pill solid small ext" href="https://claude.com/download" target="_blank" rel="noopener">Claude ↗</a><a class="pill solid small ext" href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">Codex CLI ↗</a></div></li>
+   <li><span>輸入 <span class="say">請幫我完成第一次設定</span><button type="button" class="copy" data-copy="請幫我完成第一次設定">複製</button>。AI 會依照套件內的設定說明檢查；需要你批准或登入時，按提示完成。</span></li>
+   <li><span>雙擊 <b>Open Dashboard.command</b>。首次會建立本機 Python 環境及下載控制台套件；使用時請保持該 Terminal 視窗開啟。</span></li>
+   <li><span>在控制台送出新要求後，代理會在 <b>Terminal</b> 開啟。<b>後續對話直接在同一 Terminal 視窗輸入</b>；圖片經控制台上傳。Mac 暫不提供控制台後續訊息注入或 Windows 截圖貼上助手。</span></li>
+  </ol>
+  <p class="small"><b>按工作需要另裝：</b>Affinity 工作需要 Affinity、Claude Code 及 MCP（見<a href="#s2a">第 2A 節</a>）；標誌工具需要 <b>Node.js 22 或以上</b>，再用 <b>Logo Agent/Open Logo Tool.command</b> 開啟，自動 SVG 匯出另需 Chrome 或 Edge。</p>
+  <p class="small">若 Mac 顯示安全提示，請依照系統提示及完整指南處理；不要停用系統保安。<a class="ext" href="https://github.com/ninawntung/2d-agent-team-handover/blob/main/MAC.md" target="_blank" rel="noopener">Mac 完整設定指南 ↗</a></p>
+ </div>
  <p class="small"><b>只有一個帳戶？</b>可以。Claude 或 Codex 都可以做分層（分層設計師）、圖像、標誌、Excel 等工作；但 <b>Affinity 設計師</b>的工作（在 Affinity 程式內組合 .af、修改圖像、儲存）要用 <b>Claude</b>，因為只有 Claude 可以連接 Affinity。只有 Codex 時，分層設計師照樣可以做分層檔或可編輯 SVG；組合 .af 要用 Claude 帳戶，或你自己在 Affinity 手動做。</p>
- <p class="small"><b>Mac（預覽版）：</b>先讀 MAC.md；安裝 Python 3.11 或以上，控制台用 Open Dashboard.command。代理在 Terminal 開啟，後續對話直接在該視窗輸入；不支援控制台訊息注入及 Windows 截圖貼上助手。標誌工具用 Open Logo Tool.command，另需 Node.js 22 或以上。Claude／Affinity MCP 流程保留；Mac 實機測試仍待完成。</p>
  <p class="small">請只從官方網站下載。帳戶和訂閱用你自己的。</p>
 </section>
 
@@ -1403,6 +1434,40 @@ document.querySelectorAll('button.copy').forEach(function(b){
   var sec=el&&(el.matches('section')?el:el.closest('section'));
   if(sec) sec.classList.add('in');
  });
+})();
+</script>
+
+<script id="install-system-tab-script">
+(()=>{
+ const group=document.getElementById('install-system-tabs');
+ if(!group)return;
+ const tabs=Array.from(group.querySelectorAll('[role="tab"]'));
+ const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ if(panels.some(panel=>!panel))return;
+ function select(index,focus=false){
+  tabs.forEach((tab,i)=>{
+   const active=i===index;
+   tab.setAttribute('aria-selected',String(active));
+   tab.tabIndex=active?0:-1;
+   tab.classList.toggle('solid',active);
+   tab.classList.toggle('ghost',!active);
+   panels[i].hidden=!active;
+  });
+  if(focus)tabs[index].focus();
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>select(i));
+  tab.addEventListener('keydown',event=>{
+   let index;
+   if(event.key==='ArrowRight')index=(i+1)%tabs.length;
+   else if(event.key==='ArrowLeft')index=(i+tabs.length-1)%tabs.length;
+   else if(event.key==='Home')index=0;
+   else if(event.key==='End')index=tabs.length-1;
+   else return;
+   event.preventDefault();select(index,true);
+  });
+ });
+ select(0);group.hidden=false;
 })();
 </script>
 
