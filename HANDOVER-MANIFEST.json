@@ -1,12 +1,12 @@
 {
   "schema": "handover-distribution-inventory-v1",
-  "updated": "2026-12-08T16:31:20",
+  "updated": "2026-12-08T16:36:27",
   "purpose": "Current clean distribution inventory; historical preparation records are retained outside the deliverable.",
   "inventory_excludes": [
     "HANDOVER-MANIFEST.json (self hash would be recursive)"
   ],
-  "file_count_excluding_manifest": 157,
-  "bytes_excluding_manifest": 130861931,
+  "file_count_excluding_manifest": 159,
+  "bytes_excluding_manifest": 135825231,
   "excluded_runtime_and_development": [
     "Requests",
     "Live",
@@ -620,79 +620,84 @@
       "sha256": "31bca10a32fa51b2eb57d6213b6e360b05039c1dee26fff82756ee550b941eb0"
     },
     {
+      "path": "assets/logo-guide/shots/hero-2560.jpg",
+      "bytes": 451641,
+      "sha256": "35cb34e58d1a833878c9422a23ccfb7150f18b9d87b0b692ed25300b87e8a327"
+    },
+    {
       "path": "assets/logo-guide/shots/step-01.jpg",
-      "bytes": 31162,
-      "sha256": "b25323fd54b2097cbd4e2f2f9c823ffc795f9d6bbc4e3ed99a39714ea9af6341"
+      "bytes": 118675,
+      "sha256": "71cf026c3a097d30376c64c159cdc99d5e61855d5716d4994aec086721b121d9"
     },
     {
       "path": "assets/logo-guide/shots/step-02.jpg",
-      "bytes": 53412,
-      "sha256": "780d54d5ef8a35f8987b99809b0ebff32ee6b5c6f3f2aecd44fdc8ef9a972254"
+      "bytes": 188494,
+      "sha256": "79813ff42e548995f9d05da020a6260cc6c9f4f03d98d89f904ea3c26b73bd0d"
     },
     {
       "path": "assets/logo-guide/shots/step-03.jpg",
-      "bytes": 55723,
-      "sha256": "a1b59d4ffab246e30fb87efe93b48ef03f816ef7757aebf91676a855b21b6af4"
+      "bytes": 195110,
+      "sha256": "f6ecd404b06ca2e4adeaf0c2739d91b85c0eeb8758a54c41d4bf16f3bc57aa64"
     },
     {
       "path": "assets/logo-guide/shots/step-04.jpg",
-      "bytes": 49781,
-      "sha256": "f58730c0c43e7db49998d78f122497274d399b9c56780226a084e40595dfd89a"
+      "bytes": 175919,
+      "sha256": "f3b8b5bdd023c267b49b38f45a959576f084b2bb2bdf5101a8c9e94e7b661513"
     },
     {
       "path": "assets/logo-guide/shots/step-05.jpg",
-      "bytes": 49650,
-      "sha256": "2bcd4a009eb885e0ff5d5cf1670d8e9f432a1d01f602d3cbd50984aec3be0153"
+      "bytes": 176594,
+      "sha256": "4e79eaf255cec27b08010ddcaa2242489e3aa1d98152390a268ad32cd326d746"
     },
     {
       "path": "assets/logo-guide/shots/step-06.jpg",
-      "bytes": 53004,
-      "sha256": "c1de64368f6c8f36ff48e6ac78aecd4369e299e99180518851e47afba932b16e"
+      "bytes": 185044,
+      "sha256": "4f2a6beb3559334a1d0e52d8be2d05bcbbba08b761e098350530f2396ac0a920"
     },
     {
       "path": "assets/logo-guide/shots/step-07.jpg",
-      "bytes": 51070,
-      "sha256": "7a41bdd2eff765a9b5588ec99c71ffbc4131aa0583acc2bf572be8ea5003c4f6"
+      "bytes": 176188,
+      "sha256": "b0947c7d831d9ffae3217de6d78f8c147464da960e66f9f2746034f89f8c21f6"
     },
     {
       "path": "assets/logo-guide/shots/step-08.jpg",
-      "bytes": 55361,
-      "sha256": "a824f61e66da05d183bcf623934344fa0354492f49760c1bdef4029d60f8ef41"
+      "bytes": 188479,
+      "sha256": "ca78e3a458703e80c4a5dae5691708ec10bf5a9b200f4d0b61570d99217df234"
     },
     {
       "path": "assets/logo-guide/shots/step-09.jpg",
-      "bytes": 57918,
-      "sha256": "5313628b8500117062ca946a87a69fe4b53be1bfa4ee456e36c45160331171df"
+      "bytes": 199312,
+      "sha256": "dbb34f156caa81ad9717085efd0f9e1fd8970fc7423ea23d2cf16d82bcc517a3"
     },
     {
       "path": "assets/logo-guide/shots/step-10.jpg",
-      "bytes": 64686,
-      "sha256": "98c09aa48734d3f9553a4d12532226eb514785513047a51b220f30945604690b"
+      "bytes": 226475,
+      "sha256": "7f10edce860ee338081ef7314fc5460cbc6ca67b7f71d6fe5a237f2dcd28479a"
     },
     {
       "path": "assets/logo-guide/shots/step-11.jpg",
-      "bytes": 59164,
-      "sha256": "d8c012eda6d13463c09eb861299b6dc6b8af78f9bec0b66aafee05b106891321"
+      "bytes": 206416,
+      "sha256": "fe68a51d15807c40fdeae2868310d9c0ba81b7b1bb13380987eb119f7168991d"
     },
     {
       "path": "assets/logo-guide/shots/step-12.jpg",
-      "bytes": 64845,
-      "sha256": "84a8d8f85d8c472c8a0d21c9e79a2175ee0d691e626f4e08048f3216e00526de"
+      "bytes": 222591,
+      "sha256": "1f9b4246d835c8ebde528d907666663ecfcfb9f9436d041db1a741b5d941f7b2"
     },
     {
       "path": "assets/logo-guide/shots/step-13.jpg",
-      "bytes": 54655,
-      "sha256": "ee16474a509e7e8652d03a6c0c6975d1971c0b7bb17480f702c269ae713a7d86"
+      "bytes": 188524,
+      "sha256": "2e34ac102c943a27cd2ba68b36b137c3d0bdd5a5963c78d75132972c3ad9af4f"
     },
     {
       "path": "assets/logo-guide/shots/step-14.jpg",
-      "bytes": 70241,
-      "sha256": "bc57dcb32249565858d48c380222fd4ff8e48c1587d959660cbddef09102c83e"
+      "bytes": 214269,
+      "sha256": "690285b23e53f15bf63e2523d999cf7e78d06071f3fc36ae5bad7a0ceff2a887"
     },
     {
       "path": "assets/logo-guide/shots/step-15.jpg",
-      "bytes": 56456,
-      "sha256": "f55646502650238c893932ce7df487a0cff7ff21a001854302b94f0dc74776e4"
+      "bytes": 194892,
+      "sha256": "6dfc3b603d91a07c5f075210d9daa4b4a7f8c9f04519a7d7f028fecf97f56472"
     },
     {
       "path": "assets/logo-guide/tool/logo-bridge.js",
@@ -710,79 +715,84 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "docs/assets/logo-guide/shots/hero-2560.jpg",
+      "bytes": 451641,
+      "sha256": "35cb34e58d1a833878c9422a23ccfb7150f18b9d87b0b692ed25300b87e8a327"
+    },
+    {
       "path": "docs/assets/logo-guide/shots/step-01.jpg",
-      "bytes": 31162,
-      "sha256": "b25323fd54b2097cbd4e2f2f9c823ffc795f9d6bbc4e3ed99a39714ea9af6341"
+      "bytes": 118675,
+      "sha256": "71cf026c3a097d30376c64c159cdc99d5e61855d5716d4994aec086721b121d9"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-02.jpg",
-      "bytes": 53412,
-      "sha256": "780d54d5ef8a35f8987b99809b0ebff32ee6b5c6f3f2aecd44fdc8ef9a972254"
+      "bytes": 188494,
+      "sha256": "79813ff42e548995f9d05da020a6260cc6c9f4f03d98d89f904ea3c26b73bd0d"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-03.jpg",
-      "bytes": 55723,
-      "sha256": "a1b59d4ffab246e30fb87efe93b48ef03f816ef7757aebf91676a855b21b6af4"
+      "bytes": 195110,
+      "sha256": "f6ecd404b06ca2e4adeaf0c2739d91b85c0eeb8758a54c41d4bf16f3bc57aa64"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-04.jpg",
-      "bytes": 49781,
-      "sha256": "f58730c0c43e7db49998d78f122497274d399b9c56780226a084e40595dfd89a"
+      "bytes": 175919,
+      "sha256": "f3b8b5bdd023c267b49b38f45a959576f084b2bb2bdf5101a8c9e94e7b661513"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-05.jpg",
-      "bytes": 49650,
-      "sha256": "2bcd4a009eb885e0ff5d5cf1670d8e9f432a1d01f602d3cbd50984aec3be0153"
+      "bytes": 176594,
+      "sha256": "4e79eaf255cec27b08010ddcaa2242489e3aa1d98152390a268ad32cd326d746"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-06.jpg",
-      "bytes": 53004,
-      "sha256": "c1de64368f6c8f36ff48e6ac78aecd4369e299e99180518851e47afba932b16e"
+      "bytes": 185044,
+      "sha256": "4f2a6beb3559334a1d0e52d8be2d05bcbbba08b761e098350530f2396ac0a920"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-07.jpg",
-      "bytes": 51070,
-      "sha256": "7a41bdd2eff765a9b5588ec99c71ffbc4131aa0583acc2bf572be8ea5003c4f6"
+      "bytes": 176188,
+      "sha256": "b0947c7d831d9ffae3217de6d78f8c147464da960e66f9f2746034f89f8c21f6"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-08.jpg",
-      "bytes": 55361,
-      "sha256": "a824f61e66da05d183bcf623934344fa0354492f49760c1bdef4029d60f8ef41"
+      "bytes": 188479,
+      "sha256": "ca78e3a458703e80c4a5dae5691708ec10bf5a9b200f4d0b61570d99217df234"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-09.jpg",
-      "bytes": 57918,
-      "sha256": "5313628b8500117062ca946a87a69fe4b53be1bfa4ee456e36c45160331171df"
+      "bytes": 199312,
+      "sha256": "dbb34f156caa81ad9717085efd0f9e1fd8970fc7423ea23d2cf16d82bcc517a3"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-10.jpg",
-      "bytes": 64686,
-      "sha256": "98c09aa48734d3f9553a4d12532226eb514785513047a51b220f30945604690b"
+      "bytes": 226475,
+      "sha256": "7f10edce860ee338081ef7314fc5460cbc6ca67b7f71d6fe5a237f2dcd28479a"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-11.jpg",
-      "bytes": 59164,
-      "sha256": "d8c012eda6d13463c09eb861299b6dc6b8af78f9bec0b66aafee05b106891321"
+      "bytes": 206416,
+      "sha256": "fe68a51d15807c40fdeae2868310d9c0ba81b7b1bb13380987eb119f7168991d"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-12.jpg",
-      "bytes": 64845,
-      "sha256": "84a8d8f85d8c472c8a0d21c9e79a2175ee0d691e626f4e08048f3216e00526de"
+      "bytes": 222591,
+      "sha256": "1f9b4246d835c8ebde528d907666663ecfcfb9f9436d041db1a741b5d941f7b2"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-13.jpg",
-      "bytes": 54655,
-      "sha256": "ee16474a509e7e8652d03a6c0c6975d1971c0b7bb17480f702c269ae713a7d86"
+      "bytes": 188524,
+      "sha256": "2e34ac102c943a27cd2ba68b36b137c3d0bdd5a5963c78d75132972c3ad9af4f"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-14.jpg",
-      "bytes": 70241,
-      "sha256": "bc57dcb32249565858d48c380222fd4ff8e48c1587d959660cbddef09102c83e"
+      "bytes": 214269,
+      "sha256": "690285b23e53f15bf63e2523d999cf7e78d06071f3fc36ae5bad7a0ceff2a887"
     },
     {
       "path": "docs/assets/logo-guide/shots/step-15.jpg",
-      "bytes": 56456,
-      "sha256": "f55646502650238c893932ce7df487a0cff7ff21a001854302b94f0dc74776e4"
+      "bytes": 194892,
+      "sha256": "6dfc3b603d91a07c5f075210d9daa4b4a7f8c9f04519a7d7f028fecf97f56472"
     },
     {
       "path": "docs/assets/logo-guide/tool/logo-bridge.js",
@@ -801,13 +811,13 @@
     },
     {
       "path": "docs/logo-layout-guide.html",
-      "bytes": 60193,
-      "sha256": "b98d63b95ef8a401a39ddad4e9ba905f355a34c3c3c1cacdd255c0cfa70fa5a0"
+      "bytes": 60348,
+      "sha256": "7803f3f7de3828267bdc09f5d20616057264fa13874915e33720810310c01d1b"
     },
     {
       "path": "logo-layout-guide.html",
-      "bytes": 60193,
-      "sha256": "b98d63b95ef8a401a39ddad4e9ba905f355a34c3c3c1cacdd255c0cfa70fa5a0"
+      "bytes": 60348,
+      "sha256": "7803f3f7de3828267bdc09f5d20616057264fa13874915e33720810310c01d1b"
     },
     {
       "path": "交接 SOP.html",
@@ -825,7 +835,7 @@
     "added": [
       "assets/logo-guide/tool/logo-layout-tool.html (unmodified English copy of the Logo Layout Tool used by the guide)",
       "assets/logo-guide/tool/logo-bridge.js (demo-only driver: fictional logos and backdrop drawn in memory; saving, export, downloads and folder access switched off)",
-      "assets/logo-guide/shots/step-01.jpg to step-15.jpg (screenshots of the real tool with fictional logos)",
+      "assets/logo-guide/shots/step-01.jpg to step-15.jpg (1600 x 900) and hero-2560.jpg (2560 x 1440): screenshots of the real tool with fictional logos, captured at device scale 2",
       "docs/assets/logo-guide/ (identical mirror of the above)",
       "Logo Agent/logo-i18n-tests.cjs (tests for the language switch)"
     ],
