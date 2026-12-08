@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>2D 團隊交接指南</title>
+<style>
+:root{
+ --bg:#ffffff;--ink:#0d0d0d;--muted:#5d5d5d;--faint:#8f8f8f;--panel:#f4f4f4;--panel2:#ebebeb;--line:#e3e3e3;
+ --pill:#3446c8;--pillink:#ffffff;--code:#efefef;--ok:#1a7f4b;
+ --accent:#3446c8;--accent-soft:#eceefe;
+ --t-blue:#eaf2ff;--t-green:#e6f5ec;--t-amber:#fff3d9;--t-pink:#fdebf2;--t-violet:#f0ebff;--t-teal:#e1f4f2;
+ --c-blue:#1d5bb8;--c-green:#17744a;--c-amber:#8a5300;--c-pink:#a72d63;--c-violet:#6236b8;--c-teal:#0c6b64;
+ --t-coral:#fff0ea;--c-coral:#b23c17;--coral-hi:#d24f22;
+ --grad:linear-gradient(135deg,var(--t-blue),var(--t-violet) 55%,var(--t-pink));
+ --s-work:#2f9e4f;--s-wait:#e0a31a;--s-block:#d23f3f;--s-stale:#9aa3ad;--s-done:#5c84b8;
+ --font:"Microsoft JhengHei","PingFang HK","Noto Sans TC","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+ :root{--bg:#121212;--ink:#ececec;--muted:#a8a8a8;--faint:#7a7a7a;--panel:#1e1e1e;--panel2:#2a2a2a;--line:#2f2f2f;
+  --pill:#8d9bff;--pillink:#0f1020;--code:#262626;--ok:#5cc98e;
+  --accent:#9aa6ff;--accent-soft:#1d2140;
+  --t-blue:#152238;--t-green:#13281d;--t-amber:#2b2312;--t-pink:#2d1722;--t-violet:#211a37;--t-teal:#0f2927;
+  --c-blue:#86b4ff;--c-green:#72d6a3;--c-amber:#f1b95f;--c-pink:#f490bd;--c-violet:#b9a1ff;--c-teal:#62d7cc;
+  --t-coral:#2e1a14;--c-coral:#ff9c7a;--coral-hi:#ff7a4d}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 var(--font);overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none;letter-spacing:-.01em}
+.topbar nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;white-space:nowrap}
+.topbar nav a{display:block;padding:6px 10px;border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none}
+.topbar nav a:hover{background:var(--panel);color:var(--ink)}
+
+/* hero */
+.hero{padding:88px 0 40px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.hero h1 .hl{color:var(--accent)}
+.hero h1{font-size:clamp(44px,8vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0}
+.hero p{font-size:18px;color:var(--muted);margin:0 0 22px;max-width:420px}
+.meta{font-size:13.5px;color:var(--faint);margin-top:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:11px 22px;font-size:15.5px;font-weight:600;text-decoration:none;line-height:1.2;white-space:nowrap;border:1px solid transparent}
+.pill.solid{background:var(--pill);color:var(--pillink)}
+.pill.ghost{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.pill.small{padding:8px 16px;font-size:14px}
+.pill:hover{opacity:.85}
+
+/* product shot */
+.shot{background:var(--grad);border-radius:28px;padding:clamp(14px,3.5vw,44px);margin:8px 0 24px}
+.shot svg{display:block;width:100%;height:auto}
+.caption{font-size:13.5px;color:var(--faint);text-align:center;margin:0 0 8px}
+
+/* colour: each section (and each job card) carries its own soft tint */
+.tint-blue{--tint:var(--t-blue);--tc:var(--c-blue)}
+.tint-green{--tint:var(--t-green);--tc:var(--c-green)}
+.tint-amber{--tint:var(--t-amber);--tc:var(--c-amber)}
+.tint-pink{--tint:var(--t-pink);--tc:var(--c-pink)}
+.tint-violet{--tint:var(--t-violet);--tc:var(--c-violet)}
+.tint-teal{--tint:var(--t-teal);--tc:var(--c-teal)}
+.tint-coral{--tint:var(--t-coral);--tc:var(--c-coral)}
+main a:not(.pill):not(.video){color:var(--accent)}
+.topbar nav a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+/* sections */
+section{padding:72px 0 8px;border-top:1px solid var(--line)}
+section.first{border-top:0}
+.eyebrow{font-size:14px;font-weight:600;color:var(--tc,var(--faint));margin:0 0 10px}
+h2{font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.025em;font-weight:700;margin:0 0 16px}
+.lead{font-size:18.5px;color:var(--muted);max-width:720px;margin:0 0 32px}
+h3{font-size:21px;line-height:1.3;letter-spacing:-.01em;font-weight:650;margin:34px 0 10px}
+p{margin:10px 0}
+ul,ol{padding-left:24px;margin:10px 0}li{margin:5px 0}
+.k{font-family:Consolas,"Cascadia Mono",var(--font);background:var(--code);border-radius:6px;padding:1px 6px;font-size:.9em;white-space:nowrap}
+.btn{display:inline-block;background:var(--panel2);border-radius:999px;padding:0 9px;font-weight:600;font-size:.92em;white-space:nowrap}
+.small{font-size:14.5px;color:var(--muted)}
+.note{background:var(--tint,var(--panel));border-radius:18px;padding:16px 20px;margin:18px 0;break-inside:avoid}
+.note.strong{background:var(--grad);color:var(--ink);border-left:6px solid var(--accent);padding-left:20px}
+.note.strong .k{background:var(--bg)}
+.say{font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.copy{display:none;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin-left:6px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);vertical-align:1px}
+html.js .copy{display:inline-block}
+.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* two-up */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin:8px 0 24px}
+.two.flip>.panel{order:-1}
+.panel{background:var(--tint,var(--panel));border-radius:24px;padding:28px;min-height:260px;display:flex;align-items:center;justify-content:center}
+.panel svg{width:100%;height:auto;max-width:440px}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--tint,var(--panel));border-radius:20px;padding:24px;break-inside:avoid;page-break-inside:avoid;display:flex;flex-direction:column}
+.card h4{font-size:18px;font-weight:650;margin:0 0 4px;letter-spacing:-.01em}
+.card .num{color:var(--tc,var(--ink));font-size:44px;font-weight:700;line-height:1;letter-spacing:-.04em;margin-bottom:14px}
+.card .spec{font-size:13px;color:var(--faint);margin:2px 0 14px}
+.card p{margin:4px 0}
+.card .go{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card .fname{font-family:Consolas,var(--font);font-size:13px;color:var(--muted)}
+.card .hint{font-size:13px;color:var(--muted);margin-top:10px}
+.links{font-size:14px;color:var(--muted);margin-top:12px}
+.links a{white-space:nowrap}
+.job{padding:28px}
+.job h4{font-size:20px;margin-bottom:12px}
+.job dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:10px 16px}
+.job dt{font-weight:650;font-size:14.5px;color:var(--muted)}
+.job dd{margin:0}
+.job dd ol{margin:0;padding-left:20px}
+.group-label{font-size:15px;font-weight:650;color:var(--muted);margin:36px 0 12px}
+
+/* tables */
+table{border-collapse:collapse;width:100%;margin:14px 0 22px;font-size:15.5px}
+th,td{padding:12px 14px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13.5px;font-weight:600;color:var(--faint);border-bottom:1px solid var(--ink)}
+td:first-child{font-weight:600}
+
+footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 56px;font-size:13.5px;color:var(--muted)}
+footer p{margin:4px 0}
+
+@media (max-width:880px){
+ .hero{grid-template-columns:1fr;gap:24px;padding-top:56px}
+ .two{grid-template-columns:1fr;gap:24px}
+ .two.flip>.panel{order:0}
+ .g3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ body{font-size:16px}
+ .brand{display:none}
+ .g3,.g2{grid-template-columns:1fr}
+ section{padding-top:52px}
+ .lead{font-size:17px}
+ .panel{padding:18px;min-height:0}
+ .job{padding:22px}
+ .job dl{grid-template-columns:1fr;gap:2px}
+ .job dd{margin-bottom:10px}
+ table,thead,tbody,tr,th,td{display:block;width:auto!important}
+ thead tr{display:none}
+ table{border-top:1px solid var(--ink)}
+ tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ td{border:0;padding:2px 0}
+ td[data-label]::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:600;color:var(--faint)}
+ .k{white-space:normal}
+}
+
+/* package contents: plain list */
+.files{list-style:none;padding:0;margin:8px 0 18px;border-top:1px solid var(--line)}
+.files li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 20px;margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.files li>span:first-child{font-family:Consolas,"Cascadia Mono",var(--font);font-size:14.5px;font-weight:600}
+.files li>span:last-child{color:var(--muted)}
+
+/* install steps: one line each */
+.steps{list-style:none;padding:0;margin:8px 0 14px;counter-reset:step}
+.steps>li{counter-increment:step;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:baseline;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps>li::before{color:var(--tc,var(--accent));content:counter(step);font-size:28px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.steps .go{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.steps .sub{grid-column:2;font-size:14px;color:var(--muted);margin-top:6px}
+.oneline{font-size:14px;color:var(--muted);margin:0 0 6px}
+
+/* 2A video */
+.video{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--grad);color:var(--ink);border-left:6px solid var(--accent);border-radius:20px;padding:20px 24px;margin:20px 0 4px;text-decoration:none}
+.video .play{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--pillink);display:flex;align-items:center;justify-content:center;font-size:18px}
+.video b{display:block;font-size:18px}
+.video span.s{font-size:13.5px;color:var(--muted)}
+
+/* 2A: light soft-blue-to-rose panel with dark text (Round 8b, Owner's choice) */
+#s2a{background:linear-gradient(135deg,#dbe4ff 0%,#ebdff7 50%,#ffd9e0 100%);color:var(--ink);border-top:0;border-radius:28px;
+ padding:56px clamp(20px,4vw,48px) 36px;margin-top:56px;--tc:var(--accent);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#s2a li::marker{color:var(--accent);font-weight:700}
+#s2a .btn,#s2a .k{background:rgba(255,255,255,.8);color:var(--ink)}
+#s2a .note{background:rgba(255,255,255,.65);color:var(--ink)}
+#s2a .video{box-shadow:0 0 0 1px rgba(52,70,200,.16)}
+#s2a .panel{background:rgba(255,255,255,.7)}
+#s2a+section{border-top:0}
+@media (prefers-color-scheme:dark){
+ #s2a{background:linear-gradient(135deg,#1d2748 0%,#2a2142 50%,#3b1d2b 100%)}
+ #s2a .btn,#s2a .k{background:rgba(255,255,255,.12)}
+ #s2a .note{background:rgba(255,255,255,.08)}
+ #s2a .video{box-shadow:0 0 0 1px rgba(154,166,255,.22)}
+ #s2a .panel{background:rgba(0,0,0,.25)}
+}
+
+/* job carousel */
+.carousel{position:relative;margin:8px 0 12px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:4px 0 10px;scrollbar-width:thin}
+html.js .rail{scrollbar-width:none;scroll-snap-type:none}
+html.js .rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:20px}
+.rail>.card{flex:0 0 100%;max-width:100%;scroll-snap-align:start}
+@keyframes cardIn{from{opacity:.25;transform:translateX(28px)}to{opacity:1;transform:none}}
+.rail>.card.enter{animation:cardIn .6s cubic-bezier(.22,1,.36,1)}
+.job .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 36px}
+.job .num{font-size:34px;margin-bottom:6px}
+.job h4{font-size:21px}
+.job dl{grid-template-columns:88px 1fr;align-content:start}
+.job dd,.job dd li{font-size:15px;line-height:1.6}
+.job dd ol li{margin:2px 0}
+.rail-progress{display:none;height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin:2px 0 0}
+.rail-progress i{display:block;height:100%;width:0;background:var(--accent)}
+html.js .rail-progress{display:block}
+.rail-nav{display:none;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 0}
+html.js .rail-nav{display:flex}
+.dots{display:flex;gap:4px}
+.dot{width:28px;height:28px;border:0;padding:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:width .3s,background .3s}
+.dot:hover::before{background:var(--faint)}
+.dot[aria-current="true"]::before{width:24px;border-radius:6px;background:var(--accent)}
+.dot:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.now-name{font-size:14.5px;font-weight:600;color:var(--accent)}
+.rail-nav .play{font:inherit;font-size:13.5px;cursor:pointer;padding:6px 14px}
+.rail-nav .play.off{visibility:hidden}
+.rail-hint{font-size:13.5px;color:var(--faint);margin:6px 0 0}
+
+/* reference area (optional reading) */
+.refzone{margin-top:88px;background:var(--panel);--tc:var(--faint);border-radius:28px;padding:8px 28px 28px}
+.ref-divider{padding:40px 0 18px}
+.ref-divider h2{font-size:clamp(26px,3.6vw,36px)}
+.ref-divider p{color:var(--muted);margin:0}
+.refzone section{border-top:1px solid var(--line);padding:0}
+.refzone summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.refzone summary::-webkit-details-marker{display:none}
+.refzone summary h2{font-size:clamp(21px,2.8vw,26px);margin:2px 0 0;color:var(--ink)}
+.refzone summary .eyebrow{margin:0}
+.refzone summary .toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--bg);border:1px solid var(--line);padding:6px 14px;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.refzone summary .toggle .arrow{display:inline-block;transition:transform .25s ease-out}
+.refzone summary .toggle .when-open{display:none}
+.refzone details[open]>summary .toggle .arrow{transform:rotate(180deg)}
+.refzone details[open]>summary .toggle .when-open{display:inline}
+.refzone details[open]>summary .toggle .when-closed{display:none}
+.refzone summary:hover .toggle{background:var(--panel2)}
+.refzone summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+@keyframes refOpen{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+html.reveal .refzone details[open]>*:not(summary){animation:refOpen 1.2s cubic-bezier(.22,1,.36,1) both}
+.refzone details>*:not(summary){font-size:15.5px}
+.refzone details{padding-bottom:6px}
+.refzone .card{background:var(--bg)}
+.topbar nav li.navsep{display:flex;align-items:center;padding:0 4px 0 10px;margin-left:6px;border-left:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--faint)}
+.topbar nav li.ref a{color:var(--faint)}
+
+/* fade-in when a section scrolls into view (only after JS adds html.reveal): each child rises 40px and fades in
+   over 1.2s, headline first, then text, then panels (120ms apart; --i is set by the script). */
+html.reveal main section:not(.in)>*,html.reveal .ref-divider:not(.in)>*{opacity:0;transform:translateY(40px)}
+/* Section 5 main colour: coral (not used by any earlier section). */
+#daily{--accent:var(--c-coral);--accent-soft:var(--t-coral)}
+#daily h2 .hl{color:var(--c-coral)}
+#daily .note.strong{background:linear-gradient(135deg,var(--t-coral),color-mix(in srgb,var(--t-coral) 55%,var(--t-amber)));border-left-color:var(--c-coral)}
+#daily .job{background:color-mix(in srgb,var(--tint) 72%,var(--bg));box-shadow:none}
+
+/* Walkthrough demo colours: 方案 A, light teal -> mint (chosen by the Owner, Round 10d). */
+.walk{--w-stage:linear-gradient(135deg,#e1f4f2,#eefaf3);--w-acc:#0c6b64;--w-hi:#0c6b64}
+@media (prefers-color-scheme:dark){.walk{--w-stage:linear-gradient(135deg,#0f2927,#12261d);--w-acc:#62d7cc;--w-hi:#0c6b64}}
+/* Section 5 walkthrough: a looping, step-by-step recreation of the dashboard's send form.
+   The mock scales with its box (container units), so it stays sharp and needs no image file. */
+.walk{margin:24px 0 28px}
+.walk-stage{display:none;container-type:inline-size;background:var(--w-stage);border-radius:22px;padding:clamp(8px,1.8vw,18px)}
+html.js .walk-stage{display:block}
+.wm{position:relative;font-size:calc(100cqw / 86);line-height:1.35;font-family:"Segoe UI","Microsoft JhengHei","PingFang HK",sans-serif;color:#1d2b3a;background:#eef1f5;border-radius:.9em;overflow:hidden;overflow-wrap:normal;box-shadow:0 .4em 1.6em rgba(5,45,40,.14);user-select:none}
+.wm-head{height:2.6em;background:#183d34;color:#eef3f8;display:flex;align-items:center;gap:.9em;padding:0 1.4em}
+.wm-head strong{font-size:1.25em;letter-spacing:-.02em}
+.wm-head small{font-size:.85em;border-left:1px solid #5c7f72;padding-left:.9em;color:#cddcd5}
+.wm-body{display:grid;grid-template-columns:14.5em minmax(0,1fr);gap:1em;padding:1em}
+.wm-card{background:#fff;border:1px solid #dde2ea;border-radius:.9em;padding:.8em 1em}
+.wm-h{font-weight:650;font-size:1.1em;margin:0 0 .2em}
+.wm-group{font-size:.7em;letter-spacing:.06em;color:#64707e;margin:.6em 0 .15em .3em}
+.wm-agent{display:flex;align-items:center;gap:.6em;padding:.28em .5em;border:1px solid transparent;border-radius:.6em;font-weight:650;font-size:.88em;white-space:nowrap}
+.wm-agent i{font-style:normal;width:1.8em;height:1.8em;border-radius:.45em;background:#dfe9e2;display:grid;place-items:center;font-size:.85em;flex:0 0 auto}
+.wm-agent.team i{background:#183d34;color:#fff}
+.wm-agent.on{background:#e9f2e2;border-color:#afc99a}
+.wm-title{font-size:1.4em;font-weight:650;margin:0 0 .45em}
+.wm-wf{background:#f3f8f1;border:1px solid #c9dcc0;border-radius:.8em;padding:.45em .9em;margin:0 0 .75em;transition:opacity .45s}
+.wm-wf.off{opacity:0;visibility:hidden}
+.wm-legend{font-size:.72em;color:#64707e}
+.wm-check{display:flex;align-items:center;gap:.55em;font-weight:600;font-size:.88em;margin:.28em 0;width:fit-content;padding:.05em .2em}
+.wm-box{width:1.15em;height:1.15em;border:.1em solid #8a968f;border-radius:.25em;background:#fff;display:grid;place-items:center;flex:0 0 auto}
+.wm-box.on{background:#28523f;border-color:#28523f}
+.wm-box.on::after{content:"";width:.32em;height:.58em;border:solid #fff;border-width:0 .14em .14em 0;transform:translateY(-.08em) rotate(45deg)}
+.wm-tag{font-size:.85em;font-weight:600;color:#9c3412;background:#fff0ea;border:1px solid #f3c2ae;border-radius:999px;padding:.05em .65em;transition:opacity .35s}
+.wm-tag.off{opacity:0}
+.wm-label{font-weight:650;font-size:.85em;margin:0 0 .25em}
+.wm-field{position:relative;border:1px solid #dde2ea;border-radius:.6em;background:#fcfdfe;padding:.45em .7em;font-size:.88em;min-height:2.2em}
+.wm-brief{min-height:4.2em;margin-bottom:.75em}
+.wm-ph{color:#9aa3ad}
+.wm-save:not(.filled)::before{content:"成品資料夾（可選）";color:#9aa3ad}
+.wm-lhint{font-weight:400;color:#7a8592;font-size:.88em;margin-left:.6em}
+.wm-enote{font-size:.72em;color:#64707e;margin:.3em 0 0;min-height:1.35em;transition:opacity .35s}
+.wm-enote.off{opacity:0}
+.wm-caret{display:inline-block;width:.09em;height:1.05em;background:#1d2b3a;vertical-align:-.18em;margin-left:.05em;animation:wmBlink 1s steps(1) infinite}
+@keyframes wmBlink{50%{opacity:0}}
+.wm-grid{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-bottom:.75em}
+.wm-drop{border:1px dashed #9fb0a8;border-radius:.6em;background:#f7faf8;color:#23513f;text-align:center;padding:.5em;font-size:.88em}
+.wm-files{min-height:1.9em;margin:.35em 0 0;font-size:.82em}
+.wm-chip{display:inline-flex;gap:.5em;align-items:center;background:#eef1f5;border:1px solid #dde2ea;border-radius:.5em;padding:.15em .65em;transition:opacity .35s,transform .35s}
+.wm-chip b{font-weight:600}
+.wm-chip.off{opacity:0;transform:translateY(.35em)}
+.wm-delivery{background:#f5f7fa;border:1px solid #dde2ea;border-radius:.8em;padding:.65em .9em;margin:.5em 0 0}
+.wm-delivery .wm-grid{margin:0}
+.wm-select .v{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:1.2em}
+.wm-select::after{content:"▾";position:absolute;right:.7em;top:.45em;color:#64707e}
+.wm-menu{position:absolute;left:-1px;right:-1px;top:100%;margin-top:.2em;background:#fff;border:1px solid #c8cfd9;border-radius:.6em;box-shadow:0 .4em 1.2em rgba(0,0,0,.16);z-index:3;padding:.25em;display:none}
+.wm-menu.open{display:block}
+.wm-menu div{padding:.3em .6em;border-radius:.4em}
+.wm-menu div.hi{background:#e9f2e2}
+.wm-actions{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-top:.75em}
+.wm-hint{font-size:.76em;color:#64707e}
+.wm-send{background:#23513f;color:#fff;border-radius:.6em;padding:.55em 1.4em;font-weight:600;font-size:.95em;white-space:nowrap;transition:transform .15s,filter .15s}
+.wm-send.down{transform:scale(.93);filter:brightness(1.25)}
+.wm-toast{position:absolute;top:3.4em;right:1.4em;background:#183d34;color:#fff;border-radius:.7em;padding:.6em 1em;font-weight:600;font-size:.95em;box-shadow:0 .5em 1.4em rgba(0,0,0,.25);opacity:0;transform:translateY(-.6em);transition:opacity .35s,transform .35s;z-index:4}
+.wm-toast.on{opacity:1;transform:none}
+.wm-toast i{font-style:normal;color:#9fe0b4;margin-right:.4em}
+.wm-ring{position:absolute;left:0;top:0;width:0;height:0;border:.17em solid var(--w-hi);border-radius:.7em;box-shadow:0 0 0 .35em color-mix(in srgb,var(--w-hi) 22%,transparent);pointer-events:none;opacity:0;z-index:4;transition:left .6s cubic-bezier(.22,1,.36,1),top .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1),opacity .3s}
+.wm-ring.on{opacity:1}
+.wm-ring.press{animation:wmPress .5s ease-out}
+@keyframes wmPress{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--w-hi) 55%,transparent)}to{box-shadow:0 0 0 1em transparent}}
+.wm-cursor{position:absolute;left:50%;top:50%;width:1.7em;height:1.7em;pointer-events:none;z-index:5;filter:drop-shadow(0 .1em .15em rgba(0,0,0,.35));transition:left .7s cubic-bezier(.45,0,.2,1),top .7s cubic-bezier(.45,0,.2,1)}
+.wm-cursor path{fill:var(--w-hi);stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.wm-cursor.click{transform:scale(.82)}
+@media (prefers-color-scheme:dark){.wm{filter:brightness(.9)}.walk-stage{box-shadow:inset 0 0 0 1px rgba(98,215,204,.18)}}
+.walk:not(.anim) .wm-cursor,.walk:not(.anim) .wm-ring,.walk:not(.anim) .wm-caret{display:none}
+@container (max-width:560px){
+ .wm{font-size:calc(100cqw / 32)}
+ .wm-head small{display:none}
+ .wm-body{grid-template-columns:1fr;gap:.7em;padding:.7em}
+ .wm-left{padding:.5em .6em}
+ .wm-left .wm-h,.wm-group,.wm-agent.x{display:none}
+ .wm-agents{display:flex;flex-wrap:wrap;gap:.2em}
+ .wm-toast{top:3em;right:.7em}
+}
+.walk-steps{list-style:none;counter-reset:ws;margin:14px 0 0;padding:0}
+.walk-steps li{counter-increment:ws;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;margin:6px 0;font-weight:600}
+.walk-steps li::before{content:counter(ws);color:var(--w-acc);font-weight:700}
+.walk.anim .walk-steps{min-height:2.2em;margin-top:12px}
+.walk.anim .walk-steps li{display:none}
+.walk.anim .walk-steps li.on{display:block;text-align:center;font-size:17px}
+.walk.anim .walk-steps li.on::before{content:attr(data-n) " / 8";display:inline-block;margin-right:12px;padding:1px 10px;border-radius:999px;background:var(--w-acc);color:var(--bg);font-size:14px;vertical-align:1px}
+.walk-nav{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;margin:4px 0 0}
+.walk.anim .walk-nav{display:flex}
+.wn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;padding:0}
+.wn:hover{border-color:var(--w-acc);color:var(--ink)}
+.wn[aria-current="true"]{background:var(--w-acc);border-color:var(--w-acc);color:var(--bg)}
+.wn:focus-visible{outline:2px solid var(--w-acc);outline-offset:2px}
+.wn.play{width:auto;border-radius:999px;padding:0 14px;margin-left:8px}
+.walk-hint{font-size:13.5px;color:var(--faint);text-align:center;margin:6px 0 0;display:none}
+.walk.anim .walk-hint{display:block}
+
+html.reveal main section.in>*,html.reveal .ref-divider.in>*{opacity:1;transform:none;
+ transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i,0)*120ms)}
+html.reveal .now>*{transition:none!important}
+@media (prefers-reduced-motion:reduce){
+ html.reveal main section>*,html.reveal .ref-divider>*{opacity:1!important;transform:none!important;transition:none!important}
+ html.reveal .refzone details[open]>*:not(summary){animation:none}
+ .refzone summary .toggle .arrow{transition:none}
+}
+@media (max-width:640px){
+ .files li{grid-template-columns:1fr;gap:0}
+ .steps>li{grid-template-columns:34px minmax(0,1fr)}
+ .steps>li::before{font-size:22px}
+ .job .cols{grid-template-columns:1fr}
+ .job dl{grid-template-columns:1fr;gap:2px}
+ .refzone{padding:4px 16px 18px;border-radius:20px;margin-top:64px}
+}
+
+/* Screenshot-only mint update, 2026-12-08. Other confirmed palettes remain unchanged. */
+#daily > .eyebrow,
+#daily > .note,
+#daily #s5 > .card.job[aria-label="1 / 6"]{--capture-bg:#eefaf3;--capture-accent:#0c6b64}
+#daily > .eyebrow{color:var(--c-coral)}
+#daily > h2,#daily > h2 .hl{color:#000000}
+#daily > .note{background:var(--capture-bg);--accent:var(--capture-accent);--accent-soft:var(--capture-bg)}
+#daily > .note.strong{border-left-color:#8b1e1e}
+#daily #s5 > .card.job[aria-label="1 / 6"]{background:var(--capture-bg);--tc:var(--capture-accent);--accent:var(--capture-accent);box-shadow:none}
+#daily #s5 > .card.job[aria-label="1 / 6"] h4{color:#000000}
+@media (prefers-color-scheme:dark){
+ #daily > .eyebrow,
+ #daily > .note,
+ #daily #s5 > .card.job[aria-label="1 / 6"]{--capture-bg:#12261d;--capture-accent:#62d7cc}
+ #daily > h2,#daily #s5 > .card.job[aria-label="1 / 6"] h4{background:#eefaf3;border-radius:6px}
+}
+
+/* Card 2 uses the existing blue tint; the six card backgrounds remain distinct. */
+#daily #s5 > .card.job[aria-label="2 / 6"]{--tint:var(--t-blue)}
+/* Reference peach gradient on only the two notes and walkthrough outer frame. */
+#daily > .note:not(.strong),
+#daily > #walk > .walk-stage{background:linear-gradient(135deg,var(--t-coral),color-mix(in srgb,var(--t-coral) 55%,var(--t-amber)));border-left:none}
+/* Peach accents only in the walkthrough footer; pause and inner dashboard stay unchanged. */
+#daily > #walk > .walk-steps,
+#daily > #walk > .walk-nav > .wn:not(.play){--w-acc:var(--c-coral)}
+/* Nina approved palette B, 2026-12-08: section 5 paint only; original carousel retained. */
+#daily{--b-accent:#3f536c;--b-soft:#edf1f5;--b-gradient:linear-gradient(135deg,#f1f3f6,#e9eef4);--b-strong:#eef1f4;--b-line:#dce1e7;--b-heading:#000000;--b-card1:#edf1f6;--b-card2:#edf4f3;--b-card3:#f1eef5;--b-card4:#f6eff1;--b-card5:#f5f2eb;--b-card6:#eef3eb;--accent:var(--b-accent);--accent-soft:var(--b-soft);--line:var(--b-line)}
+@media (prefers-color-scheme:dark){#daily{--b-accent:#afc3dc;--b-soft:#202a36;--b-gradient:linear-gradient(135deg,#20252c,#1c2733);--b-strong:#222830;--b-line:#39414b;--b-heading:#ececec;--b-card1:#202833;--b-card2:#1e2c2a;--b-card3:#292431;--b-card4:#302429;--b-card5:#2d291f;--b-card6:#242c20}}
+#daily > .eyebrow{color:var(--b-accent)}
+#daily > h2,#daily > h2 .hl,#daily #s5 > .card.job h4{color:var(--b-heading);background:none}
+#daily > .note{--accent:var(--b-accent);--accent-soft:var(--b-soft)}
+#daily > .note:not(.strong),#daily > #walk > .walk-stage{background:var(--b-gradient)}
+#daily > .note.strong{background:var(--b-strong);border-left-color:var(--b-accent)}
+#daily > #walk > .walk-steps,#daily > #walk > .walk-nav > .wn:not(.play){--w-acc:var(--b-accent)}
+#daily #s5 > .card.job[aria-label="1 / 6"]{background:var(--b-card1);--tc:var(--b-accent);--accent:var(--b-accent);box-shadow:none}
+#daily #s5 > .card.job[aria-label="2 / 6"]{background:var(--b-card2);--tc:var(--b-accent);--accent:var(--b-accent);box-shadow:none}
+#daily #s5 > .card.job[aria-label="3 / 6"]{background:var(--b-card3);--tc:var(--b-accent);--accent:var(--b-accent);box-shadow:none}
+#daily #s5 > .card.job[aria-label="4 / 6"]{background:var(--b-card4);--tc:var(--b-accent);--accent:var(--b-accent);box-shadow:none}
+#daily #s5 > .card.job[aria-label="5 / 6"]{background:var(--b-card5);--tc:var(--b-accent);--accent:var(--b-accent);box-shadow:none}
+#daily #s5 > .card.job[aria-label="6 / 6"]{background:var(--b-card6);--tc:var(--b-accent);--accent:var(--b-accent);box-shadow:none}
+@page{size:A4;margin:15mm 14mm 16mm}
+@media print{
+ :root{--bg:#fff;--ink:#000;--muted:#444;--faint:#666;--panel:#f4f4f4;--panel2:#e8e8e8;--line:#d6d6d6;--code:#efefef}
+ body{font-size:10.5pt;line-height:1.6;background:#fff;color:#000}
+ .topbar,.actions,.go .pill{display:none!important}
+ .wrap{max-width:none;padding:0}
+ .hero{padding:0 0 10mm;grid-template-columns:1fr;gap:4mm}
+ .hero h1{font-size:34pt}
+ .hero p{max-width:none;margin-bottom:0}
+ .shot{border-radius:14px;padding:8mm;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ section{padding:7mm 0 0;border-top:0}
+ section.pb{break-before:page;page-break-before:always}
+ h2{font-size:22pt;break-after:avoid}
+ h3,.group-label,.eyebrow{break-after:avoid;page-break-after:avoid}
+ .lead{font-size:12pt;margin-bottom:6mm}
+ .two{grid-template-columns:1fr 1fr;gap:8mm}
+ .two.flip>.panel{order:-1}
+ .panel{min-height:0;padding:6mm;border-radius:14px}
+ .g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+ .g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}
+ .card,.note,.panel,tr{break-inside:avoid;page-break-inside:avoid}
+ .card,.note,.panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .card{padding:4mm;border-radius:10px}
+ .card p,.card li{font-size:9.5pt}
+ .job dl{grid-template-columns:22mm 1fr;gap:1.5mm 3mm}
+ .card .num{font-size:24pt;margin-bottom:2mm}
+ .note.strong{background:#fff;color:#000;border:1.5pt solid #000}
+ #s2a{background:#fff;color:#000;border-radius:0;padding:7mm 0 0;margin-top:0}
+ #s2a li::marker{color:#000}
+ #s2a .btn,#s2a .k{background:#eee;color:#000}
+ #s2a .note{background:#f4f4f4;color:#000}
+ #s2a .panel{background:#f4f4f4;--bg:#fff;--ink:#000;--muted:#444;--faint:#666;--accent:#3446c8;--pillink:#fff}
+ .copy{display:none!important}
+ thead{display:table-header-group}
+ a{text-decoration:none}
+ .card a.ext[href]::after{content:" " attr(href);font-size:8pt;color:#444;word-break:break-all}
+ footer{margin-top:10mm;padding:4mm 0 0}
+ /* fade-in off, everything visible */
+ html.reveal main section>*,html.reveal .ref-divider>*{opacity:1!important;transform:none!important;transition:none!important}
+ /* carousel prints as a grid */
+ .rail{display:grid;grid-template-columns:1fr;gap:3mm;overflow:visible;padding:0}
+ .rail>.card{max-width:none}
+ .job .cols{grid-template-columns:1fr 1fr;gap:0 6mm}
+ .rail-nav,.rail-hint,.rail-progress{display:none!important}
+ .steps .go,.video .play{display:none}
+ .steps>li{padding:2.5mm 0;break-inside:avoid}
+ .steps>li::before{font-size:16pt}
+ .video{background:#fff;color:#000;border:1.5pt solid #000;padding:4mm}
+ .video::after{content:" " attr(href);font-size:8pt;word-break:break-all}
+ .files li{padding:1.5mm 0;break-inside:avoid}
+ /* reference area: expanded, plain */
+ .refzone{background:#fff;padding:0;margin-top:8mm;border-radius:0}
+ .refzone summary .toggle{display:none}
+ .refzone details>*:not(summary){animation:none!important}
+ .refzone summary{padding:6mm 0 2mm}
+ details::details-content{content-visibility:visible;display:contents}
+ .ref-divider{break-before:page;page-break-before:always;padding:0 0 4mm}
+
+ /* walkthrough prints as the final-state mock plus the numbered list */
+ .walk-stage{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff;padding:0;border-radius:0}
+ .wm{box-shadow:none;border:1pt solid #bbb;filter:none!important}
+ .wm-cursor,.wm-ring,.wm-caret,.walk-nav,.walk-hint{display:none!important}
+ .walk .walk-steps li{display:grid!important;text-align:left!important;font-size:10.5pt!important}
+ .walk .walk-steps li::before{content:counter(ws)!important;background:none!important;color:#000!important;padding:0!important;font-size:inherit!important;margin:0!important}
+ .walk .walk-steps{min-height:0!important;break-inside:avoid}
+ #daily .job{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="wrap">
+  <a class="brand" href="#top">2D 團隊交接指南</a>
+  <nav aria-label="章節">
+   <ul>
+    <li><a href="#download">下載</a></li>
+    <li><a href="#s1">團隊</a></li>
+    <li><a href="#s2">安裝</a></li>
+    <li><a href="#s2a">連接 Affinity</a></li>
+    <li><a href="#s3">每日開始</a></li>
+    <li><a href="#s4">新項目</a></li>
+    <li><a href="#daily">日常工作</a></li>
+    <li><a href="#s7">出錯時</a></li>
+    <li class="navsep" aria-hidden="true">參考資料</li>
+    <li class="ref"><a href="#s6">決定</a></li>
+    <li class="ref"><a href="#s8">檔案位置</a></li>
+    <li class="ref"><a href="#s9">維護</a></li>
+    <li class="ref"><a href="#s10">名詞表</a></li>
+    <li class="ref"><a href="#appendix">附錄</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap" id="top">
+
+<!-- Hero -->
+<div class="hero">
+ <h1>2D 團隊<br><span class="hl">交接指南</span></h1>
+ <div>
+  <p>由第一次安裝到每天的設計工作，照着這一頁的步驟做，就能帶領整隊 AI 代理完成工作。</p>
+  <div class="actions">
+   <a class="pill solid" href="#install">開始安裝</a>
+   <a class="pill ghost" href="#daily">日常工作</a>
+  </div>
+  <div class="meta">負責人日常操作手冊 · 版本 2026-12-08 · 適用於「2D Agent Team」交接版本（第 11 輪更新）</div>
+ </div>
+</div>
+
+<!-- Product shot: dashboard mock drawn in SVG -->
+<figure class="shot" style="margin-left:0;margin-right:0">
+<svg viewBox="0 0 1000 580" role="img" aria-label="控制台示意圖：上面是團隊即時狀態板，左邊是代理名單，右邊是要求框和傳送按鈕" font-family="Microsoft JhengHei, PingFang HK, Noto Sans TC, Segoe UI, sans-serif">
+ <defs>
+  <style>
+   .w{fill:var(--bg)} .t{fill:var(--ink)} .m{fill:var(--muted)} .f{fill:var(--faint)} .p{fill:var(--panel)} .p2{fill:var(--panel2)} .ln{stroke:var(--line)}
+  </style>
+ </defs>
+ <rect x="0" y="0" width="1000" height="580" rx="18" class="w"/>
+ <!-- window chrome -->
+ <circle cx="26" cy="24" r="6" class="p2"/><circle cx="46" cy="24" r="6" class="p2"/><circle cx="66" cy="24" r="6" class="p2"/>
+ <rect x="330" y="13" width="340" height="22" rx="11" class="p"/>
+ <text x="500" y="29" text-anchor="middle" font-size="12" class="f">127.0.0.1:8742</text>
+ <line x1="0" y1="48" x2="1000" y2="48" class="ln" stroke-width="1"/>
+ <!-- live board strip -->
+ <text x="24" y="78" font-size="14" font-weight="700" class="t">團隊即時狀態板</text>
+ <text x="976" y="78" text-anchor="end" font-size="12" class="f">每 3 秒自動更新</text>
+ <g font-size="13">
+  <rect x="24" y="92" width="226" height="58" rx="12" class="p"/>
+  <circle cx="44" cy="112" r="6" style="fill:var(--s-work)"/><text x="58" y="117" font-weight="700" class="t">圖像生成</text><text x="44" y="139" class="m">工作中 · option-2</text>
+  <rect x="262" y="92" width="226" height="58" rx="12" class="p"/>
+  <circle cx="282" cy="112" r="6" style="fill:var(--s-wait)"/><text x="296" y="117" font-weight="700" class="t">團隊統籌 01</text><text x="282" y="139" class="m">等待中 · 等你揀方案</text>
+  <rect x="500" y="92" width="226" height="58" rx="12" class="p"/>
+  <circle cx="520" cy="112" r="6" style="fill:var(--s-done)"/><text x="534" y="117" font-weight="700" class="t">資料管理員</text><text x="520" y="139" class="m">完成 · 替 統籌 01</text>
+  <rect x="738" y="92" width="238" height="58" rx="12" class="p"/>
+  <text x="756" y="116" font-weight="700" class="t">最近步驟</text><text x="756" y="139" class="m">最近 2 日的工作記錄</text>
+ </g>
+ <!-- agent list -->
+ <rect x="24" y="170" width="226" height="386" rx="14" class="p"/>
+ <g font-size="14">
+  <rect x="34" y="182" width="206" height="32" rx="9" style="fill:var(--accent)"/>
+  <text x="48" y="203" font-weight="700" style="fill:var(--pillink)">團隊統籌</text>
+  <text x="48" y="238" class="t">圖像生成</text>
+  <text x="48" y="272" class="t">資料管理員</text>
+  <text x="48" y="306" class="t">Affinity 設計師</text>
+  <text x="48" y="340" class="t">分層設計師</text>
+  <text x="48" y="374" class="t">標誌歸檔</text>
+  <text x="48" y="408" class="t">Excel 記錄</text>
+  <text x="48" y="442" class="t">標誌排版</text>
+  <text x="48" y="476" class="t">顧問</text>
+  <text x="48" y="510" class="t">團隊維護</text>
+ </g>
+ <!-- request area -->
+ <text x="274" y="190" font-size="13" font-weight="700" class="m">你的要求</text>
+ <rect x="274" y="200" width="702" height="130" rx="14" class="p"/>
+ <text x="294" y="232" font-size="15" class="t">請為 [項目] 做三個 [用途] 概念圖，尺寸 [寬 × 高]，</text>
+ <text x="294" y="258" font-size="15" class="t">要出現的文字：[標題]、[日期]。</text>
+ <rect x="294" y="290" width="128" height="26" rx="13" class="p2"/><text x="358" y="308" text-anchor="middle" font-size="12.5" class="m">＋ 選擇檔案…</text>
+ <text x="274" y="362" font-size="13" font-weight="700" class="m">項目資料夾</text>
+ <rect x="274" y="372" width="440" height="40" rx="12" class="p"/><text x="292" y="398" font-size="14" class="t">D:\Clients\Project A</text>
+ <text x="736" y="362" font-size="13" font-weight="700" class="m">使用</text>
+ <rect x="736" y="372" width="240" height="40" rx="20" class="p"/>
+ <rect x="740" y="376" width="116" height="32" rx="16" class="w"/><text x="798" y="397" text-anchor="middle" font-size="13.5" font-weight="700" class="t">Codex</text>
+ <text x="916" y="397" text-anchor="middle" font-size="13.5" class="m">Claude</text>
+ <text x="274" y="444" font-size="13" font-weight="700" class="m">儲存位置（可選）</text>
+ <rect x="274" y="454" width="440" height="40" rx="12" class="p"/><text x="292" y="480" font-size="14" class="f">D:\Clients\Project A\Output-1</text>
+ <rect x="736" y="460" width="20" height="20" rx="5" style="fill:var(--accent)"/>
+ <path d="M741 470 l4 4 l7 -8" fill="none" stroke-width="2.4" style="stroke:var(--pillink)"/>
+ <text x="764" y="476" font-size="14" class="t">新視窗</text>
+ <rect x="836" y="508" width="140" height="48" rx="24" style="fill:var(--accent)"/>
+ <text x="906" y="538" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--pillink)">傳送 ↗</text>
+ <text x="274" y="538" font-size="12.5" class="f">代理的回覆會出現在新開的代理視窗</text>
+</svg>
+</figure>
+<p class="caption">控制台示意圖（簡化，以實際畫面為準）</p>
+
+<!-- Download centre + install -->
+<div id="install">
+
+<section id="download" class="tint-blue first">
+ <p class="eyebrow">下載</p>
+ <h2>資料夾內有甚麼。</h2>
+ <p class="lead">安裝要用的檔案大部分已在團隊資料夾內；Claude 和 Affinity 在下面的安裝步驟內下載。</p>
+ <ul class="files">
+  <li><span>Open Dashboard.cmd</span><span>每天打開控制台</span></li>
+  <li><span>交接 SOP.html</span><span>本指南</span></li>
+  <li><span>START HERE.md</span><span>簡短起步說明</span></li>
+  <li><span>SETUP.md</span><span>給 Claude／Codex 看的第一次設定步驟（你不用打開）</span></li>
+  <li><span>FOLDER GUIDE.txt</span><span>完整資料夾地圖</span></li>
+  <li><span>Installers\python-3.11.9-amd64.exe</span><span>Python 安裝程式（25 MB；需要時 Claude 會問你，再幫你安裝）</span></li>
+  <li><span>Installers\wheels\</span><span>控制台的離線套件（第一次設定時自動使用）</span></li>
+  <li><span>Installers\README.txt</span><span>版本、校驗碼和官方下載連結</span></li>
+  <li><span>Skills\Affinity\</span><span>11 個 Affinity 技能</span></li>
+  <li><span>Logo Agent\</span><span>標誌排版工具（不含客戶標誌）</span></li>
+  <li><span>Dashboard\</span><span>控制台程式</span></li>
+  <li><span>Memory\</span><span>團隊記憶</span></li>
+  <li><span>.codex\、.agents\</span><span>代理設定和團隊技能</span></li>
+  <li><span>AGENTS.md、CLAUDE.md</span><span>團隊規則</span></li>
+  <li><span>HANDOVER-MANIFEST.json</span><span>交接檔案清單和校驗碼</span></li>
+ </ul>
+</section>
+
+<!-- 1 -->
+<section id="s1" class="tint-violet">
+ <p class="eyebrow">1. 這是甚麼</p>
+ <h2>一隊 AI 設計團隊，由你帶領。</h2>
+ <p class="lead">你在<b>控制台</b>（一個在瀏覽器打開的網頁）寫下要求，揀「團隊統籌」（預設；也可以直接揀某個代理），按 <span class="btn">傳送 ↗</span>，代理就會在一個新的黑色<b>代理視窗</b>開始工作。</p>
+ <p>你是<b>負責人</b>：創作方向、視覺檢查（看設計好不好看、對不對）和最後發佈都由你決定。代理不會自行發佈或聯絡客戶。</p>
+ <h3>團隊成員（9 個代理 + 團隊統籌）</h3>
+ <table>
+  <thead><tr><th style="width:26%">控制台名稱</th><th>負責甚麼</th></tr></thead>
+  <tbody>
+  <tr><td>團隊統籌</td><td>帶領整隊完成一個任務：按次序叫其他代理做事，需要你決定時停下來問你。自己不做設計。可以同時開幾個（01、02 …），每個負責一個任務。</td></tr>
+  <tr><td>圖像生成</td><td>根據項目資料和參考圖生成概念圖，預設做三個不同方案。</td></tr>
+  <tr><td>資料管理員</td><td>記錄每個項目的標準：正式標誌、字型、字體大小、確認文字、顏色、畫布尺寸。其他代理開工前都要先問它。</td></tr>
+  <tr><td>Affinity 設計師</td><td>在 Affinity 程式內組合 .af、修改（包括客戶意見）、儲存、匯出 PDF；<b>只用 Claude</b>。</td></tr>
+  <tr><td>分層設計師</td><td>圖像分層：分層 PNG／location.json／可編輯 SVG；<b>用 Codex</b>（也可以用 Claude）。</td></tr>
+  <tr><td>標誌歸檔</td><td>把收到的贊助／合作夥伴標誌按清單的類別和次序放入正確資料夾，並核實檔案。</td></tr>
+  <tr><td>Excel 記錄</td><td>更新 Excel 清單（次序、狀態、檔案類型），是唯一可以寫入清單的代理。</td></tr>
+  <tr><td>標誌排版</td><td>操作「標誌排版工具」（Logo Layout Tool），在網頁上即時調整標誌排列；你說要才儲存或匯出 SVG。</td></tr>
+  <tr><td>顧問</td><td>回答有關記錄、交接、Token 用量和所用時間的問題。只會讀，不會改任何東西。</td></tr>
+  <tr><td>團隊維護</td><td>維護團隊的設定、規則、控制台，以及按要求整理資料夾。不做客戶設計。</td></tr>
+  </tbody>
+ </table>
+ <div class="note">每個代理只做自己範圍內的工作。如果你叫錯了人，它會告訴你應該揀邊個，而不會自己代做。</div>
+</section>
+
+<!-- 2 -->
+<section id="s2" class="tint-green">
+ <p class="eyebrow">2. 第一次安裝</p>
+ <h2>裝好程式，再叫 AI 設定。</h2>
+ <p class="oneline">你只要裝好 Claude 或 Codex 和 Affinity、說一句話；檢查和安裝由 AI 做。</p>
+ <ol class="steps">
+  <li><span>把整個資料夾複製到這部電腦，改名為「<b>2D Agent Team</b>」（未改名不會啟動）。</span></li>
+  <li><span>安裝 <b>Claude Code</b> 或 <b>Codex CLI</b>（按你有的帳戶，最少一個；兩個都有最好）。</span>
+   <div class="go"><a class="pill solid small ext" href="https://claude.com/download" target="_blank" rel="noopener">Claude Code ↗</a><a class="pill solid small ext" href="https://developers.openai.com/codex/cli" target="_blank" rel="noopener">Codex CLI ↗</a></div>
+   <span class="sub">Claude：用 Claude 桌面版最簡單（已包括 Claude Code，要有 Pro、Max、Team 或 Enterprise 方案）。Codex：用 <a class="ext" href="https://developers.openai.com/codex/app" target="_blank" rel="noopener">Codex 桌面版 ↗</a>最簡單（ChatGPT 帳戶）。控制台開代理視窗要用 Codex CLI，第 6 步時 AI 會檢查，需要時幫你裝。</span></li>
+  <li><span>用你自己的帳戶登入你裝了的 Claude 或 Codex。</span></li>
+  <li><span>安裝並登入 Affinity，再照<a href="#s2a">第 2A 節</a>開啟 MCP。</span>
+   <div class="go"><a class="pill solid small ext" href="https://www.affinity.studio/" target="_blank" rel="noopener">Affinity ↗</a><a class="pill ghost small" href="#s2a">第 2A 節</a></div></li>
+  <li><span>在 AI 打開團隊資料夾：<b>Claude</b> 桌面版 → 上方的 <span class="btn">Code</span> 分頁 → 在輸入框下面按<b>資料夾</b>按鈕（project folder），揀「2D Agent Team」；或 <b>Codex</b> 桌面版 → <span class="btn">Add new project</span>（Windows 也可按 Ctrl+O），揀「2D Agent Team」。</span></li>
+  <li><span>輸入 <span class="say">請幫我完成第一次設定</span><button type="button" class="copy" data-copy="請幫我完成第一次設定">複製</button>，按 Enter。Claude 或 Codex 會檢查和安裝 Python 和控制台套件；有 Claude 時再裝 Affinity 技能和連接 Affinity。只在要你做事時才問你；它請你批准時，按允許（Allow／Approve）。</span></li>
+  <li><span>見到「✅ 全部完成」後，雙擊 <b>Open Dashboard.cmd</b> 開始。</span></li>
+ </ol>
+ <p class="small"><b>只有一個帳戶？</b>可以。Claude 或 Codex 都可以做分層（分層設計師）、圖像、標誌、Excel 等工作；但 <b>Affinity 設計師</b>的工作（在 Affinity 程式內組合 .af、修改圖像、儲存）要用 <b>Claude</b>，因為只有 Claude 可以連接 Affinity。只有 Codex 時，分層設計師照樣可以做分層檔或可編輯 SVG；組合 .af 要用 Claude 帳戶，或你自己在 Affinity 手動做。</p>
+ <p class="small"><b>Mac：</b>第 1–6 步一樣可以做，Claude／Codex、Affinity 技能和 Affinity 連接都可用；但控制台（Open Dashboard.cmd）和標誌排版工具目前只支援 Windows，Mac 版本需要另外安排。</p>
+ <p class="small">請只從官方網站下載。帳戶和訂閱用你自己的。</p>
+</section>
+
+</div><!-- /#install -->
+
+<!-- 2A -->
+<section id="s2a">
+ <p class="eyebrow">2A. 連接 Affinity（Claude）</p>
+ <h2>Affinity 和 Claude，設定一次。</h2>
+ <div class="two">
+  <div>
+   <ol>
+    <li><b>在 Affinity 開啟 MCP</b>：<span class="btn">Settings</span> → <span class="btn">Model Context Protocol</span> → 開啟 <span class="k">Enable MCP server</span>，再重開 Affinity（以實際畫面為準）。</li>
+    <li><b>Claude 會幫你連接</b>：輸入「請幫我完成第一次設定」時，如果這部電腦有 Claude，就會自動把 Claude 連接到 Affinity；你只要在 Affinity 開啟 MCP。<b>Affinity 連接一定要用 Claude</b>，Codex 不能連接 Affinity。</li>
+    <li><b>之後不用理</b>：要在 Affinity 程式內工作時，會自動開一個 Claude 視窗，在那個視窗繼續即可。</li>
+   </ol>
+   <a class="video ext" href="https://www.youtube.com/watch?v=8HrRi3IYcWo&amp;t=44s" target="_blank" rel="noopener"><span class="play" aria-hidden="true">▶</span><span><b>教學影片：Affinity 連接 Claude ↗</b><span class="s">英文 · YouTube · How to Integrate Affinity with Claude AI (MCP Setup Tutorial)</span></span></a>
+  </div>
+  <div class="panel" aria-hidden="true">
+   <svg viewBox="0 0 420 300" font-family="Microsoft JhengHei, PingFang HK, Noto Sans TC, Segoe UI, sans-serif">
+    <rect x="10" y="40" width="150" height="110" rx="18" style="fill:var(--bg)"/>
+    <text x="85" y="88" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--ink)">Affinity</text>
+    <text x="85" y="112" text-anchor="middle" font-size="12" style="fill:var(--muted)">Enable MCP server</text>
+    <rect x="260" y="40" width="150" height="110" rx="18" style="fill:var(--bg)"/>
+    <text x="335" y="88" text-anchor="middle" font-size="17" font-weight="700" style="fill:var(--ink)">Claude Code</text>
+    <text x="335" y="112" text-anchor="middle" font-size="12" style="fill:var(--muted)">代理視窗</text>
+    <line x1="166" y1="95" x2="254" y2="95" stroke-width="2" stroke-dasharray="5 5" style="stroke:var(--ink)"/>
+    <text x="210" y="82" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">MCP</text>
+    <text x="210" y="116" text-anchor="middle" font-size="11" style="fill:var(--faint)">localhost:6767</text>
+    <rect x="70" y="200" width="280" height="56" rx="28" style="fill:var(--accent)"/>
+    <text x="210" y="234" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--pillink)">「請幫我完成第一次設定」</text>
+    <path d="M210 196 L210 160" stroke-width="2" style="stroke:var(--faint)"/>
+    <path d="M204 166 L210 158 L216 166" fill="none" stroke-width="2" style="stroke:var(--faint)"/>
+    <text x="210" y="285" text-anchor="middle" font-size="12" style="fill:var(--muted)">✅ Claude 已連接 Affinity</text>
+   </svg>
+  </div>
+ </div>
+ <div class="note">分層（分層 PNG、location.json、可編輯文字）由<b>分層設計師</b>在 Codex 完成；只有 <b>Affinity 設計師</b>在 Affinity 程式內組合、修改和儲存時才用 Claude 視窗（用 Codex 時會自動打開）。<b>控制台要保持開着</b>：這些視窗由控制台代為打開。</div>
+</section>
+
+<!-- 3 -->
+<section id="s3" class="tint-amber">
+ <p class="eyebrow">3. 每日開始</p>
+ <h2>雙擊一下，控制台就開。</h2>
+ <p class="lead">每天由 <span class="k">Open Dashboard.cmd</span> 開始，看狀態板就知道誰在工作、誰在等你。</p>
+ <div class="two flip">
+  <div class="panel" aria-hidden="true">
+   <svg viewBox="0 0 420 290" font-family="Microsoft JhengHei, PingFang HK, Noto Sans TC, Segoe UI, sans-serif" font-size="14">
+    <rect x="10" y="10" width="400" height="50" rx="14" style="fill:var(--bg)"/>
+    <circle cx="36" cy="35" r="7" style="fill:var(--s-work)"/><text x="54" y="40" style="fill:var(--ink)">工作中</text><text x="400" y="40" text-anchor="end" font-size="12" style="fill:var(--faint)">綠色閃動</text>
+    <rect x="10" y="66" width="400" height="50" rx="14" style="fill:var(--bg)"/>
+    <circle cx="36" cy="91" r="7" style="fill:var(--s-wait)"/><text x="54" y="96" style="fill:var(--ink)">等待中 · 等你</text><text x="400" y="96" text-anchor="end" font-size="12" style="fill:var(--faint)">橙色</text>
+    <rect x="10" y="122" width="400" height="50" rx="14" style="fill:var(--bg)"/>
+    <circle cx="36" cy="147" r="7" style="fill:var(--s-block)"/><text x="54" y="152" style="fill:var(--ink)">受阻</text><text x="400" y="152" text-anchor="end" font-size="12" style="fill:var(--faint)">紅色</text>
+    <rect x="10" y="178" width="400" height="50" rx="14" style="fill:var(--bg)"/>
+    <circle cx="36" cy="203" r="7" style="fill:var(--s-stale)"/><text x="54" y="208" style="fill:var(--muted)">過時（30 分鐘沒有更新）</text><text x="400" y="208" text-anchor="end" font-size="12" style="fill:var(--faint)">灰色</text>
+    <rect x="10" y="234" width="400" height="50" rx="14" style="fill:var(--bg)"/>
+    <circle cx="36" cy="259" r="7" style="fill:var(--s-done)"/><text x="54" y="264" style="fill:var(--ink)">完成</text><text x="400" y="264" text-anchor="end" font-size="12" style="fill:var(--faint)">藍色</text>
+   </svg>
+  </div>
+  <div>
+   <ol>
+    <li>雙擊團隊資料夾內的 <span class="k">Open Dashboard.cmd</span>。瀏覽器會自動打開控制台（地址是 <span class="k">http://127.0.0.1:8742</span>）。如果控制台已經開着，它只會再打開同一頁。</li>
+    <li>控制台預設中文。右上角 <span class="btn">English</span> 可以切換英文，再按 <span class="btn">中文</span> 切回；瀏覽器會記住你的選擇。</li>
+    <li>看最上面的<b>團隊即時狀態板</b>：
+     <ul>
+      <li>綠色閃動 = 正在工作</li>
+      <li>橙色 = 等待另一個代理或<b>等你</b>（去該代理視窗看它問甚麼）</li>
+      <li>紅色 = 受阻（去代理視窗看原因）</li>
+      <li>灰色 = 過時（30 分鐘沒有更新）</li>
+      <li>藍色 = 完成</li>
+     </ul>
+     卡片上的藍色標籤（例如「替 統籌 01」）表示該代理正在替哪個統籌工作。右邊「最近步驟」列出最近 2 日的工作記錄。狀態板每 3 秒自動更新。</li>
+    <li>代理的回覆和問題會出現在它自己的<b>代理視窗</b>（黑色視窗），不是在控制台。你可以直接在代理視窗打字回答。</li>
+   </ol>
+  </div>
+ </div>
+ <div class="note">控制台下方有「時間與訂閱額度百分比」和「Token 記錄」兩部分，顯示每個任務大約用了多少時間和額度。它們只供參考，日常工作不用理會。</div>
+</section>
+
+<!-- 4 -->
+<section id="s4" class="tint-teal">
+ <p class="eyebrow">4. 開一個新項目</p>
+ <h2>一個客戶，一個資料夾。</h2>
+ <p class="lead">交接時沒有轉交現有客戶項目。每個新項目照這三步開始。</p>
+ <div class="two">
+  <div>
+   <ol>
+    <li><b>建立項目資料夾</b>（例如 <span class="k">D:\Clients\Project A</span>），把客戶的資料放進去。</li>
+    <li><b>建立項目標準</b>：在控制台揀「<b>團隊統籌</b>」（預設），「項目資料夾」填這個資料夾，附上品牌指引、字型和標誌，寫「<b>請為這個項目建立項目標準</b>」，按 <span class="btn">傳送 ↗</span>。統籌會交給資料管理員處理。</li>
+    <li><b>檢查</b>：資料管理員會建立 <span class="k">Information\Project Standards.md</span>，打開看看。缺少甚麼，它會問你。</li>
+   </ol>
+   <p class="small">之後每項工作都填同一個「項目資料夾」。「儲存位置」可選：成品放在對應的 Output 資料夾（例如 Output-2 Backdrop），每種輸出一個資料夾。</p>
+  </div>
+  <div class="panel" aria-hidden="true">
+   <svg viewBox="0 0 420 318" font-family="Consolas, Microsoft JhengHei, PingFang HK, Noto Sans TC, Segoe UI, sans-serif" font-size="14">
+    <rect x="10" y="14" width="400" height="292" rx="18" style="fill:var(--bg)"/>
+    <text x="34" y="52" font-weight="700" style="fill:var(--ink)">D:\Clients\Project A</text>
+    <path d="M44 64 V252" stroke-width="1.5" style="stroke:var(--line)"/>
+    <path d="M44 88 h18 M44 128 h18 M44 196 h18 M44 224 h18 M44 252 h18" stroke-width="1.5" style="stroke:var(--line)"/>
+    <text x="70" y="93" font-weight="700" style="fill:var(--ink)">AI Agent Info\</text>
+    <text x="70" y="112" font-size="12" style="fill:var(--muted)">decisions.md · project-log.md · project-index.json</text>
+    <text x="70" y="133" font-weight="700" style="fill:var(--ink)">Information\</text>
+    <text x="70" y="152" font-size="12" style="fill:var(--muted)">Project Standards.md · project-standards.json</text>
+    <text x="70" y="170" font-size="12" style="fill:var(--muted)">Fonts\ · Sources\（只有資料管理員寫入）</text>
+    <text x="70" y="201" font-weight="700" style="fill:var(--ink)">Output-1</text>
+    <text x="158" y="201" font-size="12" style="fill:var(--muted)">例如 Social Media Posts</text>
+    <text x="70" y="229" font-weight="700" style="fill:var(--ink)">Output-2</text>
+    <text x="158" y="229" font-size="12" style="fill:var(--muted)">例如 Backdrop</text>
+    <text x="70" y="257" font-weight="700" style="fill:var(--ink)">Output-3</text>
+    <text x="158" y="257" font-size="12" style="fill:var(--muted)">例如 Booklet</text>
+    <text x="70" y="285" font-size="12" style="fill:var(--accent)">Output 資料夾放成品，每種輸出一個（＝「儲存位置」）</text>
+   </svg>
+  </div>
+ </div>
+ <h3>代理自動建立的兩個資料夾</h3>
+ <table>
+  <thead><tr><th style="width:24%">資料夾</th><th>放甚麼</th><th style="width:32%">誰寫入</th></tr></thead>
+  <tbody>
+  <tr><td><span class="k">AI Agent Info</span></td><td>工作記錄：你確認的決定（<span class="k">decisions.md</span>）、每次工作一行記錄、正式檔案索引</td><td>所有代理自動寫入。你主要看 <span class="k">decisions.md</span>。</td></tr>
+  <tr><td><span class="k">Information</span></td><td>項目標準（<span class="k">Project Standards.md</span>）、字型、品牌指引</td><td>只有資料管理員。要改標準就告訴它。</td></tr>
+  </tbody>
+ </table>
+ <p class="small">兩個資料夾你都不用自己建立或搬動。</p>
+</section>
+
+<!-- 5 -->
+<section id="daily" class="tint-coral">
+ <p class="eyebrow">5. 六項日常工作</p>
+ <h2>六項工作，<span class="hl">同一個做法</span>。</h2>
+ <div class="note strong"><b>預設每項工作都揀「團隊統籌」：</b>它會自動把工作分配給正確的代理（例如圖像生成、資料管理員、Affinity 設計師），需要你決定時才停下來問你。直接揀某個代理是可選的，只在你已經知道要用哪一個時才用。</div>
+ <div class="note"><b>要你決定時：</b>代理遇到要你決定的事會停下來（狀態板顯示橙色「等待中」）。設計好不好看由你作視覺檢查；沒有你批准，代理不會發佈或聯絡客戶。出錯時見<a href="#s7">第 6 節</a>；詳情見參考資料<a href="#s6">第 7 節</a>。</div>
+ <div class="walk" id="walk">
+ <div class="walk-stage" aria-hidden="true">
+  <div class="wm">
+   <div class="wm-head"><strong>2D Team</strong><small>即時工作區</small></div>
+   <div class="wm-body">
+    <div class="wm-card wm-left">
+     <div class="wm-h">揀邊個做</div>
+     <div class="wm-agents">
+      <div class="wm-group">團隊</div>
+      <div class="wm-agent team wm-coord"><i>T</i>團隊統籌</div>
+      <div class="wm-group">概念與標準</div>
+      <div class="wm-agent wm-img on"><i>✦</i>圖像生成</div>
+      <div class="wm-agent"><i>i</i>資料管理員</div>
+      <div class="wm-group x">製作</div>
+      <div class="wm-agent x"><i>◩</i>Affinity 設計師</div>
+      <div class="wm-agent x"><i>▤</i>分層設計師</div>
+      <div class="wm-group x">標誌與記錄</div>
+      <div class="wm-agent x"><i>◉</i>標誌歸檔</div>
+      <div class="wm-agent x"><i>▦</i>Excel 記錄</div>
+      <div class="wm-agent x"><i>L</i>標誌排版</div>
+      <div class="wm-group x">支援</div>
+      <div class="wm-agent x"><i>?</i>顧問</div>
+      <div class="wm-agent x"><i>⚙</i>團隊維護</div>
+     </div>
+    </div>
+    <div class="wm-card wm-form">
+     <div class="wm-title">圖像生成</div>
+     <div class="wm-wf off">
+      <div class="wm-legend">這個統籌的工作流程（可選，只剔一個）</div>
+      <div class="wm-check wm-wf1"><span class="wm-box"></span>圖像分層任務<span class="wm-tag off">只在圖像分層／標誌更新時</span></div>
+      <div class="wm-check"><span class="wm-box"></span>標誌更新任務</div>
+     </div>
+     <div class="wm-label">你的要求</div>
+     <div class="wm-field wm-brief"><span class="wm-txt"></span><span class="wm-caret"></span></div>
+     <div class="wm-grid">
+      <div><div class="wm-label">項目資料夾</div><div class="wm-field wm-path"><span class="wm-txt"></span><span class="wm-caret"></span></div></div>
+      <div><div class="wm-label">儲存位置<span class="wm-lhint">例如 Social Media Posts</span></div><div class="wm-field wm-save"><span class="wm-txt"></span><span class="wm-caret"></span></div></div>
+     </div>
+     <div class="wm-label">附件</div>
+     <div class="wm-drop">＋ 選擇檔案、拖放到這裏，或貼上圖片</div>
+     <div class="wm-files"><span class="wm-chip off"><b>reference.jpg</b> 1.2 MB <span>✕</span></span></div>
+     <div class="wm-delivery">
+      <div class="wm-grid">
+       <div><div class="wm-label">使用</div><div class="wm-field wm-select wm-engine"><span class="v">Codex</span><div class="wm-menu"><div class="wm-opt-codex">Codex</div><div class="wm-opt-claude">Claude</div></div></div><div class="wm-enote off">圖像分層預設用 Codex；Affinity 程式內的步驟會自動交給 Claude。</div></div>
+       <div><div class="wm-label">目前的代理視窗</div><div class="wm-field wm-select"><span class="v">未有開啟的視窗 · 請剔選「新視窗」</span></div></div>
+      </div>
+      <div class="wm-check wm-new"><span class="wm-box"></span>新視窗</div>
+     </div>
+     <div class="wm-actions"><span class="wm-hint"></span><span class="wm-send">傳送 ↗</span></div>
+    </div>
+   </div>
+   <div class="wm-toast"><i>✓</i>代理視窗已開啟 · 團隊統籌 01</div>
+   <div class="wm-ring"></div>
+   <svg class="wm-cursor" viewBox="0 0 24 24"><path d="M4 2 L4 19.5 L8.6 15.2 L11.7 22 L14.8 20.6 L11.7 13.9 L18 13.7 Z"/></svg>
+  </div>
+ </div>
+ <ol class="walk-steps" aria-label="傳送一項工作的步驟">
+  <li data-n="1"><span>左邊揀「團隊統籌」（預設）</span></li>
+  <li data-n="2"><span>寫「你的要求」</span></li>
+  <li data-n="3"><span>填「項目資料夾」和「儲存位置」（例如 Output-1：Social Media Posts）</span></li>
+  <li data-n="4"><span>加附件：按「＋ 選擇檔案…」</span></li>
+  <li data-n="5"><span>剔相應任務：<b>只在圖像分層／標誌更新時</b>才剔「圖像分層任務」或「標誌更新任務」</span></li>
+  <li data-n="6"><span>揀「使用」Codex 或 Claude：圖像分層預設用 Codex（Affinity 的步驟會自動交給 Claude）</span></li>
+  <li data-n="7"><span>剔「新視窗」</span></li>
+  <li data-n="8"><span>按 <span class="btn">傳送 ↗</span>，代理視窗會開啟</span></li>
+ </ol>
+ <div class="walk-nav" role="group" aria-label="示範步驟">
+  <button type="button" class="wn" aria-label="第 1 步（暫停在這一步）">1</button>
+  <button type="button" class="wn" aria-label="第 2 步（暫停在這一步）">2</button>
+  <button type="button" class="wn" aria-label="第 3 步（暫停在這一步）">3</button>
+  <button type="button" class="wn" aria-label="第 4 步（暫停在這一步）">4</button>
+  <button type="button" class="wn" aria-label="第 5 步（暫停在這一步）">5</button>
+  <button type="button" class="wn" aria-label="第 6 步（暫停在這一步）">6</button>
+  <button type="button" class="wn" aria-label="第 7 步（暫停在這一步）">7</button>
+  <button type="button" class="wn" aria-label="第 8 步（暫停在這一步）">8</button>
+  <button type="button" class="wn play" aria-label="暫停示範">⏸ 暫停</button>
+ </div>
+ <p class="walk-hint">示範會自動循環播放；按數字跳到某一步（會暫停），滑鼠移到畫面上也會暫停。</p>
+</div>
+ <div class="note">
+  <b>「新視窗」怎樣用：</b>剔選 = 開一個新的代理視窗（新任務用這個）。不剔選 = 把指示送到「目前的代理視窗」下拉選單選中的視窗（同一任務的跟進用這個）。一個視窗只屬於一個項目；換項目要開新視窗。<br>
+  <b>附件：</b>按 <span class="btn">＋ 選擇檔案…</span>、把檔案拖進去，或按 Ctrl+V 貼上截圖。每次上載上限 512 MB。<br>
+  <b>每個代理都有預設要求範例</b>，方括號 [ ] 內的字要換成你的內容。
+ </div>
+
+ <div class="carousel">
+  <div class="rail" id="s5" tabindex="0" role="region" aria-roledescription="carousel" aria-label="六項日常工作（每 9 秒自動換下一項；用左右方向鍵或下面的圓點切換）">
+  <div class="card job tint-blue" role="group" aria-roledescription="slide" aria-label="1 / 6">
+   <div class="num">1</div>
+   <h4>新概念圖</h4>
+   <div class="cols">
+   <dl>
+    <dt>填甚麼</dt><dd>你的要求：用途、尺寸、要出現的文字、風格。項目資料夾。附上參考圖。可選：儲存位置。</dd>
+    <dt>揀邊個</dt><dd><b>團隊統籌（預設）</b>（它會用圖像生成）；或直接揀圖像生成。</dd>
+   </dl>
+   <dl>
+    <dt>預期結果</dt><dd>三張不同方向的概念圖（另存為三個檔案）。如果你指明數量，就按你的數量。改現有圖片時，只會做你要求的修改，不會擴展成三個方案。</dd>
+    <dt>你要檢查甚麼</dt><dd>文字是否正確、標誌是否正式版本、風格是否合適。圖像生成只做基本檢查（檔案、格式、尺寸），視覺檢查由你做。</dd>
+   </dl>
+   </div>
+  </div>
+  <div class="card job tint-green" role="group" aria-roledescription="slide" aria-label="2 / 6">
+   <div class="num">2</div>
+   <h4>圖像分層流程（由概念圖到可編輯檔案）</h4>
+   <div class="cols">
+   <dl>
+    <dt>填甚麼</dt><dd>你的要求（尺寸、文字、風格）、項目資料夾、參考圖。<b>剔選「圖像分層任務」</b>。剔「新視窗」。</dd>
+    <dt>揀邊個</dt><dd><b>團隊統籌（預設）</b>（它會用圖像生成、資料管理員、分層設計師，要 Affinity 檔時再用 Affinity 設計師）。記得剔「圖像分層任務」。</dd>
+   </dl>
+   <dl>
+    <dt>預期結果</dt><dd><ol>
+     <li>圖像生成做三個方案（option-1 至 option-3）。</li>
+     <li>統籌問你揀邊個；不滿意可以要更多方案（option-4 起）。</li>
+     <li>統籌問你「要 <b>Affinity 分層檔</b>還是<b>可編輯 SVG</b>」。</li>
+     <li>資料管理員寫出標準說明（哪些標誌和文字要換成正式版本、字型、大小、顏色）。如果未記錄字型，統籌會問你。</li>
+     <li><b>分層設計師</b>在 Codex 分層（分層 PNG、location.json、可編輯文字；或可編輯 SVG）。</li>
+     <li>要 Affinity 檔時，<b>Affinity 設計師</b>在 Claude 視窗用分層檔組合 .af 並儲存；用 Codex 時這個 Claude 視窗會自動打開，進度和問題在那個視窗。</li>
+     <li>統籌交回檔案位置，停下來等你檢查。</li>
+    </ol></dd>
+    <dt>你要檢查甚麼</dt><dd>打開成品：文字可否直接改、字型對不對、標誌是否正式檔案、位置是否跟方案一樣。</dd>
+   </dl>
+   </div>
+  </div>
+  <div class="card job tint-pink" role="group" aria-roledescription="slide" aria-label="3 / 6">
+   <div class="num">3</div>
+   <h4>修改圖像</h4>
+   <div class="cols">
+   <dl>
+    <dt>填甚麼</dt><dd><b>先在 Affinity 打開該設計。</b>然後用平常說話寫下要改甚麼，例如文字、位置、顏色、出血、刀模線、印刷 PDF、低解像度預覽 PDF。項目資料夾。可附客戶意見截圖。</dd>
+    <dt>揀邊個</dt><dd><b>團隊統籌（預設）</b>（它會用 Affinity 設計師，只用 Claude）；或直接揀 Affinity 設計師。兩者都會在一個連接 Affinity 的 Claude 視窗內修改；用 Codex 時，這個 Claude 視窗會自動打開，請在那裏繼續。（可編輯 SVG 由統籌交給分層設計師。）</dd>
+   </dl>
+   <dl>
+    <dt>預期結果</dt><dd>代理找到最新的主檔，只改你說的地方，直接儲存。團隊有很多 Affinity 技能（例如出血、印刷 PDF、預覽 PDF、刀模線、場刊廣告、提交板），你不用記名稱，只要說你要甚麼調整，代理會自己揀合適的技能。</dd>
+    <dt>你要檢查甚麼</dt><dd>每一點修改是否做到、其他地方有沒有被改動。如果 Affinity 未連接，代理會說明，而不會聲稱已儲存（見<a href="#s7">第 6 節</a>）。</dd>
+   </dl>
+   </div>
+  </div>
+  <div class="card job tint-amber" role="group" aria-roledescription="slide" aria-label="4 / 6">
+   <div class="num">4</div>
+   <h4>標誌更新流程</h4>
+   <div class="cols">
+   <dl>
+    <dt>填甚麼</dt><dd>附上新收到的 SVG 標誌，以及新的 Excel 清單（如有）。項目資料夾。<b>剔選「標誌更新任務」</b>。剔「新視窗」。</dd>
+    <dt>揀邊個</dt><dd><b>團隊統籌（預設）</b>（它會用 Excel 記錄、標誌歸檔，再按需要用標誌排版）。記得剔「標誌更新任務」。</dd>
+   </dl>
+   <dl>
+    <dt>預期結果</dt><dd><ol>
+     <li>Excel 記錄讀取清單（類別和次序）；有新清單會保留舊版、比較兩份，並列出要歸檔、改名、移動或標示缺少的標誌。如果找不到清單，統籌會先問你。</li>
+     <li>標誌歸檔按次序把標誌放入類別資料夾（<span class="k">NN_名稱</span>），並核實每個檔案。</li>
+     <li>Excel 記錄更新狀態，並讀回改動的行。統籌向你報告。</li>
+     <li>統籌問你是否需要新的標誌排版。要的話會問：<b>總尺寸</b>、<b>包括哪些類別</b>、<b>每個類別每行幾多個</b>。</li>
+     <li>標誌排版先彈出標誌排版工具網頁，讓你即時看到調整。</li>
+     <li>統籌通知你排版完成，等你在網頁上最後檢查。</li>
+    </ol></dd>
+    <dt>你要檢查甚麼</dt><dd>統籌報告中「未解決」的項目、清單狀態、網頁上的排版。要儲存設定或匯出 SVG，要你明確說「儲存」或「匯出 SVG」。</dd>
+   </dl>
+   </div>
+  </div>
+  <div class="card job tint-violet" role="group" aria-roledescription="slide" aria-label="5 / 6">
+   <div class="num">5</div>
+   <h4>更新 Excel 清單</h4>
+   <div class="cols">
+   <dl>
+    <dt>填甚麼</dt><dd>你的要求（例如「用這份筆記更新現有的行」）。項目資料夾。第一次要附上清單或寫出它的位置。<b>先關閉該 Excel 檔</b>（開着的檔案不能寫入）。</dd>
+    <dt>揀邊個</dt><dd><b>團隊統籌（預設）</b>（它會用 Excel 記錄）；或直接揀 Excel 記錄。</dd>
+   </dl>
+   <dl>
+    <dt>預期結果</dt><dd>清單被更新，代理讀回改動的行給你看，並列出未能配對的項目。清單位置會記錄在項目內，下次不用再給。</dd>
+    <dt>你要檢查甚麼</dt><dd>打開 Excel 看改動的行。要換另一份清單，要明確說「改用這份清單」。</dd>
+   </dl>
+   </div>
+  </div>
+  <div class="card job tint-teal" role="group" aria-roledescription="slide" aria-label="6 / 6">
+   <div class="num">6</div>
+   <h4>問顧問</h4>
+   <div class="cols">
+   <dl>
+    <dt>填甚麼</dt><dd>你的問題，例如「本週哪些代理用了最多時間？Excel 記錄在 Project A 項目做了甚麼？有沒有未完成的工作？」。問某個項目時填項目資料夾。</dd>
+    <dt>揀邊個</dt><dd><b>團隊統籌（預設）</b>（它會用顧問）；或直接揀顧問。</dd>
+   </dl>
+   <dl>
+    <dt>預期結果</dt><dd>在代理視窗用淺白文字回答。你要求時才會另存書面報告。</dd>
+    <dt>你要檢查甚麼</dt><dd>顧問只讀不改。要改設定或記憶，按它的建議揀「團隊維護」。</dd>
+   </dl>
+   </div>
+  </div>
+  </div>
+  <div class="rail-progress" aria-hidden="true"><i></i></div>
+  <div class="rail-nav">
+   <div class="dots" role="group" aria-label="揀一項工作">
+    <button type="button" class="dot" aria-controls="s5" aria-label="1. 新概念圖" title="1. 新概念圖"></button>
+    <button type="button" class="dot" aria-controls="s5" aria-label="2. 圖像分層流程" title="2. 圖像分層流程"></button>
+    <button type="button" class="dot" aria-controls="s5" aria-label="3. 修改圖像" title="3. 修改圖像"></button>
+    <button type="button" class="dot" aria-controls="s5" aria-label="4. 標誌更新流程" title="4. 標誌更新流程"></button>
+    <button type="button" class="dot" aria-controls="s5" aria-label="5. 更新 Excel 清單" title="5. 更新 Excel 清單"></button>
+    <button type="button" class="dot" aria-controls="s5" aria-label="6. 問顧問" title="6. 問顧問"></button>
+   </div>
+   <span class="now-name" aria-live="polite">1. 新概念圖</span>
+   <button type="button" class="pill ghost small play off">▶ 自動播放</button>
+  </div>
+  <p class="rail-hint">每 9 秒自動換下一項；按圓點看某一項（會停止自動播放），或左右滑動、用 ← → 方向鍵。</p>
+ </div>
+</section>
+
+<!-- 6 (troubleshooting, id s7) -->
+<section id="s7" class="tint-pink">
+ <p class="eyebrow">6. 出錯時</p>
+ <h2>出錯時，照表處理。</h2>
+ <p class="lead">大部分問題都可以用下面的做法解決。</p>
+ <table>
+  <thead><tr><th style="width:34%">情況</th><th>怎樣處理</th></tr></thead>
+  <tbody>
+  <tr><td>代理視窗要求<b>登入</b></td><td>用你自己的帳戶登入，然後回到控制台重新傳送。</td></tr>
+  <tr><td>代理視窗要求<b>批准</b>（approval）</td><td>用 Codex 時，控制台已開啟 <span class="k">Approve for me</span>，大部分例行操作會自動審批。如果仍然問你：如果只是在項目資料夾或儲存位置讀寫檔案，可以批准；如果涉及發佈、寄出、刪除你不認識的檔案，或你不肯定，就拒絕並問維護人員。</td></tr>
+  <tr><td>Affinity 未連接</td><td>確認 Affinity 開着並已打開設計、<span class="k">Enable MCP server</span> 已開啟（<a href="#s2a">第 2A 節</a>）→ 在 Claude 或 Codex（打開團隊資料夾）說「<span class="say">請幫我檢查設定</span>」，照它說的做 → 用 <b>Claude</b> 重新傳送（剔「新視窗」）。想測試：揀團隊統籌（或直接揀 Affinity 設計師），寫「<span class="k">List the open Affinity documents</span>」，見到設計名稱就是連接成功。仍然不行就截圖找團隊維護。Affinity 設計師只在 Claude 工作；用 Codex 時它會自動開 Claude 視窗，不會聲稱已儲存。</td></tr>
+  <tr><td>「項目資料夾」不存在或無法存取</td><td>確認路徑完整（例如 <span class="k">D:\Clients\Project A</span>）、資料夾已建立、拼字正確。</td></tr>
+  <tr><td>「這個代理視窗已關閉」／「未有開啟的視窗」</td><td>剔「新視窗」，再按 <span class="btn">傳送 ↗</span>。</td></tr>
+  <tr><td>「這個視窗屬於另一個項目」</td><td>每個視窗只處理一個項目。剔「新視窗」為新項目開一個。</td></tr>
+  <tr><td>「訊息已儲存，但未能確認已傳送」</td><td>先去代理視窗看它是否收到；未看之前不要重新傳送。</td></tr>
+  <tr><td>找不到 Codex／Claude</td><td>在 Claude 或 Codex 說「<span class="say">請幫我檢查設定</span>」，照它說的安裝或登入。只有一個也可以，控制台的「使用」揀你有的那個。</td></tr>
+  <tr><td>Excel 寫入失敗</td><td>關閉該 Excel 檔，再叫 Excel 記錄做一次。</td></tr>
+  <tr><td>控制台打不開</td><td>看 Open Dashboard.cmd 的黑色視窗有沒有錯誤訊息 → 在 Claude 或 Codex 說「<span class="say">請幫我檢查設定</span>」，照它說的處理 → 再雙擊 Open Dashboard.cmd。</td></tr>
+  <tr><td>狀態板顯示「即時狀態板離線」</td><td>Open Dashboard.cmd 的視窗可能被關閉了。再雙擊 Open Dashboard.cmd。已開的代理視窗會繼續工作。</td></tr>
+  </tbody>
+ </table>
+ <div class="note">遇到解決不了的問題：把錯誤畫面截圖，揀<b>團隊維護</b>，貼上截圖並描述情況。</div>
+</section>
+
+<!-- Reference: optional reading -->
+<div class="refzone" id="reference">
+<div class="ref-divider">
+ <p class="eyebrow">參考資料</p>
+ <h2>參考資料（有需要才看）</h2>
+ <p>日常工作不用看以下內容，可以略過；有需要時按「展開 ▾」打開該部分。</p>
+</div>
+
+<!-- 7 (decisions, id s6) -->
+<section id="s6" class="ref">
+<details>
+ <summary><div><p class="eyebrow">7. 你要決定的時候</p>
+ <h2>需要你時，代理會停下來。</h2></div><span class="toggle" aria-hidden="true"><span class="when-closed">展開</span><span class="when-open">收起</span> <span class="arrow">▾</span></span></summary>
+ <p class="lead">以下時刻，代理一定會停下來等你。狀態板上會顯示<b>橙色「等待中」</b>，問題在代理視窗內。</p>
+ <table>
+  <thead><tr><th style="width:28%">時刻</th><th>你要做甚麼</th></tr></thead>
+  <tbody>
+  <tr><td>揀方案</td><td>看 option-1、2、3，在代理視窗回答你揀邊個，或要求更多方案。</td></tr>
+  <tr><td>揀輸出</td><td>回答要 Affinity 分層檔（分層設計師分層，再由 Affinity 設計師組合 .af）還是可編輯 SVG（分層設計師）。</td></tr>
+  <tr><td>缺少資料</td><td>例如字型、清單位置、排版尺寸。回答後，資料管理員會把答案記錄下來，下次不會再問。</td></tr>
+  <tr><td>視覺檢查</td><td>代理只做技術檢查（格式、尺寸、數量、文字）。設計好不好看、對不對，<b>一定由你判斷</b>。標示「等待負責人檢查」的成品都未經視覺檢查。</td></tr>
+  <tr><td>最後發佈</td><td>確認無誤後，由你自己發給客戶或印刷商。</td></tr>
+  </tbody>
+ </table>
+ <div class="note strong"><b>重要：</b>沒有負責人明確批准，代理不會發佈任何東西，也不會聯絡客戶。</div>
+ <p><b>記錄決定：</b>當你確認了一項決定（例如「標題字型用 Noto Sans TC Bold」），可以跟代理說「請記錄這個決定」。它會寫入項目的 <span class="k">decisions.md</span>，以後所有代理都會照做。</p>
+ <p><b>記住偏好：</b>對某個代理說「請記住：…」，它會更新自己的團隊記憶。適用於全隊的偏好，請找<b>團隊維護</b>。</p>
+</details>
+</section>
+
+<!-- 8 -->
+<section id="s8" class="ref">
+<details>
+ <summary><div><p class="eyebrow">8. 檔案放邊度</p>
+ <h2>每樣東西都有固定位置。</h2></div><span class="toggle" aria-hidden="true"><span class="when-closed">展開</span><span class="when-open">收起</span> <span class="arrow">▾</span></span></summary>
+ <p class="lead">原始檔案永遠保留：代理修改前會先備份，不會覆蓋原檔或刪除不同版本。</p>
+ <h3>你的項目資料夾（例如 D:\Clients\Project A）</h3>
+ <table>
+  <thead><tr><th style="width:42%">位置</th><th>內容</th></tr></thead>
+  <tbody>
+  <tr><td><span class="k">AI Agent Info\</span></td><td>代理的工作記錄簿（見<a href="#s4">第 4 節</a>）。每個代理都會寫入，各自只寫自己範圍內的內容。</td></tr>
+  <tr><td><span class="k">AI Agent Info\decisions.md</span></td><td>你確認過的決定（文字、字型、來源、取代了甚麼）。你主要看這個檔案。</td></tr>
+  <tr><td><span class="k">AI Agent Info\project-log.md</span></td><td>每次工作一行的簡短記錄。</td></tr>
+  <tr><td><span class="k">AI Agent Info\project-index.json</span></td><td>這個項目目前正式使用的檔案（清單、標誌資料夾、設計主檔）。</td></tr>
+  <tr><td><span class="k">Information\</span></td><td>項目標準資料夾（見<a href="#s4">第 4 節</a>）。<b>只有資料管理員</b>會寫入；要改標準請告訴資料管理員，不要自己改檔案。</td></tr>
+  <tr><td><span class="k">Information\Project Standards.md</span></td><td>項目標準（給你閱讀）；<span class="k">project-standards.json</span> 是同一內容給代理用。</td></tr>
+  <tr><td><span class="k">Information\Fonts\</span>、<span class="k">Information\Sources\</span></td><td>你交給資料管理員的字型、品牌指引和文字。</td></tr>
+  <tr><td><span class="k">Output-1\</span>、<span class="k">Output-2\</span> …（「儲存位置」）</td><td>成品檔案：放在對應的 Output 資料夾（例如 Output-2 Backdrop），每種輸出一個資料夾。</td></tr>
+  </tbody>
+ </table>
+ <h3>團隊資料夾</h3>
+ <table>
+  <thead><tr><th style="width:42%">位置</th><th>內容</th></tr></thead>
+  <tbody>
+  <tr><td><span class="k">Requests\日期-時間-編號\</span></td><td>每次傳送的要求（request.json）、附件（inputs）、工作記錄（log.jsonl）和交接摘要（handoff.md）。</td></tr>
+  <tr><td><span class="k">Memory\</span></td><td>團隊記憶（長期偏好）。不放客戶資料。</td></tr>
+  <tr><td><span class="k">.codex\local-paths.json</span></td><td>這部電腦上的資料夾位置（預設指向團隊資料夾內的 Logo Agent 和 Skills\Affinity）。</td></tr>
+  <tr><td><span class="k">Logo Agent\</span></td><td>標誌排版工具（雙擊 Open Logo Tool.vbs 開啟）。不含客戶標誌。</td></tr>
+  <tr><td><span class="k">Skills\Affinity\</span></td><td>Affinity 技能；有 Claude 時，第一次設定會安裝給 Claude。</td></tr>
+  <tr><td><span class="k">Installers\</span></td><td>Python 安裝程式、離線套件及官方下載連結（README.txt）。</td></tr>
+  <tr><td><span class="k">Tools\</span></td><td>維護人員的後備工具：<span class="k">Setup Check.cmd</span> 做的檢查和第一次設定相同，只在 Claude／Codex 不能用（例如 Codex 不准批准）時由維護人員雙擊。平時不用。</td></tr>
+  <tr><td><span class="k">Live\</span>、<span class="k">Logs\</span>、<span class="k">.agent-sessions\</span></td><td>系統自動使用，請不要刪除或修改。</td></tr>
+  <tr><td><span class="k">FOLDER GUIDE.txt</span></td><td>完整的資料夾地圖。</td></tr>
+  </tbody>
+ </table>
+</details>
+</section>
+
+<!-- 9 -->
+<section id="s9" class="ref">
+<details>
+ <summary><div><p class="eyebrow">9. 維護</p>
+ <h2>維護，由你提出。</h2></div><span class="toggle" aria-hidden="true"><span class="when-closed">展開</span><span class="when-open">收起</span> <span class="arrow">▾</span></span></summary>
+ <p class="lead"><b>沒有自動維護排程</b>：以下工作都要由你提出。</p>
+ <div class="grid g2">
+  <div class="card"><h4>每月：整理記錄</h4><p>揀<b>團隊維護</b>，寫：「請把 Logs 內超過 60 日的月份資料夾移到 Archive\Logs。」</p></div>
+  <div class="card"><h4>每週：備份</h4><p>把各個項目資料夾和團隊資料夾複製到外置硬碟或雲端。</p></div>
+  <div class="card"><h4>修改團隊規則、控制台或角色</h4><p>揀<b>團隊維護</b>描述你想改甚麼。如果你正在用團隊統籌，也可以直接跟統籌說，它會安排團隊維護處理。</p></div>
+  <div class="card"><h4>清理某個資料夾</h4><p>揀<b>團隊維護</b>，寫出確實的資料夾路徑。它只會把已核實的重複檔案移到隔離區並附清單，有疑問的檔案會保留並報告。</p></div>
+  <div class="card"><h4>換了電腦或搬了資料夾</h4><p>更新 <span class="k">.codex\local-paths.json</span>，再在 Claude 或 Codex 說「請幫我檢查設定」。</p></div>
+ </div>
+</details>
+</section>
+
+<!-- 10 -->
+<section id="s10" class="ref">
+<details>
+ <summary><div><p class="eyebrow">10. 名詞表</p>
+ <h2>名詞表</h2></div><span class="toggle" aria-hidden="true"><span class="when-closed">展開</span><span class="when-open">收起</span> <span class="arrow">▾</span></span></summary>
+ <table>
+  <thead><tr><th style="width:28%">名詞</th><th>意思</th></tr></thead>
+  <tbody>
+  <tr><td>負責人（Owner）</td><td>你。負責創作方向、視覺檢查、確認決定和最後發佈。</td></tr>
+  <tr><td>代理（agent）</td><td>一個負責某類工作的 AI 助手。</td></tr>
+  <tr><td>團隊統籌（Team Coordinator）</td><td>帶領多個代理完成一個任務的統籌者，編號 01、02 …</td></tr>
+  <tr><td>控制台（dashboard）</td><td>在瀏覽器打開的團隊工作區網頁。</td></tr>
+  <tr><td>代理視窗</td><td>代理工作和回覆你的黑色視窗。</td></tr>
+  <tr><td>新視窗</td><td>控制台的剔選格：剔選就為這次傳送開一個新代理視窗。</td></tr>
+  <tr><td>即時狀態板</td><td>控制台最上面顯示誰在工作的卡片。</td></tr>
+  <tr><td>項目資料夾</td><td>一個客戶項目的根資料夾。</td></tr>
+  <tr><td>儲存位置</td><td>成品要存放的資料夾。</td></tr>
+  <tr><td>項目標準</td><td>正式標誌、字型、字體大小、文字、顏色、畫布尺寸，由資料管理員記錄。</td></tr>
+  <tr><td>清單（checklist）</td><td>記錄標誌類別、次序和狀態的 Excel 工作簿。</td></tr>
+  <tr><td>分層</td><td>把一張圖拆成背景、圖片、標誌、文字等獨立圖層，方便修改；由分層設計師做。</td></tr>
+  <tr><td>分層檔（layer package）</td><td>分層 PNG 加 location.json；Affinity 設計師用它組合 .af 檔。</td></tr>
+  <tr><td>.af 檔</td><td>Affinity 的原生設計檔。</td></tr>
+  <tr><td>location.json</td><td>記錄每個圖層位置和文字設定的檔案，由分層設計師寫出，跟 .af 檔一起交付。</td></tr>
+  <tr><td>SVG</td><td>可以無限放大、文字可直接修改的向量圖檔。</td></tr>
+  <tr><td>decisions.md</td><td>項目的決定記錄。</td></tr>
+  <tr><td>handoff.md（交接摘要）</td><td>每次工作完成後的 100–200 字摘要，下一次工作會讀它。</td></tr>
+  <tr><td>Codex／Claude</td><td>兩個可以驅動代理的 AI 程式，需要你自己的帳戶和訂閱。</td></tr>
+  <tr><td>Approve for me</td><td>Codex 的設定：例行操作的批准交由系統自動審核。</td></tr>
+  <tr><td>Affinity MCP</td><td>Affinity 內置的 MCP 伺服器（地址 localhost:6767），讓 Claude 直接操作打開中的 Affinity 設計；只有 Claude 可以用（見<a href="#s2a">第 2A 節</a>）。</td></tr>
+  <tr><td>MCP</td><td>Model Context Protocol：讓 AI 程式連接其他軟件的標準方法。</td></tr>
+  <tr><td>Token</td><td>AI 用量的計算單位。控制台下方的 Token 記錄只供參考。</td></tr>
+  <tr><td>local-paths.json</td><td>記錄這部電腦上各個工具資料夾位置的設定檔。</td></tr>
+  </tbody>
+ </table>
+</details>
+</section>
+
+<!-- Appendix -->
+<section id="appendix" class="ref pb">
+<details>
+ <summary><div><p class="eyebrow">附錄</p>
+ <h2>仍待處理的項目及已決定事項</h2></div><span class="toggle" aria-hidden="true"><span class="when-closed">展開</span><span class="when-open">收起</span> <span class="arrow">▾</span></span></summary>
+ <h3>仍待處理</h3>
+ <table>
+  <thead><tr><th style="width:5%">#</th><th style="width:28%">項目</th><th>說明</th><th style="width:9%">完成</th></tr></thead>
+  <tbody>
+  <tr><td>1</td><td><b>現場培訓</b>（約 1 小時）</td><td>新負責人在前負責人陪同下，照本指南完整做一次（安裝、連接 Affinity、開新項目、最少一項日常工作）。</td><td>☐</td></tr>
+  <tr><td>2</td><td>舊團隊記憶中的<b>偏好</b></td><td>團隊記憶保留了前負責人的偏好（例如 Excel 清單的版面樣式、標誌排版時即時彈出工具頁面），標示為「沿用前負責人偏好」。新負責人如想改變，告訴相關代理即可。</td><td>☐</td></tr>
+  <tr><td>3</td><td>尺寸展示板／提交板的做法</td><td>舊的「Submission Boards」方法屬於已過時的共用技能，已移除，暫時沒有替代技能。需要時可請團隊維護日後加入。（把現成設計放上提交板仍可用 affinity-submission-board-live-layers。）</td><td>☐</td></tr>
+  </tbody>
+ </table>
+ <h3>已決定</h3>
+ <table>
+  <thead><tr><th style="width:30%">事項</th><th>決定</th></tr></thead>
+  <tbody>
+  <tr><td>舊的共用技能資料夾</td><td>已過時，已從團隊規則、設定及本指南全部移除，不用替代。</td></tr>
+  <tr><td>Affinity 技能</td><td>來自前負責人的 Claude 技能資料夾，共 11 個，已放在 <span class="k">Skills\Affinity</span>，包括 <span class="k">affinity-booth-image-editing</span>（展位效果圖修飾）和 <span class="k">affinity-namecard-print-export</span>（名片印刷匯出）；有 Claude 時，第一次設定會把 11 個全部安裝給 Claude。</td></tr>
+  <tr><td>標誌排版工具</td><td>已放在 <span class="k">Logo Agent</span>（工具、啟動檔、runtime、程式）；不含客戶標誌、客戶排版設定、匯出檔、記錄或備份。</td></tr>
+  <tr><td>Affinity 連接</td><td>用 Claude Code 連接 Affinity 的 MCP 伺服器，有 Claude 時在第一次設定時設定；Codex 不能連接 Affinity（<a href="#s2a">第 2A 節</a>）。用 Codex 時，Affinity 的步驟自動轉到新的 Claude 視窗。</td></tr>
+  <tr><td>帳戶及登入</td><td>新負責人自己登入自己的帳戶和訂閱。</td></tr>
+  <tr><td>客戶項目</td><td>不轉交任何現有客戶項目；新負責人只開新項目。</td></tr>
+  <tr><td>字型及授權</td><td>暫不需要。</td></tr>
+  <tr><td>「Approve for me」自動批准</td><td>保留。遇到批准畫面時的做法見<a href="#s7">第 6 節</a>。</td></tr>
+  <tr><td>離線安裝檔</td><td>已附 Python 3.11.9 官方安裝程式及控制台套件（<span class="k">Installers</span>）；其他程式用官方連結下載（見<a href="#s2">第一次安裝</a>）。</td></tr>
+  </tbody>
+ </table>
+</details>
+</section>
+</div><!-- /.refzone -->
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>2D 團隊交接指南</b> · 版本 2026-12-08（第 11 輪更新）</p>
+  <p>如控制台更新，請叫團隊維護同步更新本文件。</p>
+  <p>本指南根據交接版本的控制台（Dashboard/app.py、Dashboard/templates/index.html）及團隊規則（AGENTS.md）編寫。內部代理 id 及檔案名稱保持不變。</p>
+ </div>
+</footer>
+
+<script>
+/* Label table cells with their column heading so tables can stack on narrow screens. */
+document.querySelectorAll('table').forEach(function(t){
+ var heads=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.trim();});
+ t.querySelectorAll('tbody tr').forEach(function(tr){
+  [].forEach.call(tr.children,function(td,i){ if(heads[i]) td.setAttribute('data-label',heads[i]); });
+ });
+});
+document.documentElement.classList.add('js');
+document.querySelectorAll('button.copy').forEach(function(b){
+ b.addEventListener('click',function(){
+  var t=b.getAttribute('data-copy'),done=function(){b.textContent='已複製';setTimeout(function(){b.textContent='複製';},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+  else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+ });
+});
+
+/* Job carousel: one wide card at a time, auto-advance every 9 s (12 s on phones), looping 6 -> 1.
+   Dots pick a card and stop auto-play (the 「▶ 自動播放」 button resumes it); hover or keyboard focus pauses it;
+   arrow keys and swiping still work. No auto-play with reduced motion. Scrolls only the row, never the page. */
+(function(){
+ var rail=document.getElementById('s5'); if(!rail) return;
+ var box=rail.parentNode, cards=[].slice.call(rail.children), dots=[].slice.call(box.querySelectorAll('.dot'));
+ var name=box.querySelector('.now-name'), play=box.querySelector('.play'), bar=box.querySelector('.rail-progress i');
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var auto=!reduce, hover=false, focus=false, visible=false, elapsed=0, last=0, index=0, moving=0;
+ function interval(){ return window.innerWidth<640?12000:9000; }
+ function current(){
+  var left=rail.getBoundingClientRect().left, best=0, dist=Infinity;
+  cards.forEach(function(c,i){ var d=Math.abs(c.getBoundingClientRect().left-left); if(d<dist){dist=d;best=i;} });
+  return best;
+ }
+ function mark(i){
+  index=i;
+  dots.forEach(function(d,k){ d.setAttribute('aria-current',k===i?'true':'false'); });
+  if(name) name.textContent=dots[i]?dots[i].getAttribute('aria-label'):'';
+ }
+ function show(i,smooth){
+  i=(i+cards.length)%cards.length;
+  var want=cards[i].offsetLeft-cards[0].offsetLeft;
+  moving=Date.now();
+  rail.scrollLeft=want;   /* instant jump (smooth scrolling is unreliable), then the new card slides in with CSS */
+  if(smooth&&!reduce){ cards[i].classList.remove('enter'); void cards[i].offsetWidth; cards[i].classList.add('enter'); }
+  mark(i); elapsed=0;
+ }
+ function stop(){ auto=false; elapsed=0; if(bar) bar.style.width='0'; if(play) play.classList.toggle('off',reduce); }
+ dots.forEach(function(d,i){ d.addEventListener('click',function(){ stop(); show(i,true); }); });
+ if(play) play.addEventListener('click',function(){ auto=true; play.classList.add('off'); elapsed=0; });
+ rail.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){e.preventDefault();stop();show(current()-1,true);}
+  else if(e.key==='ArrowRight'){e.preventDefault();stop();show(current()+1,true);}
+ });
+ rail.addEventListener('touchstart',stop,{passive:true});
+ box.addEventListener('mouseenter',function(){hover=true;});
+ box.addEventListener('mouseleave',function(){hover=false;});
+ box.addEventListener('focusin',function(){focus=true;});
+ box.addEventListener('focusout',function(){focus=box.contains(document.activeElement);});
+ /* With JS the browser's own snapping is off (it can jump back to an old card after a programmatic move);
+    after a swipe or trackpad scroll settles, the script snaps to the nearest card itself. */
+ var t; rail.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){
+  if(Date.now()-moving<1000) return;
+  var i=current(); mark(i);
+  if(Math.abs(rail.scrollLeft-(cards[i].offsetLeft-cards[0].offsetLeft))>4) show(i,false);
+ },140);},{passive:true});
+ rail.addEventListener('wheel',function(e){ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) stop(); },{passive:true});
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{threshold:.5}).observe(rail);
+ } else visible=true;
+ function tick(now){
+  var dt=last?Math.min(now-last,200):0; last=now;
+  if(auto&&visible&&!hover&&!focus&&!document.hidden){
+   elapsed+=dt;
+   if(elapsed>=interval()){ show(index+1,true); }
+  }
+  if(bar) bar.style.width=(auto?Math.min(100,elapsed/interval()*100):0)+'%';
+  requestAnimationFrame(tick);
+ }
+ mark(0);
+ if(play) play.classList.add('off');
+ if(!reduce) requestAnimationFrame(tick);
+ window.__carousel={show:show,stop:stop,state:function(){return {index:index,auto:auto,hover:hover,focus:focus,visible:visible,elapsed:Math.round(elapsed)};}};
+})();
+
+/* Reference area (closed by default): a nav or in-page link into it opens the right section before scrolling;
+   printing expands everything. */
+(function(){
+ function detailsFor(id){
+  var el=id&&document.getElementById(id);
+  return el&&(el.querySelector(':scope > details')||el.closest('details'));
+ }
+ function openTarget(){
+  var d=detailsFor(decodeURIComponent(location.hash.slice(1)));
+  if(d&&!d.open){ d.open=true; d.closest('section').classList.add('in'); }
+ }
+ document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+  var id=decodeURIComponent(a.getAttribute('href').slice(1)), d=detailsFor(id);
+  if(!d) return;
+  e.preventDefault();
+  d.open=true; d.closest('section').classList.add('in');
+  if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ window.addEventListener('hashchange',openTarget); openTarget();
+ var was=[];
+ window.addEventListener('beforeprint',function(){
+  was=[].map.call(document.querySelectorAll('.refzone details'),function(d){var o=d.open;d.open=true;return [d,o];});
+ });
+ window.addEventListener('afterprint',function(){ was.forEach(function(p){p[0].open=p[1];}); was=[]; });
+})();
+
+/* Section 5 walkthrough: plays the 8 send steps on the dashboard mock, about 2-3 s each, looping.
+   State is drawn from (step, time) so pausing, jumping and printing are exact. Number buttons jump and pause;
+   hover, leaving the screen or a hidden tab pauses. Reduced motion: no animation, final state + full list. */
+(function(){
+ var w=document.getElementById('walk'); if(!w) return;
+ var wm=w.querySelector('.wm'), q=function(s){return wm.querySelector(s);};
+ var lis=[].slice.call(w.querySelectorAll('.walk-steps li')), btns=[].slice.call(w.querySelectorAll('.wn:not(.play)')), play=w.querySelector('.wn.play');
+ var SAVE='D:\\Clients\\Project A\\Output-1';
+ var REQ='團隊，這個項目要：三張 Instagram 貼文概念圖，1080×1080，用項目標準的字型和標誌。', PATH='D:\\Clients\\Project A';
+ var S=[
+  {d:2.3,cur:[[0,'.wm-coord']],ring:'.wm-coord',act:[.85]},
+  {d:2.8,cur:[[0,'.wm-brief']],ring:'.wm-brief',act:[.7],type:[.8,2.3]},
+  {d:3.2,cur:[[0,'.wm-path'],[1.75,'.wm-save']],ring:[[0,'.wm-path'],[1.75,'.wm-save']],act:[.7,2.0],type:[.8,1.6],type2:[2.05,3.0]},
+  {d:2.3,cur:[[0,'.wm-drop']],ring:'.wm-drop',act:[.9]},
+  {d:2.6,cur:[[0,'.wm-wf1 .wm-box']],ring:'.wm-wf1',act:[.9]},
+  {d:2.8,cur:[[0,'.wm-engine'],[1.25,'.wm-opt-codex']],ring:'.wm-engine',act:[.8,1.75]},
+  {d:2.3,cur:[[0,'.wm-new .wm-box']],ring:'.wm-new',act:[.9]},
+  {d:3.4,cur:[[0,'.wm-send']],ring:'.wm-send',act:[.8]}];
+ var cur=q('.wm-cursor'), ring=q('.wm-ring'), menu=q('.wm-menu');
+ var st={i:0,t:0,playing:true,hover:false,visible:true}, anim=false, last=0, painted={};
+ function set(el,cls,on){ if(el.classList.contains(cls)!==!!on) el.classList.toggle(cls,!!on); }
+ function text(el,v){ if(el.textContent!==v) el.textContent=v; }
+ function box(sel){ var r=q(sel).getBoundingClientRect(), b=wm.getBoundingClientRect(); return {x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height}; }
+ function typed(full,k,i,t,second){ if(i>k) return full; if(i<k) return ''; var a=second?S[k].type2:S[k].type, f=Math.max(0,Math.min(1,(t-a[0])/(a[1]-a[0]))); return full.slice(0,Math.round(full.length*f)); }
+ function paint(i,t){
+  var done=function(k){ return k<i||(k===i&&t>=S[k].act[0]); };
+  var coord=done(0);
+  set(q('.wm-coord'),'on',coord); set(q('.wm-img'),'on',!coord);
+  text(q('.wm-title'),coord?'團隊統籌':'圖像生成'); set(q('.wm-wf'),'off',!coord);
+  text(q('.wm-brief .wm-txt'),typed(REQ,1,i,t)); text(q('.wm-path .wm-txt'),typed(PATH,2,i,t)); var sv=typed(SAVE,2,i,t,true); text(q('.wm-save .wm-txt'),sv); set(q('.wm-save'),'filled',sv.length>0);
+  set(q('.wm-brief .wm-caret'),'off',false); q('.wm-brief .wm-caret').style.display=(i===1&&t>=.7)?'':'none';
+  q('.wm-path .wm-caret').style.display=(i===2&&t>=.7&&t<1.75)?'':'none'; q('.wm-save .wm-caret').style.display=(i===2&&t>=1.95)?'':'none';
+  set(q('.wm-chip'),'off',!done(3));
+  set(q('.wm-wf1 .wm-box'),'on',done(4)); set(q('.wm-tag'),'off',!done(4)); set(q('.wm-enote'),'off',!done(4));
+  set(menu,'open',i===5&&t>=.8&&t<1.75); set(q('.wm-opt-codex'),'hi',i===5&&t>=1.25);
+  set(q('.wm-new .wm-box'),'on',done(6)); text(q('.wm-hint'),done(6)?'按「傳送」後會開一個有編號的團隊統籌新視窗。':'');
+  set(q('.wm-send'),'down',i===7&&t>=.8&&t<1.05); set(q('.wm-toast'),'on',i===7&&t>=1);
+  lis.forEach(function(li,k){ set(li,'on',k===i); });
+  btns.forEach(function(b,k){ if(b.getAttribute('aria-current')!==String(k===i)) b.setAttribute('aria-current',String(k===i)); });
+  if(!anim) return;
+  var s=S[i], target=s.cur[0][1]; s.cur.forEach(function(c){ if(t>=c[0]) target=c[1]; });
+  var c=box(target), x=Math.round(c.x+Math.min(c.w*.55,c.w-6)), y=Math.round(c.y+c.h*.6);
+  if(painted.cx!==x||painted.cy!==y){ cur.style.left=x+'px'; cur.style.top=y+'px'; painted.cx=x; painted.cy=y; }
+  var rs=s.ring; if(typeof rs!=='string'){ var rt=rs[0][1]; rs.forEach(function(c){ if(t>=c[0]) rt=c[1]; }); rs=rt; }
+  var r=box(rs), pad=4, key=[r.x,r.y,r.w,r.h].map(Math.round).join();
+  if(painted.ring!==key){ ring.style.left=(r.x-pad)+'px'; ring.style.top=(r.y-pad)+'px'; ring.style.width=(r.w+2*pad)+'px'; ring.style.height=(r.h+2*pad)+'px'; painted.ring=key; }
+  set(ring,'on',true);
+  var press=s.act.some(function(a){ return t>=a&&t<a+.5; }), click=s.act.some(function(a){ return t>=a&&t<a+.18; });
+  set(ring,'press',press); set(cur,'click',click);
+ }
+ function showPlay(){ play.textContent=st.playing?'⏸ 暫停':'▶ 播放'; play.setAttribute('aria-label',st.playing?'暫停示範':'播放示範'); }
+ function tick(now){
+  var dt=last?Math.min(.1,(now-last)/1000):0; last=now;
+  if(st.playing&&!st.hover&&st.visible&&!document.hidden){
+   st.t+=dt; if(st.t>=S[st.i].d){ st.i=(st.i+1)%S.length; st.t=0; }
+  }
+  paint(st.i,st.t); requestAnimationFrame(tick);
+ }
+ function jump(k){ st.i=k; st.t=S[k].d-.01; st.playing=false; showPlay(); paint(st.i,st.t); }
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){ paint(7,S[7].d); }
+ else{
+  anim=true; w.classList.add('anim');
+  btns.forEach(function(b,k){ b.addEventListener('click',function(){ jump(k); }); });
+  play.addEventListener('click',function(){ st.playing=!st.playing; showPlay(); });
+  var stage=w.querySelector('.walk-stage');
+  stage.addEventListener('mouseenter',function(){ st.hover=true; }); stage.addEventListener('mouseleave',function(){ st.hover=false; });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ st.visible=es[0].isIntersecting; },{threshold:.25}).observe(stage);
+  showPlay(); requestAnimationFrame(tick);
+ }
+ var saved=null;
+ window.addEventListener('beforeprint',function(){ saved={i:st.i,t:st.t}; anim=false; paint(7,S[7].d); });
+ window.addEventListener('afterprint',function(){ if(saved){ anim=!reduce; st.i=saved.i; st.t=saved.t; saved=null; } });
+ window.__walk={state:function(){return {i:st.i,t:Math.round(st.t*100)/100,playing:st.playing,hover:st.hover,visible:st.visible,anim:anim};},jump:jump,paint:paint,steps:S};
+})();
+
+/* Highlight the nav item of the section being read. */
+(function(){
+ if(!('IntersectionObserver' in window)) return;
+ var links={}; [].forEach.call(document.querySelectorAll('.topbar nav a[href^="#"]'),function(a){ links[a.getAttribute('href').slice(1)]=a; });
+ var seen={};
+ var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){ seen[e.target.id]=e.isIntersecting?e.boundingClientRect.top:null; });
+  var best=null,top=Infinity;
+  Object.keys(seen).forEach(function(id){ var t=seen[id]; if(t!==null&&Math.abs(t)<top){top=Math.abs(t);best=id;} });
+  Object.keys(links).forEach(function(id){ links[id].classList.toggle('active',id===best); });
+  if(best&&links[best]&&links[best].scrollIntoView){ var nav=links[best].closest('nav'); nav.scrollLeft=links[best].offsetLeft-nav.clientWidth/3; }
+ },{rootMargin:'-60px 0px -55% 0px'});
+ [].forEach.call(document.querySelectorAll('main section[id]'),function(sec){ if(links[sec.id]) io.observe(sec); });
+})();
+
+/* Fade each section in once as it scrolls into view. Without JS, with reduced motion, or in print, nothing is hidden. */
+(function(){
+ if(!('IntersectionObserver' in window)) return;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ var items=[].slice.call(document.querySelectorAll('main section, .ref-divider'));
+ items.forEach(function(el){ [].forEach.call(el.children,function(c,i){ c.style.setProperty('--i',Math.min(i,5)); }); });
+ var vh=window.innerHeight||document.documentElement.clientHeight;
+ items.forEach(function(el){
+  var r=el.getBoundingClientRect();
+  if(r.top<vh&&r.bottom>0) el.classList.add('in','now');   /* already in view on load: show at once */
+ });
+ document.documentElement.classList.add('reveal');
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+ },{rootMargin:'0px 0px -6% 0px',threshold:0});
+ items.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
+ /* a jump from the nav shows its section straight away */
+ window.addEventListener('hashchange',function(){
+  var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  var sec=el&&(el.matches('section')?el:el.closest('section'));
+  if(sec) sec.classList.add('in');
+ });
+})();
+</script>
+
+<nav aria-label="Download and repository" style="text-align:center;padding:24px;font:14px system-ui"><a href="https://github.com/ninawntung/2d-agent-team-handover">GitHub repository</a> &middot; <a href="https://github.com/ninawntung/2d-agent-team-handover/archive/refs/heads/main.zip">Download desktop package (ZIP)</a><p>The SOP is available online. Dashboard, Logo Tool and native apps run locally after setup.</p></nav>
+</body>
+</html>
