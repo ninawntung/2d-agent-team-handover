@@ -1,0 +1,8 @@
+﻿❌ 找不到 Python。
+   請先雙擊 Installers 資料夾內的 python-3.11.9-amd64.exe 安裝，
+   安裝畫面最下方一定要剔選「Add python.exe to PATH」，
+   裝好後再雙擊這個檔案。
+
+Python was not found.
+   Install Installers\python-3.11.9-amd64.exe first and tick "Add python.exe to PATH",
+   then double-click this file again.

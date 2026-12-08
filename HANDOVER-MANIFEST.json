@@ -1,0 +1,566 @@
+{
+  "schema": "handover-distribution-inventory-v1",
+  "updated": "2026-12-08T11:58:57",
+  "purpose": "Current clean distribution inventory; historical preparation records are retained outside the deliverable.",
+  "inventory_excludes": [
+    "HANDOVER-MANIFEST.json (self hash would be recursive)"
+  ],
+  "file_count_excluding_manifest": 107,
+  "bytes_excluding_manifest": 128454376,
+  "excluded_runtime_and_development": [
+    "Requests",
+    "Live",
+    ".agent-sessions",
+    "Logs",
+    "Archive",
+    "Backups",
+    "AI Agent Info",
+    "Information",
+    "Preview Support",
+    "section-5-colour-options.html",
+    "__pycache__"
+  ],
+  "retained_dependencies": [
+    "Logo Agent/runtime/node.exe is used by Open Logo Tool.vbs",
+    "Installers/python-3.11.9-amd64.exe and Installers/wheels support documented offline setup",
+    "Tests and diagnostic tools support future maintenance",
+    ".codex/local-paths.json provides relative portable defaults"
+  ],
+  "files": [
+    {
+      "path": ".agents/skills/editable-svg-reconstruction/SKILL.md",
+      "bytes": 1178,
+      "sha256": "876dc6546090b03df3d63d4abc28413302e3d97f0e6de24dbc7a5fbf43d82df8"
+    },
+    {
+      "path": ".agents/skills/logo-intake-filing/SKILL.md",
+      "bytes": 2946,
+      "sha256": "f5b72beb81c91b5bd168c51291817b675857593954fa5f8c21046fb9abfdbb33"
+    },
+    {
+      "path": ".agents/skills/logo-reference-sizing/SKILL.md",
+      "bytes": 5338,
+      "sha256": "ecfe31d2639c03b148a8b8b5bfe1dc6f40e061521636eaace3b4a17fedff66b5"
+    },
+    {
+      "path": ".agents/skills/logo-reference-sizing/measure_reference.py",
+      "bytes": 3416,
+      "sha256": "4052ae4f00fca487fea76cd629c3b0e9c691d8893f4c4233409b3757c7a828f8"
+    },
+    {
+      "path": ".codex/agents/affinity_designer.toml",
+      "bytes": 7513,
+      "sha256": "0e5fa486015b62a854a5bcbf49f1fdcd05861c8bdf7a24e0736b09719e23d35b"
+    },
+    {
+      "path": ".codex/agents/agent_upgrade.toml",
+      "bytes": 5644,
+      "sha256": "9db6d8133ca610da93e80744be7bede9d9fbaeefa7b1a46bc53bb95eef997c1b"
+    },
+    {
+      "path": ".codex/agents/consultant.toml",
+      "bytes": 4976,
+      "sha256": "2d836adc8020086e5bd549c07a702b6ae89c8c45956e6228ef16b55ab651f24c"
+    },
+    {
+      "path": ".codex/agents/excel_records.toml",
+      "bytes": 5835,
+      "sha256": "49ccc4eb5964b550b07883fb6cae7081120d4b216131c17767c5143667bcf9de"
+    },
+    {
+      "path": ".codex/agents/image_generator.toml",
+      "bytes": 6475,
+      "sha256": "6dd69b655bf638b9b794e32692df3e1b7041e0da2a8df311db3d86cdb59d5e7e"
+    },
+    {
+      "path": ".codex/agents/info_provider.toml",
+      "bytes": 5877,
+      "sha256": "2106a165ded27aab3f1abcebbde923fa47b3394846e13065cf6ac6fca2e389a4"
+    },
+    {
+      "path": ".codex/agents/layer_designer.toml",
+      "bytes": 6441,
+      "sha256": "9a3f4c8c19dfb11148a0377b2b494bb89aca89f64886109633aefaec03d80de4"
+    },
+    {
+      "path": ".codex/agents/logo_agent.toml",
+      "bytes": 11166,
+      "sha256": "56bcec2ded2ddd09e97f4f9e7e8269b6d652c55ec018ced027ce4a6f1e9e5d89"
+    },
+    {
+      "path": ".codex/agents/logo_filing.toml",
+      "bytes": 5355,
+      "sha256": "612fded888651d76876be00cc0676893c92b81f2289548c87bb7fdc838b50596"
+    },
+    {
+      "path": ".codex/config.toml",
+      "bytes": 222,
+      "sha256": "277959884789e06755fe6de0ac468e69da2355ae54a5e953b7565413f624ab8e"
+    },
+    {
+      "path": ".codex/local-paths.json",
+      "bytes": 372,
+      "sha256": "525d5731c66c0eb9c0f7dbe88000a231235d5efc4c5474af98094a7d698094f6"
+    },
+    {
+      "path": ".codex/logo-agent-service-spec.md",
+      "bytes": 7709,
+      "sha256": "13116801337bc54e92f506d14fdcef315334ea522dc0dd5893862a8cb8d532d1"
+    },
+    {
+      "path": ".codex/role-policy.json",
+      "bytes": 11483,
+      "sha256": "88d8a6ffbf895332dc091db10a8b4dcf3904a3cebac867cca505137a159baf37"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 93,
+      "sha256": "1279a99aad470d0bbc49486257fba82a5f18de5880f528c47dfd99c17bfef553"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 697,
+      "sha256": "992be7acc0fc4b934da80bcef9a9907fd0d74d301783d66ba63b2b977b91ce1d"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 31486,
+      "sha256": "0c041fec436975e28f3219812f60c5d8a552e9b77b3b608f483326aa5577802c"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 2456,
+      "sha256": "03b4646402886c0d76aae1df0af8f3bd255a6e0bf2bb6654ebefe88f25908ac6"
+    },
+    {
+      "path": "Dashboard/agent_console.py",
+      "bytes": 3839,
+      "sha256": "a9d5ed568d8e597c18fa07a059506c1784a6a64d7d694c7cd5ea61995ed85151"
+    },
+    {
+      "path": "Dashboard/agent_log.py",
+      "bytes": 7158,
+      "sha256": "8dc8e20d67165eca8d2675e6c96dc8cd41aa16f38990dfaa4886c514db5e03b4"
+    },
+    {
+      "path": "Dashboard/agent_sessions.py",
+      "bytes": 7848,
+      "sha256": "2ddcdfdcae8b4878148bd1619f2d5e73da20468e8d9a156835d8710a6caa865f"
+    },
+    {
+      "path": "Dashboard/app.py",
+      "bytes": 34420,
+      "sha256": "6eb78434a60320044f34860843e723f5079d9771fdd4f7dc797a1e94d24709ad"
+    },
+    {
+      "path": "Dashboard/check_console_delivery.py",
+      "bytes": 2371,
+      "sha256": "97607c699655150f64ae8d73ce503ae8237fed01cf49db41d9b46301860ccc5c"
+    },
+    {
+      "path": "Dashboard/console_delivery.py",
+      "bytes": 10026,
+      "sha256": "e406ee89958a300faf170df35fdf7dcfb105a76e3880eaec91f7c8eaac7da8ac"
+    },
+    {
+      "path": "Dashboard/console_image_paste.py",
+      "bytes": 9376,
+      "sha256": "cdeb5ad0ac526a900c9d7b20eec821476a15ea00580573214659eda876313590"
+    },
+    {
+      "path": "Dashboard/consult_digest.py",
+      "bytes": 6472,
+      "sha256": "718306a62e4b8b0a69fc1e094de2a8ed6a4551bcd7ae5c6ff1ac3b1cc55db9a5"
+    },
+    {
+      "path": "Dashboard/launch_agent.py",
+      "bytes": 15128,
+      "sha256": "a5b862dba691e9170d9f3623504d099d9c0e5f5247cb56981ec5b790d897d374"
+    },
+    {
+      "path": "Dashboard/live_status.py",
+      "bytes": 7258,
+      "sha256": "8672fd5fcb55e68c31e1bd9951ed111e6bbb89a7abe5431d6517219e80a659f7"
+    },
+    {
+      "path": "Dashboard/messages/python-missing.txt",
+      "bytes": 368,
+      "sha256": "c4b9c9d2ca8d716494b0125f7046400caaa889fe7f8e9227d41365fa20c34b4d"
+    },
+    {
+      "path": "Dashboard/prices.json",
+      "bytes": 642,
+      "sha256": "f6821505174467d721e5794af4c24e995d7c0321badbd5ba1d5fcf6cfd83317b"
+    },
+    {
+      "path": "Dashboard/quota_usage.py",
+      "bytes": 14040,
+      "sha256": "fddc133a6b802948f4bc9576738fd4335a1301479ff73b99dd09cb1952b7096b"
+    },
+    {
+      "path": "Dashboard/requirements.txt",
+      "bytes": 61,
+      "sha256": "aa2009f8b3d73cbe4509f5fdce60bf8901fa79727b2275a869e38cc6b02c19b9"
+    },
+    {
+      "path": "Dashboard/screenshot-paste.md",
+      "bytes": 2202,
+      "sha256": "0221a6da9295b48abff035921ae71334ddb0eb21187439831c45caf1f1c57295"
+    },
+    {
+      "path": "Dashboard/setup_check.py",
+      "bytes": 16754,
+      "sha256": "78d7ef9f480903bb2393e061633a0be94e437740303bb57c1e107477c0b21934"
+    },
+    {
+      "path": "Dashboard/templates/index.html",
+      "bytes": 65302,
+      "sha256": "346398de33b2cce9e03917486971fe66275aca0503c215ad61ce31bcabf0dcc1"
+    },
+    {
+      "path": "Dashboard/test_agent_log.py",
+      "bytes": 4340,
+      "sha256": "249a59ccb37f21a25ffbb3b4a530cfb5736077181c73d3067d8ac5279d52db89"
+    },
+    {
+      "path": "Dashboard/test_agent_sessions.py",
+      "bytes": 4871,
+      "sha256": "676e074c4bb1dec0e12fc48cd3ac2fdf6eb123d93e9db5da58094457297177a9"
+    },
+    {
+      "path": "Dashboard/test_console_delivery.py",
+      "bytes": 4732,
+      "sha256": "d80aefcdc1f63ad034f3bfd19b3b7ec3f832d2f688caf177d68ba9e5fe051a22"
+    },
+    {
+      "path": "Dashboard/test_console_image_paste.py",
+      "bytes": 2514,
+      "sha256": "950b22015b662ac319b62a24785945f64ef4dc7ce264cf567d62c15e98502dc9"
+    },
+    {
+      "path": "Dashboard/test_consultant.py",
+      "bytes": 5193,
+      "sha256": "ed899125c9656a3c47c058ecdb666479f91c5e6c9bc7d302420bb906eac8bc54"
+    },
+    {
+      "path": "Dashboard/test_coordinator.py",
+      "bytes": 5927,
+      "sha256": "773b18b0c61f34333de50eae5e1c21143db30da93bcd939962abc5ceb0ce02f0"
+    },
+    {
+      "path": "Dashboard/test_launch_agent.py",
+      "bytes": 29130,
+      "sha256": "bcb49c7ba691efc6ee69102419d8291e36383fd127823b9756ce2af9b2432d22"
+    },
+    {
+      "path": "Dashboard/test_local_paths.py",
+      "bytes": 16044,
+      "sha256": "8743d55b122b1157f28d9889c94c439509d414c350e8c1a768980cf043b22485"
+    },
+    {
+      "path": "Dashboard/test_project_paths.py",
+      "bytes": 8203,
+      "sha256": "ea3f4f46e7f2b834a2b9ba377b453e94387f11228af3c535657f5863438a01bc"
+    },
+    {
+      "path": "Dashboard/test_quota_usage.py",
+      "bytes": 7463,
+      "sha256": "aa5fac4fe2af12658482d3bab024e996f804d8fd5586daeff408bfa9d250d57a"
+    },
+    {
+      "path": "Dashboard/test_role_launch.py",
+      "bytes": 11772,
+      "sha256": "8400bd4f201121c096a8ae059e2bc2d468efb2ceeea02146c17814c6ff5daedd"
+    },
+    {
+      "path": "Dashboard/test_token_usage.py",
+      "bytes": 9662,
+      "sha256": "fc56c28b43edacf0223ace7b13c4aa4d37e72deb5572321d1e50bdeca9fc1d66"
+    },
+    {
+      "path": "Dashboard/token_usage.py",
+      "bytes": 15529,
+      "sha256": "f954b4bd216d033c9a10fe2c13eeaebc90c790bef1678b72dff05c484139b05b"
+    },
+    {
+      "path": "FOLDER GUIDE.txt",
+      "bytes": 4212,
+      "sha256": "79d4dc9de0651787cfb403cdb950bc3f899ba3a80ed1979fb6e5db8a0a940a89"
+    },
+    {
+      "path": "Installers/README.txt",
+      "bytes": 2902,
+      "sha256": "bba36af0a972f29abec73e02421e415a946d1948cae7befd52b7ec39f0ad7c99"
+    },
+    {
+      "path": "Installers/python-3.11.9-amd64.exe",
+      "bytes": 26216840,
+      "sha256": "5ee42c4eee1e6b4464bb23722f90b45303f79442df63083f05322f1785f5fdde"
+    },
+    {
+      "path": "Installers/wheels/blinker-1.9.0-py3-none-any.whl",
+      "bytes": 8458,
+      "sha256": "ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"
+    },
+    {
+      "path": "Installers/wheels/click-8.5.1-py3-none-any.whl",
+      "bytes": 126163,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "path": "Installers/wheels/flask-3.1.3-py3-none-any.whl",
+      "bytes": 103424,
+      "sha256": "f4bcbefc124291925f1a26446da31a5178f9483862233b23c0c96a20701f670c"
+    },
+    {
+      "path": "Installers/wheels/itsdangerous-2.2.0-py3-none-any.whl",
+      "bytes": 16234,
+      "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+    },
+    {
+      "path": "Installers/wheels/jinja2-3.1.6-py3-none-any.whl",
+      "bytes": 134899,
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "path": "Installers/wheels/markupsafe-3.0.4-cp311-cp311-win_amd64.whl",
+      "bytes": 14328,
+      "sha256": "fdb4ca07ab75ffadab4a8b135ad59cdbb3156b99310f3d565370da74a15d6bd3"
+    },
+    {
+      "path": "Installers/wheels/psutil-7.2.2-cp37-abi3-win_amd64.whl",
+      "bytes": 137737,
+      "sha256": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988"
+    },
+    {
+      "path": "Installers/wheels/pywin32-312-cp311-cp311-win_amd64.whl",
+      "bytes": 6928825,
+      "sha256": "d11417d84412f859b722fad0841b3614459ed0047f7542d8362e77884f6b6e8a"
+    },
+    {
+      "path": "Installers/wheels/werkzeug-3.1.9-py3-none-any.whl",
+      "bytes": 228700,
+      "sha256": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"
+    },
+    {
+      "path": "Logo Agent/Open Logo Tool.vbs",
+      "bytes": 438,
+      "sha256": "d2568c31c342ea13cd4407a12c85197a220bceb747c236983ea8fe648fff076a"
+    },
+    {
+      "path": "Logo Agent/logo-bridge.js",
+      "bytes": 4893,
+      "sha256": "dcb36d720efa3176bdc5ae8d68b50814c100a88ba44418940cbf25d830adc241"
+    },
+    {
+      "path": "Logo Agent/logo-cli.cjs",
+      "bytes": 5765,
+      "sha256": "daaa2f127c442859874c91236ad380d152794e0559135af5229d8d6254b3b76c"
+    },
+    {
+      "path": "Logo Agent/logo-layout-tool.html",
+      "bytes": 192602,
+      "sha256": "66a46e318564c2e07a8517845f1250835f1bfa5c294cb59f1b3f2042ff3e67c8"
+    },
+    {
+      "path": "Logo Agent/logo-service.cjs",
+      "bytes": 9645,
+      "sha256": "0d2ffac8ca204e3e6ed109ddd3bb55702f490432675556e321fc2ff9fc8025b8"
+    },
+    {
+      "path": "Logo Agent/logo-settings-merge.cjs",
+      "bytes": 914,
+      "sha256": "cd6305baf7d234bf71b966fc4941b5180b1a60d7778cab460b597d02c4c6c39d"
+    },
+    {
+      "path": "Logo Agent/logo-tests.cjs",
+      "bytes": 3019,
+      "sha256": "5159ccb3073973a68a2123abd929fa533354df747e50ba511bd92b01ba90fa5f"
+    },
+    {
+      "path": "Logo Agent/runtime/node.exe",
+      "bytes": 93580104,
+      "sha256": "ba4e6d110e8c1592a1ecd390f6b05f3da124b13871a5be62b341a07a853c6c32"
+    },
+    {
+      "path": "Memory/MEMORY.md",
+      "bytes": 1624,
+      "sha256": "3c7241449ff63f320c5a3adead3f55b15623df32b8cede73d2247466b99dc690"
+    },
+    {
+      "path": "Memory/_template.md",
+      "bytes": 471,
+      "sha256": "d584c758e98a6554be11395102a28e6cd93145b6681396bdfead2a659eae263d"
+    },
+    {
+      "path": "Memory/coordinator-maintenance-delegation.md",
+      "bytes": 936,
+      "sha256": "c83f8d7a5ec95c1268e54cd265bf048ec588cf17e6d7e5c4eb44d73fa5da802b"
+    },
+    {
+      "path": "Memory/excel-records-workbook-house-style.md",
+      "bytes": 1442,
+      "sha256": "b0b90b4e03989934afa4c9618048ec44135eea1b6cedf03643a97d905f64bb14"
+    },
+    {
+      "path": "Memory/logo-agent-live-html-side-by-side.md",
+      "bytes": 1106,
+      "sha256": "b031ed569b909492bfba0b89a52a821b618f985e99bc42c1c5d8be3d40db14d6"
+    },
+    {
+      "path": "Memory/project-source-assets-and-transparent-svg.md",
+      "bytes": 1295,
+      "sha256": "a9407e6efd2930c0bc35b8794eae9d3294bcc040229a378023862455d221845b"
+    },
+    {
+      "path": "Open Dashboard.cmd",
+      "bytes": 841,
+      "sha256": "f55aa4c4ef2d8c94ba75fe3ea23477bd4f714323a02dc7a8d3dcf2e044804906"
+    },
+    {
+      "path": "SETUP.md",
+      "bytes": 12459,
+      "sha256": "fa152242e9547b117793350fd3ea2ca41a61550764ec855a7b80231a3ecc983b"
+    },
+    {
+      "path": "START HERE.md",
+      "bytes": 5093,
+      "sha256": "093bb72dfa22c2ee37678037aa07ec288ecce35dcd22ce31d61626d96c703ce8"
+    },
+    {
+      "path": "Skills/Affinity/affinity-bleeding/SKILL.md",
+      "bytes": 6668,
+      "sha256": "92fc8d5bf6b95fa1d1d4a5bb938d6aeef57f0eb750d955d84ddacc440b36262e"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booklet-ad-pdf-place/SKILL.md",
+      "bytes": 10689,
+      "sha256": "b48d593cb8832a92d9c3c56cb4df3c5b2dbc515a5e0bbfa0d29bdfc94e028952"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booklet-bleed/SKILL.md",
+      "bytes": 6486,
+      "sha256": "998055fb3ab62ce1bd6d0fdf5b546ea8c09f41fe2d9b6bfd4974adba2f14189d"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booklet-print-export/SKILL.md",
+      "bytes": 8942,
+      "sha256": "b43d380216267319a73e6d771336c148673f738cc54eb42f9c87cc99af2abffd"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booth-image-editing/SKILL.md",
+      "bytes": 8936,
+      "sha256": "b182aaea9614f94137956e298c76c9456cbb9dc85eb3497f67a3be14f4f67c30"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booth-image-editing/scripts/feet_from_alpha.py",
+      "bytes": 1247,
+      "sha256": "463b009c9cc2841f6c120d815baf7278aa7b76b4520af28e6d135b716ac0c580"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booth-image-editing/scripts/grade_layers.js",
+      "bytes": 2247,
+      "sha256": "5f503976ce7856ec6e45630d3758603fdaad1a9310ebdd1c84278d77e8aaa8bd"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booth-image-editing/scripts/make_overlay.py",
+      "bytes": 2828,
+      "sha256": "8e25080a8557045494566e413fa8bac44fbf690dd2d9630334ea36b9262ef383"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booth-image-editing/scripts/person_shadows.js",
+      "bytes": 4086,
+      "sha256": "51d4267fe18cd9bcd9b22947ff742d79358226ee85715cb02f16bf22044d3fd0"
+    },
+    {
+      "path": "Skills/Affinity/affinity-booth-image-editing/scripts/place_overlay.js",
+      "bytes": 2543,
+      "sha256": "9302dab38dcf0e7be1fb58f2d5f695f106c142980782a15457875bbf1d0c239b"
+    },
+    {
+      "path": "Skills/Affinity/affinity-layer-assembly/SKILL.md",
+      "bytes": 9428,
+      "sha256": "fb7efe16a20fe57da54dd12f677a431298fa84e4139913b832c8cba0beb851bd"
+    },
+    {
+      "path": "Skills/Affinity/affinity-layer-assembly/references/affinity-notes.md",
+      "bytes": 8365,
+      "sha256": "0b2c1d618bf77ce8213c6a25f4e270529bc8fe0971196140856d9e6f04663d7e"
+    },
+    {
+      "path": "Skills/Affinity/affinity-layer-assembly/scripts/affinity-assemble.template.js",
+      "bytes": 3643,
+      "sha256": "a75ae3e8b5fd2cbc804d77aba3cc4d8a4418312b09c8326b380eb02c17f30d30"
+    },
+    {
+      "path": "Skills/Affinity/affinity-layer-assembly/scripts/apply_update.py",
+      "bytes": 5122,
+      "sha256": "54fbb86b0864bc7a22097fda872cbefa7ffea1864c928592e248a08b8bfb22f6"
+    },
+    {
+      "path": "Skills/Affinity/affinity-layer-assembly/scripts/make_affinity_script.py",
+      "bytes": 1685,
+      "sha256": "5a101d5e9bf29ea206f3b615e96a589a18fa3def7efc4891f5c95337d5adb72f"
+    },
+    {
+      "path": "Skills/Affinity/affinity-layer-assembly/scripts/prepare_package.py",
+      "bytes": 10108,
+      "sha256": "27bb3610d57c1822e00ca271681c87aae91821c44c3fb45914c53e6e9bdde8dd"
+    },
+    {
+      "path": "Skills/Affinity/affinity-namecard-print-export/SKILL.md",
+      "bytes": 7695,
+      "sha256": "3bbe8e4f5df0952827ba2507177004ab23a883cdb5f9f3a51bad19272b3d30c3"
+    },
+    {
+      "path": "Skills/Affinity/affinity-namecard-print-export/scripts/add_crop_marks.py",
+      "bytes": 2633,
+      "sha256": "e1c04518e9017d3691d32a3cb43c153c7af188ff230a65c44ca79f3e46a4f33b"
+    },
+    {
+      "path": "Skills/Affinity/affinity-pdf-low-res/SKILL.md",
+      "bytes": 5314,
+      "sha256": "4bdaaff260c143e79dcb3a3e851e92a41b701e2d1bf614869df766478bea9b85"
+    },
+    {
+      "path": "Skills/Affinity/affinity-photo-prop-diecut/SKILL.md",
+      "bytes": 5292,
+      "sha256": "40124c05aaa0fac9755800e4ec7d4b925527d4435f0ef5cba93826bcb8512a45"
+    },
+    {
+      "path": "Skills/Affinity/affinity-photo-prop-diecut/scripts/diecut.py",
+      "bytes": 7803,
+      "sha256": "405c88545ebb46d5c075c5858a1a0dfcd6395bc1079578a043ba7ac7ee07a9d5"
+    },
+    {
+      "path": "Skills/Affinity/affinity-photo-prop-diecut/scripts/draw_diecuts.js",
+      "bytes": 2571,
+      "sha256": "bd7f8a69b1e604ec99315d84529b0031e876933ff51b6cc422974674d583aa08"
+    },
+    {
+      "path": "Skills/Affinity/affinity-photo-prop-diecut/scripts/dump_masks.js",
+      "bytes": 2159,
+      "sha256": "8fd231140f9d0c82b25a37f87d540ec967c736b2432531d0ce9955a6118b94d3"
+    },
+    {
+      "path": "Skills/Affinity/affinity-print-pdf-export/SKILL.md",
+      "bytes": 7384,
+      "sha256": "5006f11a83dd016244482ead8264b9b17a8d8ea256bd948625396483e12e7598"
+    },
+    {
+      "path": "Skills/Affinity/affinity-submission-board-live-layers/SKILL.md",
+      "bytes": 13110,
+      "sha256": "329d061ece555a8fe243e0ae5edd865905747cc4fcbec6db8d8a8e6bde9a50c9"
+    },
+    {
+      "path": "Tools/Setup Check.cmd",
+      "bytes": 997,
+      "sha256": "ac4189574551397975acc592f4f106c995edad507e74a81bcc94b086395f5b3c"
+    },
+    {
+      "path": "交接 SOP.html",
+      "bytes": 105703,
+      "sha256": "81f8c6b9b38522d529ed64489c9ab393ea226b6c069bfef87153b49c72f51d81"
+    }
+  ]
+}

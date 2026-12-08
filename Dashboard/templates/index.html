@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2D 團隊 · 即時工作區</title>
+<style>
+:root{--ink:#1d2b3a;--line:#dde2ea;--muted:#64707e;--bg:#eef1f5;--card:#fff;--accent:#23513f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px "Segoe UI",sans-serif}
+header{height:66px;background:#183d34;color:#eef3f8;display:flex;align-items:center;gap:14px;padding:0 max(4vw,20px)}header strong{font-size:22px;letter-spacing:-.5px}header small{border-left:1px solid #5c7f72;padding-left:14px;color:#cddcd5}
+main{max-width:1320px;margin:26px auto 50px;padding:0 22px}h1{font-size:30px;font-weight:650;letter-spacing:-1px;margin:0 0 6px}.intro{margin:0 0 22px;color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}h2{margin:0;font-size:19px}h3{font-size:15px;margin:18px 0 8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.hint{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbfd;min-height:96px}
+.card.coord{grid-column:span 2;border-width:2px}
+.card .top{display:flex;align-items:center;gap:8px;font-weight:650}.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#c3c9d2}
+.card .task{font-size:13px;margin:6px 0 4px;overflow-wrap:anywhere}.card .meta{font-size:12px;color:var(--muted)}
+.card .for{display:inline-block;font-size:11px;font-weight:650;background:#e6eef8;color:#2c4a6e;border-radius:6px;padding:1px 6px;margin:5px 0 0}
+.state{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;margin-left:auto;color:var(--muted)}
+.s-working{border-color:#7fb38a;background:#f1faf2}.s-working .dot{background:#2f9e4f;animation:pulse 1.4s infinite}
+.s-active .dot{background:#6fbf84}.s-waiting{border-color:#e2c27a;background:#fffaf0}.s-waiting .dot{background:#e0a31a}
+.s-blocked{border-color:#e39a9a;background:#fff4f4}.s-blocked .dot{background:#d23f3f}.s-stale .dot{background:#9aa3ad}.s-done .dot{background:#5c84b8}
+.s-idle{opacity:.72}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2f9e4f66}70%{box-shadow:0 0 0 7px #2f9e4f00}100%{box-shadow:0 0 0 0 #2f9e4f00}}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.step{flex:1 1 90px;font-size:11px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:#fff;color:var(--muted)}
+.step.done{background:#eef8ef;border-color:#9fcca8;color:#2d6b3b}.step.current{background:#fff8ea;border-color:#e6c47f;color:#7a5300;font-weight:650}
+.live-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:18px}
+#feed{list-style:none;padding:0;margin:0;max-height:430px;overflow:auto}#feed li{border-bottom:1px solid #eceff3;padding:7px 0;font-size:13px;line-height:1.45}#feed time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.r-fail,.r-blocked{color:#c03535;font-weight:600}.r-pending{color:#a87500}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.agent{width:100%;border:1px solid transparent;background:transparent;padding:10px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;border-radius:10px;color:inherit;margin-bottom:3px;font:inherit}
+.agent:hover{background:#f2f5f9}.agent[aria-pressed=true]{background:#e9f2e2;border-color:#afc99a}.agent b{display:block;font-size:14px}.agent small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.symbol{background:#dfe9e2;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-weight:700;flex-shrink:0}.agent.team .symbol{background:#183d34;color:#fff}
+.group{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px 4px}
+#chosen{font-size:24px;font-weight:650;margin:0 0 6px}#role-scope{line-height:1.55;margin:0 0 18px}
+label{display:block;font-weight:650;font-size:14px}textarea{font:inherit;width:100%;resize:vertical;padding:14px;border:1px solid var(--line);border-radius:10px;min-height:150px;margin:8px 0 16px;line-height:1.55;background:#fcfdfe}
+input.folder,select{font:inherit;width:100%;padding:11px;margin:8px 0 0;border:1px solid var(--line);border-radius:10px;background:#fcfdfe}
+.folder-grid,.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.delivery{background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0}
+.workflows{background:#f3f8f1;border:1px solid #c9dcc0;border-radius:12px;padding:14px 16px;margin:0 0 18px}.workflows[hidden]{display:none}
+.wf{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer;font-weight:600}.wf input{width:18px;height:18px;margin-top:2px;accent-color:#28523f}.wf span small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px}
+.new-agent-option{display:flex;align-items:center;gap:9px;margin-top:14px;cursor:pointer;width:fit-content}
+#drop{border:1px dashed #9fb0a8;border-radius:10px;background:#f7faf8;padding:16px;width:100%;cursor:pointer;color:var(--accent);margin:8px 0;font:inherit}#drop.over{background:#e2efe6}
+#list{padding:0;margin:0}#list .attachment{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0;flex:1}#list .preview{display:block;width:300px;max-width:100%;height:220px;object-fit:contain;background:#eef1f5;border:1px solid var(--line);border-radius:8px}#list .preview-link{flex-shrink:0;max-width:100%}#list li{align-items:center;padding:8px 0}#list .preview-error{font-size:12px;color:var(--muted)}#list li{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:5px 0;overflow-wrap:anywhere}#list li button{background:none;border:0;cursor:pointer;color:var(--muted)}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.run{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 24px;cursor:pointer;font:600 15px "Segoe UI",sans-serif}.run:disabled{opacity:.6}
+#result:empty{display:none}#result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#f1f6f2;border-radius:10px;padding:12px;margin:14px 0 0}
+.ghost{background:#fff;border:1px solid #afc99a;color:var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer;font:600 13px "Segoe UI",sans-serif}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e6e9ee;white-space:nowrap}th{font-size:12px;background:#f5f7fa}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}tr.heavy td{background:#fdf1e4}.tablewrap{overflow-x:auto}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #648853;outline-offset:2px}
+@media(max-width:980px){.live-grid,.layout{grid-template-columns:1fr}.folder-grid,.delivery-grid{grid-template-columns:1fr}.card.coord{grid-column:auto}}
+.lang{margin-left:auto;background:transparent;border:1px solid #7fa596;color:#eef3f8;border-radius:8px;padding:6px 14px;cursor:pointer;font:600 13px "Segoe UI",sans-serif}.lang:hover{background:#24503f}
+</style></head><body>
+<header><strong>2D Team</strong><small data-i18n="tagline">Live workspace</small><button type="button" class="lang" id="lang-toggle" aria-label="Switch language">English</button></header>
+<main><h1 data-i18n="title">Team workspace</h1><p class="intro" data-i18n="intro">Watch which agents are working right now and for which Coordinator, and send instructions to a Team Coordinator or one agent.</p>
+
+<section id="live" aria-labelledby="live-title">
+ <div class="head"><h2 id="live-title" data-i18n="liveTitle">Live team board</h2><span class="hint" id="live-updated" data-i18n="connecting">Connecting…</span></div>
+ <div class="live-grid">
+  <div><div class="cards" id="cards" aria-live="polite"></div></div>
+  <div><h3 style="margin-top:0" data-i18n="recentSteps">Recent steps</h3><ul id="feed"></ul></div>
+ </div>
+ <p class="hint" data-i18n="legend">Green pulsing = working now · amber = waiting for another agent or you · red = blocked · grey = stale (no update for 30 min) · blue = done. The blue tag on a card shows which Coordinator the agent is working for; one agent can show a card for each Coordinator. Refreshes every 3 seconds.</p>
+</section>
+
+<div class="layout">
+ <section aria-labelledby="pick"><h2 id="pick" style="margin-bottom:8px" data-i18n="chooseWho">Choose who to ask</h2><div id="agents"></div></section>
+ <section><h2 id="chosen"></h2><p class="hint" id="role-scope"></p>
+  <form id="job">
+   <fieldset class="workflows" id="workflows" hidden><legend class="hint" data-i18n="wfLegend">Workflow for this Coordinator (optional, tick one)</legend>
+    <label class="wf" for="wf-image"><input type="checkbox" id="wf-image" value="image_separation"><span><span data-i18n="wfImage">Image separation task</span><small data-i18n="wfImageHelp">Image Generator makes 3 options → you pick (or ask for more) → you choose the output: layered for Affinity (Layer Designer, then Affinity Designer builds the .af in Claude) or editable SVG → Info Provider briefs the standards → separation with editable text.</small></span></label>
+    <label class="wf" for="wf-logo"><input type="checkbox" id="wf-logo" value="logo_update"><span><span data-i18n="wfLogo">Logo update task</span><small data-i18n="wfLogoHelp">Excel Records reads your checklist (and any new Excel sheet) → Logo Filing files the SVG logos in class and sequence order → Excel Records updates status → you are asked whether you need a new logo output (total size, categories, logos per row) → Logo Agent adjusts it live in the HTML for your final check. You are asked for the checklist if none is recorded.</small></span></label>
+   </fieldset>
+   <label for="brief" data-i18n="yourRequest">Your request</label><textarea id="brief" required maxlength="20000"></textarea>
+   <div class="folder-grid"><div><label for="project-path" data-i18n="project">Project</label><input class="folder" id="project-path" list="recent-project-paths" type="text" placeholder="D:\Clients\Project A" maxlength="4096"><p class="hint" data-i18n="projectHelp">Client project root. Agent records stay in its AI Agent Info folder.</p></div>
+   <div><label for="save-in" data-i18n="saveIn">Save in</label><input class="folder" id="save-in" type="text" placeholder="Optional output folder" data-i18n-ph="saveInPh" maxlength="4096"><p class="hint" data-i18n="saveInHelp">Optional output folder for the finished files.</p></div></div>
+   <datalist id="recent-project-paths"></datalist>
+   <label for="files" data-i18n="attachments">Attachments</label><input type="file" multiple id="files" hidden><button id="drop" type="button" data-i18n="drop">＋ Choose files, drop them here, or paste an image</button><p class="hint" data-i18n="pasteHelp">Paste a screenshot with Ctrl+V to preview and attach it. Click its preview to open it full-size.</p><ul id="list"></ul>
+   <div class="delivery"><div class="delivery-grid"><div><label for="engine" data-i18n="runWith">Run with</label><select id="engine"><option value="codex">Codex (ChatGPT)</option><option value="claude">Claude Opus 5.5</option></select><p class="hint" id="engine-note"></p></div>
+    <div><label for="session" data-i18n="currentWindow">Current agent window</label><select id="session"></select></div></div>
+    <label class="new-agent-option" for="new-agent"><input id="new-agent" type="checkbox"><span data-i18n="newWindow">New window</span></label><p class="hint" id="delivery-note" data-i18n="deliveryNote">Checked: Send opens a new window. For the Team Coordinator each new window gets the next free number (01, 02 …) in its title. Unchecked: sends to the selected window.</p></div>
+   <div class="actions"><span class="hint" id="hint"></span><button id="run" class="run" data-i18n="send">Send ↗</button></div><p id="result" role="status"></p></form></section>
+</div>
+
+<section id="usage" aria-labelledby="usage-title"><div class="head"><h2 id="usage-title" data-i18n="usageTitle">時間與訂閱額度百分比</h2><button type="button" class="ghost" id="usage-refresh" data-i18n="usageRefresh">更新記錄</button></div>
+ <p class="hint" id="usage-note" data-i18n="usageNote">帳戶層面的任務期間觀察，並非專案精確用量。經過時間包含等待，並非實際運算時間。百分比不變不代表零用量；不同視窗不可相加。</p>
+ <p class="hint" id="usage-project"></p><h3 data-i18n="top3Title">Top 3 · 觀察到的帳戶額度增幅</h3>
+ <p class="hint" id="quota-ranking-note" data-i18n="rankingNoteShort">按相同額度類型及視窗長度分組；每筆為單一視窗內的任務片段，不是任務精確成本。</p>
+ <div id="quota-top3"></div><h3 data-i18n="allRuns">完整任務記錄</h3><div class="tablewrap"><table id="usage-runs"></table></div></section>
+
+<section id="tokens" aria-labelledby="tokens-title"><div class="head"><h2 id="tokens-title" data-i18n="tokensTitle">Token records</h2><button type="button" class="ghost" id="tokens-refresh" data-i18n="tokensRefresh">Refresh tokens</button></div>
+ <p class="hint" id="tokens-note" data-i18n="tokensNote">Each agent's share of all recorded tokens (including cached input) in the last 7 days, across Codex and Claude. Time runs from an agent's first to last response, including waiting. Highlighted runs used over 2× that agent's usual total.</p>
+ <h3 data-i18n="ranking">Ranking</h3><div class="tablewrap"><table id="tokens-summary"></table></div>
+ <h3 data-i18n="recentRuns">Recent runs</h3><div class="tablewrap"><table id="tokens-runs"></table></div></section>
+</main>
+<script>
+const KEY={{ token|tojson }};
+const rolePolicy={{ roles|tojson }};
+const ENGINES={{ engines|tojson }};
+/* ---------- language: 中文 (default) / English, saved per browser ---------- */
+const LANG_KEY='astra-lang';
+let lang='zh';try{const s=localStorage.getItem(LANG_KEY);if(s==='en'||s==='zh')lang=s}catch{}
+const I18N={
+ en:{tagline:'Live workspace',docTitle:'2D Team · Live workspace',title:'Team workspace',intro:'Watch which agents are working right now and for which Coordinator, and send instructions to a Team Coordinator or one agent.',
+  liveTitle:'Live team board',connecting:'Connecting…',recentSteps:'Recent steps',
+  legend:'Green pulsing = working now · amber = waiting for another agent or you · red = blocked · grey = stale (no update for 30 min) · blue = done. The blue tag on a card shows which Coordinator the agent is working for; one agent can show a card for each Coordinator. Refreshes every 3 seconds.',
+  chooseWho:'Choose who to ask',wfLegend:'Workflow for this Coordinator (optional, tick one)',wfImage:'Image separation task',
+  wfImageHelp:'Image Generator makes 3 options → you pick (or ask for more) → you choose the output: layered for Affinity (Layer Designer, then Affinity Designer builds the .af in Claude) or editable SVG → Info Provider briefs the standards → separation with editable text.',
+  wfLogo:'Logo update task',
+  wfLogoHelp:'Excel Records reads your checklist (and any new Excel sheet) → Logo Filing files the SVG logos in class and sequence order → Excel Records updates status → you are asked whether you need a new logo output (total size, categories, logos per row) → Logo Agent adjusts it live in the HTML for your final check. You are asked for the checklist if none is recorded.',
+  yourRequest:'Your request',project:'Project',projectHelp:'Client project root. Agent records stay in its AI Agent Info folder.',saveIn:'Save in',saveInPh:'Optional output folder, e.g. D:\Clients\Project A\Output-1',saveInHelp:'Optional output folder for the finished files.',
+  attachments:'Attachments',drop:'＋ Choose files, drop them here, or paste an image',pasteHelp:'Paste a screenshot with Ctrl+V to preview and attach it. Click its preview to open it full-size.',
+  runWith:'Run with',currentWindow:'Current agent window',newWindow:'New window',
+  deliveryNote:'Checked: Send opens a new window. For the Team Coordinator each new window gets the next free number (01, 02 …) in its title. Unchecked: sends to the selected window.',
+  send:'Send ↗',toggle:'中文',toggleLabel:'切換到中文',
+  noWindow:'No open window · tick New window',hintNewCoord:'A new numbered Team Coordinator window opens when you send.',hintNew:e=>'A new '+e+' window opens when you send.',hintContinue:e=>'Continues in the selected '+e+' window.',affinityEngine:'Affinity Designer works only on Claude (needs Affinity MCP)',layerEngine:'Layer Designer runs on Codex by default (Claude also works).',imageSepEngine:'Image separation runs on Codex by default; the Affinity step hands off to Claude by itself.',affinityNoClaude:'This PC has no Claude Code: Layer Designer can still separate on Codex, but work inside the Affinity app (assembling, editing, saving) needs a Claude account, or do it by hand in Affinity.',engineMissing:e=>e+' is not installed on this PC. Choose the other engine.',
+  windowProject:p=>'Selected window project: '+p,openFull:n=>'Open full-size '+n,previewOf:n=>'Preview of '+n,previewErr:'Preview unavailable (file still attached)',remove:'Remove',removeLabel:n=>'Remove '+n,
+  noWindowSend:'No window is open for this choice. Tick New window, then Send.',saving:w=>'Saving instruction for '+w+'…',tooBig:'Upload exceeds the 512 MB limit. Split the batch and try again.',
+  failed:'Request failed.',queued:'Saved to the agent queue; receipt is not confirmed.',forWho:w=>'For '+w+' · Replies appear in its agent window.',savedIn:f=>'Saved in '+f,
+  checkProjectFail:'Could not check the project folder.',loadWindowsFail:'Could not load agent windows.',
+  justNow:'just now',minAgo:m=>m+' min ago',hAgo:h=>h+' h ago',
+  res_ok:'ok',res_fail:'fail',res_blocked:'blocked',res_pending:'pending',st_working:'Working',st_active:'Active',st_waiting:'Waiting',st_blocked:'Blocked',st_stale:'Stale',st_done:'Done',st_idle:'Idle',
+  wf_image_separation:'Image separation',wf_logo_update:'Logo update',wf_general:'General',
+  forCoord:n=>'for '+n,last:a=>'Last: '+a,coordNoStatus:'Window open · no status yet',noActivity:'No activity yet',step:s=>'step '+s,windowsOpen:n=>n+' window'+(n>1?'s':'')+' open',
+  noSteps:'No steps logged in the last 2 days.',working:n=>n+' working now · ',nobody:'Nobody working now · ',coordOpen:n=>n+' Coordinator window'+(n>1?'s':'')+' open · ',updated:t=>'updated '+t,offline:m=>'Live board offline: '+m,
+  coordName:n=>'Coordinator '+n,teamCoordName:n=>'Team Coordinator '+n,noRequest:'(no request)',
+  usageTitle:'Time and subscription allowance %',usageRefresh:'Refresh records',reading:'Reading…',
+  usageNote:'Account-level observations during each task, not exact project usage. Elapsed time includes waiting and is not compute time. An unchanged percentage does not mean zero usage; different windows cannot be added together.',
+  top3Title:'Top 3 · observed account allowance increases',rankingNoteShort:'Grouped by allowance type and window length; each row is a task segment within one window, not the exact task cost.',allRuns:'All task records',
+  missing:'No data',primary:'Primary',secondary:'Secondary',days:n=>n+' d',hours:n=>n+' h',minutes:n=>n+' min',unchanged:'Shown unchanged (not zero usage)',pp:n=>'+'+n+' percentage points',
+  rankingNote:t=>'Grouped by allowance type and window length; single-window segments, not exact task cost. Values across a reset are not added; segments with no data, a single snapshot or an unexplained drop are excluded. Up to three rows. Latest snapshot (Hong Kong): '+t,
+  noComparable:'No comparable increase data',tie:n=>' (tied, '+n+' rows)',
+  c_rank:'Rank',c_taskAgent:'Task / agent',c_obsPeriod:'Observation period (HK)',c_used:'Allowance used',c_change:'Increase',c_projEngine:'Project / platform',c_taskStart:'Task start (HK)',c_lastAct:'Last activity (HK)',
+  c_elapsed:'Elapsed (min, not compute time)',c_window:'Allowance window',c_snap:'Snapshot period (HK)',c_usedSub:'Subscription allowance used',c_delta:'Change',c_notes:'Notes',
+  noProject:'No project specified',projectLabel:p=>'Project: '+p,allAttributed:'All clearly attributed tasks',readFail:'Could not read records',
+  b_window:'New window / reset boundary',b_decrease:'Percentage dropped for an unknown reason; split into segments',b_single:'Only one snapshot; change cannot be calculated',b_reset:r=>'Scheduled reset: '+r,refreshedAt:t=>'Refresh records · '+t,
+  tokensTitle:'Token records',tokensRefresh:'Refresh tokens',tokensRefreshedAt:t=>'Refresh tokens · '+t,tokensReadFail:'Could not read token records.',
+  tokensNote:"Each agent's share of all recorded tokens (including cached input) in the last 7 days, across Codex and Claude. Time runs from an agent's first to last response, including waiting. Highlighted runs used over 2× that agent's usual total.",
+  ranking:'Ranking',recentRuns:'Recent runs',noUsage:'No usage found yet.',
+  t_rank:'Rank',t_agent:'Agent',t_usage:'Usage %',t_runs:'Runs',t_time:'Time (min)',t_date:'Date',t_engine:'Engine',t_calls:'Calls',t_cache:'Cache hit',t_request:'Request'},
+ zh:{tagline:'即時工作區',docTitle:'2D 團隊 · 即時工作區',title:'團隊工作區',intro:'在這裏看到哪些代理正在工作、替哪一個團隊統籌工作，並向團隊統籌或某一個代理發出指示。',
+  liveTitle:'團隊即時狀態板',connecting:'連線中…',recentSteps:'最近步驟',
+  legend:'綠色閃動 = 正在工作 · 橙色 = 等待另一個代理或你 · 紅色 = 受阻 · 灰色 = 過時（30 分鐘沒有更新）· 藍色 = 完成。卡片上的藍色標籤表示該代理正在替哪一個統籌工作；同一個代理可以為每個統籌各顯示一張卡片。每 3 秒自動更新。',
+  chooseWho:'揀邊個做',wfLegend:'這個統籌的工作流程（可選，只剔一個）',wfImage:'圖像分層任務',
+  wfImageHelp:'圖像生成做 3 個方案 → 你揀一個（或要求更多）→ 你揀輸出：Affinity 分層檔（分層設計師分層，再由 Affinity 設計師在 Claude 組合 .af）或可編輯 SVG（分層設計師）→ 資料管理員提供項目標準 → 分層，文字保持可編輯。',
+  wfLogo:'標誌更新任務',
+  wfLogoHelp:'Excel 記錄讀取你的清單（及任何新的 Excel 表）→ 標誌歸檔按類別和次序歸檔 SVG 標誌 → Excel 記錄更新狀態 → 問你是否需要新的標誌排版（總尺寸、類別、每行幾多個）→ 標誌排版在 HTML 即時調整，等你最後檢查。如果未有記錄清單，會先問你要。',
+  yourRequest:'你的要求',project:'項目資料夾',projectHelp:'客戶項目的根資料夾。代理的記錄會放在它的 AI Agent Info 資料夾。',saveIn:'儲存位置',saveInPh:'成品資料夾（可選），例如 D:\Clients\Project A\Output-1',saveInHelp:'成品檔案要存放的資料夾（可選）。',
+  attachments:'附件',drop:'＋ 選擇檔案、拖放到這裏，或貼上圖片',pasteHelp:'按 Ctrl+V 貼上截圖即可預覽及附上。按預覽圖可開啟原尺寸。',
+  runWith:'使用',currentWindow:'目前的代理視窗',newWindow:'新視窗',
+  deliveryNote:'剔選：按「傳送」會開一個新視窗。團隊統籌每個新視窗會在標題用下一個空置號碼（01、02 …）。不剔選：傳送到上面選中的視窗。',
+  send:'傳送 ↗',toggle:'English',toggleLabel:'Switch to English',
+  noWindow:'未有開啟的視窗 · 請剔選「新視窗」',hintNewCoord:'按「傳送」後會開一個有編號的團隊統籌新視窗。',hintNew:e=>'按「傳送」後會開一個新的 '+e+' 視窗。',hintContinue:e=>'會在選中的 '+e+' 視窗繼續。',affinityEngine:'Affinity 設計師只用 Claude（需要 Affinity MCP）',layerEngine:'分層設計師預設用 Codex（也可以用 Claude）。',imageSepEngine:'圖像分層預設用 Codex；Affinity 程式內的步驟會自動交給 Claude。',affinityNoClaude:'這部電腦沒有 Claude Code：分層設計師照樣可以用 Codex 分層；Affinity 程式內的組合、修改和儲存要用 Claude 帳戶，或你自己在 Affinity 手動做。',engineMissing:e=>'這部電腦沒有安裝 '+e+'，請揀另一個。',
+  windowProject:p=>'選中視窗的項目：'+p,openFull:n=>'開啟原尺寸 '+n,previewOf:n=>n+' 的預覽',previewErr:'無法預覽（檔案仍已附上）',remove:'移除',removeLabel:n=>'移除 '+n,
+  noWindowSend:'這個選擇未有開啟的視窗。請剔選「新視窗」，再按「傳送」。',saving:w=>'正在儲存給 '+w+' 的指示…',tooBig:'上載超過 512 MB 上限。請分批再試。',
+  failed:'要求失敗。',queued:'已存入代理佇列；未確認已收到。',forWho:w=>'交給 '+w+' · 回覆會在它的代理視窗出現。',savedIn:f=>'已儲存在 '+f,
+  checkProjectFail:'無法檢查項目資料夾。',loadWindowsFail:'無法載入代理視窗。',
+  justNow:'剛剛',minAgo:m=>m+' 分鐘前',hAgo:h=>h+' 小時前',
+  res_ok:'完成',res_fail:'失敗',res_blocked:'受阻',res_pending:'待續',st_working:'工作中',st_active:'活躍',st_waiting:'等待中',st_blocked:'受阻',st_stale:'過時',st_done:'完成',st_idle:'閒置',
+  wf_image_separation:'圖像分層',wf_logo_update:'標誌更新',wf_general:'一般',
+  forCoord:n=>'替 '+n,last:a=>'上一步：'+a,coordNoStatus:'視窗已開 · 未有狀態',noActivity:'暫無活動',step:s=>'步驟 '+s,windowsOpen:n=>n+' 個視窗開啟中',
+  noSteps:'過去 2 日沒有記錄步驟。',working:n=>n+' 個正在工作 · ',nobody:'暫時沒有代理工作 · ',coordOpen:n=>n+' 個統籌視窗開啟中 · ',updated:t=>'更新於 '+t,offline:m=>'即時狀態板離線：'+m,
+  coordName:n=>'統籌 '+n,teamCoordName:n=>'團隊統籌 '+n,noRequest:'（沒有要求）',
+  usageTitle:'時間與訂閱額度百分比',usageRefresh:'更新記錄',reading:'讀取中…',
+  usageNote:'帳戶層面的任務期間觀察，並非專案精確用量。經過時間包含等待，並非實際運算時間。百分比不變不代表零用量；不同視窗不可相加。',
+  top3Title:'Top 3 · 觀察到的帳戶額度增幅',rankingNoteShort:'按相同額度類型及視窗長度分組；每筆為單一視窗內的任務片段，不是任務精確成本。',allRuns:'完整任務記錄',
+  missing:'無資料',primary:'主要',secondary:'次要',days:n=>n+' 日',hours:n=>n+' 小時',minutes:n=>n+' 分鐘',unchanged:'顯示不變（非零用量）',pp:n=>'+'+n+' 個百分點',
+  rankingNote:t=>'按相同額度類型及視窗長度分組；單一視窗片段，不是任務精確成本。重設前後不相加；排除無資料、單一快照及不明下降片段。最多三筆。最新快照（香港）：'+t,
+  noComparable:'無可比較的增幅資料',tie:n=>'（同分 '+n+' 筆）',
+  c_rank:'排名',c_taskAgent:'任務 / 代理',c_obsPeriod:'觀察期間（香港）',c_used:'已用額度',c_change:'增幅',c_projEngine:'專案 / 平台',c_taskStart:'任務開始（香港）',c_lastAct:'最後活動（香港）',
+  c_elapsed:'經過時間（分鐘，非運算時間）',c_window:'額度視窗',c_snap:'快照期間（香港）',c_usedSub:'已用訂閱額度',c_delta:'變化',c_notes:'記錄說明',
+  noProject:'未指定專案',projectLabel:p=>'專案：'+p,allAttributed:'全部明確歸屬的任務',readFail:'未能讀取記錄',
+  b_window:'新視窗／重設邊界',b_decrease:'百分比下降，原因未明；已分段',b_single:'只有一個快照，無法計算變化',b_reset:r=>'預定重設：'+r,refreshedAt:t=>'更新記錄 · '+t,
+  tokensTitle:'Token 記錄',tokensRefresh:'更新 Token',tokensRefreshedAt:t=>'更新 Token · '+t,tokensReadFail:'無法讀取 Token 記錄。',
+  tokensNote:'過去 7 日每個代理佔全部已記錄 Token（包括快取輸入）的比例，包括 Codex 和 Claude。時間由代理第一個回覆計到最後一個回覆，包括等待時間。標示顏色的執行用量超過該代理平常總量的 2 倍。',
+  ranking:'排名',recentRuns:'最近執行',noUsage:'暫時未有用量記錄。',
+  t_rank:'排名',t_agent:'代理',t_usage:'用量 %',t_runs:'執行次數',t_time:'時間（分鐘）',t_date:'日期',t_engine:'平台',t_calls:'呼叫次數',t_cache:'快取命中',t_request:'要求'}
+};
+const t=(k,...a)=>{const v=(I18N[lang]&&k in I18N[lang])?I18N[lang][k]:I18N.en[k];return typeof v==='function'?v(...a):(v==null?k:v)};
+/* Server messages stay English in the code; show known ones in Chinese. */
+const MSG_ZH=[
+ [/^Request saved at (.+?)\. /,'要求已儲存在 $1。'],
+ [/^Nothing sent\. (.+?) belongs to (.+?)\. Use that project's path for this window, or explicitly choose New window for a different project\.$/,'沒有傳送。$1 屬於 $2。請在這個視窗使用該項目的路徑，或剔選「新視窗」處理另一個項目。'],
+ [/^(Project|Save in) must be an absolute Windows folder path, such as (.+)$/,(m,l,e)=>'「'+(l==='Project'?'項目資料夾':'儲存位置')+'」必須是完整的 Windows 資料夾路徑，例如 '+e],
+ [/^(Project|Save in) folder does not exist or is inaccessible\.$/,(m,l)=>'「'+(l==='Project'?'項目資料夾':'儲存位置')+'」不存在或無法存取。'],
+ [/^(Project|Save in) must point to a folder, not a file\.$/,(m,l)=>'「'+(l==='Project'?'項目資料夾':'儲存位置')+'」必須是資料夾，不是檔案。'],
+ ['Enter a project folder path.','請輸入項目資料夾路徑。'],
+ ['Could not check the project folder.','無法檢查項目資料夾。'],
+ ['Choose Codex or Claude to run the request.','請選擇用 Codex 或 Claude 執行。'],
+ ['Choose an agent and enter a request of up to 20,000 characters.','請選擇代理，並輸入不超過 20,000 字的要求。'],
+ ['The selected agent profile is missing from the team folder.','團隊資料夾內找不到所選代理的設定檔。'],
+ ['Unknown workflow. Tick Image separation or Logo update, or neither.','不明的工作流程。請剔選「圖像分層」或「標誌更新」，或兩個都不剔。'],
+ ['An attachment has a filename Windows cannot save. Rename it and try again.','有附件的檔名 Windows 不能儲存。請改名後再試。'],
+ ['Could not save the request and attachments. Check disk space and folder access.','無法儲存要求和附件。請檢查磁碟空間和資料夾權限。'],
+ ['Claude Code was not found. Open this team folder in the Claude app and use the saved request.','找不到 Claude Code。請在 Claude 應用程式打開這個團隊資料夾，使用已儲存的要求。'],
+ ['Codex CLI was not found. Open this team folder in Codex and use the saved request.','找不到 Codex CLI。請在 Codex 打開這個團隊資料夾，使用已儲存的要求。'],
+ ['Check New Agent, then click Send Instruction to open an agent window.','請剔選「新視窗」，再按「傳送」開啟代理視窗。'],
+ ['This agent session is unavailable. Check New Agent, then click Send Instruction.','這個代理視窗已不可用。請剔選「新視窗」，再按「傳送」。'],
+ ['Choose a session for this agent and engine.','請為這個代理和平台選擇一個視窗。'],
+ ['This agent window has closed. Check New Agent, then click Send Instruction.','這個代理視窗已關閉。請剔選「新視窗」，再按「傳送」。'],
+ ['This session belongs to another project. Check New Agent, then send for this project.','這個視窗屬於另一個項目。請剔選「新視窗」，再為這個項目傳送。'],
+ ['Agent CLI exited. Check New Agent, then click Send Instruction.','代理程式已結束。請剔選「新視窗」，再按「傳送」。'],
+ ['Agent stopped. Check New Agent, then click Send Instruction.','代理已停止。請剔選「新視窗」，再按「傳送」。'],
+ [/^Console delivery failed: (.+?)\. Check New Agent, then click Send Instruction\.$/,'傳送到視窗失敗：$1。請剔選「新視窗」，再按「傳送」。'],
+ ['Message saved but console delivery failed or timed out. Check the agent window before resending.','訊息已儲存，但傳送到視窗失敗或逾時。重新傳送前請先查看代理視窗。'],
+ ['Message saved but console delivery could not be confirmed. Do not resend until checking the agent window.','訊息已儲存，但未能確認已傳送到視窗。查看代理視窗前請勿重新傳送。'],
+ ['Saved to the agent launch queue; receipt has not been confirmed.','已存入代理啟動佇列；未確認已收到。'],
+ ['Sent to the selected Codex thread. No Enter is needed; it will process the message in its queue.','已傳送到選中的 Codex 對話。不用按 Enter；它會按佇列處理。'],
+ ['Queued in the active Codex window; it will respond after its current turn.','已排入正在工作的 Codex 視窗；它完成目前工作後會回應。'],
+ ['Submitted in the selected Codex window. Await its response there.','已在選中的 Codex 視窗提交。請在該視窗等待回覆。'],
+ ['The initial dashboard instruction has not been delivered yet.','第一個指示仍未送達。'],
+ ["Cannot identify this console's initial request. Nothing sent.",'無法辨認這個視窗的第一個要求。沒有傳送。'],
+ ['Cannot uniquely identify the selected Codex thread. Nothing sent; do not resend until checked.','無法確定選中的 Codex 對話。沒有傳送；檢查前請勿重新傳送。'],
+ [/^Codex did not confirm queuing the message\. Check the agent before resending\. ?/,'Codex 未確認已排入訊息。重新傳送前請先查看代理。'],
+ ['Cannot identify the Codex input prompt. Nothing typed; check its window.','無法辨認 Codex 的輸入位置。沒有輸入；請查看它的視窗。'],
+ ['Cannot attach to this agent console. Nothing sent.','無法連接這個代理視窗。沒有傳送。'],
+ ['Cannot read this agent console. Nothing sent.','無法讀取這個代理視窗。沒有傳送。'],
+ ['Cannot read the agent input state. Nothing sent.','無法讀取代理的輸入狀態。沒有傳送。'],
+ ['Nothing sent: the agent window already has an unsent draft. Finish or clear it in that window first.','沒有傳送：代理視窗已有未送出的草稿。請先在該視窗完成或清除。'],
+ ['The message did not appear in the input box. Nothing submitted; check the agent window.','訊息沒有出現在輸入框。沒有提交；請查看代理視窗。'],
+ ['Message remains in the agent input box; submission was not confirmed. Check that window before resending.','訊息仍在代理輸入框；未確認已提交。重新傳送前請先查看該視窗。'],
+ ['The selected Codex console is unavailable. Nothing sent.','選中的 Codex 視窗不可用。沒有傳送。'],
+ [/^Could not read quota observations: /,'無法讀取額度觀察記錄：'],[/^Could not read usage: /,'無法讀取用量：']
+];
+function trMsg(msg){if(lang!=='zh'||!msg)return msg;let out=String(msg);MSG_ZH.forEach(([a,b])=>{out=typeof a==='string'?out.split(a).join(b):out.replace(a,b)});return out}
+/* Agent ids and request values stay English; only the display text changes. */
+const profiles=[
+ ['coordinator','Team Coordinator','Runs the team · 01, 02 …','T','Team, for this project: [what you need]. Requirement: [size, wording, style].','Team'],
+ ['image_generator','Image Generator','Options & concepts','✦','Read my project information and references, then generate three option images in the same style using the confirmed wording and details.','Concept & standards'],
+ ['info_provider','Info Provider','Project standards & data updates','i','Update the project standards: [logo / font / text size / wording change]. Or: list the current standards for this project.','Concept & standards'],
+ ['affinity_designer','Affinity Designer','Native .af in Affinity (Claude)','◩','Assemble the attached layer package (layered PNGs and location.json) into a native layered .af in Affinity, add the ordinary text as editable text, keep the original logos and save it. Or, in the open Affinity document: [the change you need].','Production'],
+ ['layer_designer','Layer Designer','Layers, location.json & editable SVG','▤','Separate this concept into layers for Affinity (layered PNGs, location.json and the layer package, with ordinary text kept editable), or rebuild it as an editable SVG. Output: [layered for Affinity / editable SVG].','Production'],
+ ['logo_filing','Logo Filing','Logo filing only','◉','File these logos for this project following the checklist classes and sequence, and prepare verified evidence for Excel Records.','Logos & records'],
+ ['excel_records','Excel Records','Checklist & workbook updates','▦','Here is the new logo checklist: update the sequence and status, and list the filing adjustments for Logo Filing.','Logos & records'],
+ ['logo_agent','Logo Agent','Logo Layout Tool','L','Open the Logo Tool page so I can watch, then adjust the layout below through the existing launcher scripts. Logo folder: [paste folder path]. Change: [what you want]. Save and export SVG only when I say so.','Logos & records'],
+ ['consultant','Consultant','Logs, tokens & time','?','Which agents used the most tokens and time this week, what did each run do, and is anything unfinished or failed?','Support'],
+ ['agent_upgrade','Agent Upgrade','Roles & filing maintenance','⚙','Review the agent roles and allowed tools, or audit this named folder, organize its files and remove verified redundant copies.','Support']
+].filter(p=>rolePolicy[p[0]]);
+/* Chinese display: [name, subtitle, starter request, group, scope] */
+const ZH={
+ coordinator:['團隊統籌','帶領整隊 · 01、02 …','團隊，這個項目要：[你需要甚麼]。要求：[尺寸、文字、風格]。','團隊','為一個任務帶領整隊：按次序把每個代理作為子代理啟動、在代理之間傳遞檔案、更新每個代理的即時狀態，並在每個需要你決定的地方停下來問你。剔選工作流程時會執行「圖像分層」或「標誌更新」流程。可以同時開幾個統籌（01、02 …），每個負責一個任務。統籌自己不做製作工作。'],
+ image_generator:['圖像生成','方案及概念圖','請讀取我的項目資料和參考圖，然後用已確認的文字和細節，以同一風格生成三個方案圖。','概念與標準','根據這個項目已批准的參考和已確認的內容，生成及修改圖像概念。不負責 Affinity 組合、可編輯 SVG、贊助標誌歸檔、工作簿寫入或團隊維護。'],
+ info_provider:['資料管理員','項目標準及資料更新','請更新項目標準：[標誌／字型／字體大小／文字的改動]。或者：列出這個項目目前的標準。','概念與標準','在項目的 Information 資料夾記錄這個項目的標準（正式標誌、字型、字體大小及樣式、已確認文字、顏色、畫布尺寸），是唯一可以在那裏儲存的角色；在分層設計師、Affinity 設計師 和圖像生成開工前，告訴它們哪些元素要換成正式版本；按負責人的指示更新項目資料。不做設計、標誌歸檔、工作簿寫入或團隊維護。'],
+ affinity_designer:['Affinity 設計師','在 Affinity 組合 .af（Claude）','請把附件的分層檔（分層 PNG 及 location.json）在 Affinity 組合成原生分層 .af，一般文字用可編輯文字，保留原有標誌，然後儲存。或者，在已開的 Affinity 設計中：[你要的修改]。','製作','只在 Affinity 程式內工作（經 Affinity MCP，只用 Claude）：用分層設計師的分層檔組合原生 .af、修改已開的設計（包括客戶修改）、使用 Affinity 技能、儲存及匯出。不做圖像分層、可編輯 SVG、獨立概念圖、標誌收件、工作簿寫入或團隊維護。'],
+ layer_designer:['分層設計師','分層、location.json 及可編輯 SVG','請把這個概念分層給 Affinity 用（分層 PNG、location.json 及分層檔，一般文字保持可編輯），或重建成可編輯的 SVG。輸出：[Affinity 分層檔／可編輯 SVG]。','製作','圖像分層：分層 PNG、location.json、可編輯文字及分層檔，或可編輯 SVG。預設用 Codex。不做 Affinity 程式內的工作（組合、修改、儲存、匯出）、獨立概念圖、標誌收件、工作簿寫入或團隊維護。'],
+ logo_filing:['標誌歸檔','只負責標誌歸檔','請按清單的類別和次序，把這些標誌歸檔到這個項目，並為 Excel 記錄準備已核實的證明。','標誌與記錄','辨認、分類及歸檔收到的贊助／合作夥伴原始標誌，核實已儲存的檔案，並按清單次序及 Excel 記錄提供的調整清單，為 Excel 記錄準備證明。不寫入工作簿、不設計標誌、不做尺寸或排版製作、不做團隊維護。'],
+ excel_records:['Excel 記錄','清單及工作簿更新','這是新的標誌清單：請更新次序和狀態，並列出給標誌歸檔的調整清單。','標誌與記錄','根據收到的證明維護項目工作簿、清單連結及設計記錄。是標誌清單唯一的寫入者；收到新清單時會更新次序和狀態，並為標誌歸檔寫出調整清單。不歸檔贊助標誌、不做設計製作或團隊維護。'],
+ logo_agent:['標誌排版','標誌排版工具','請打開標誌排版工具頁面讓我觀看，然後用現有的啟動程式腳本調整以下排版。標誌資料夾：[貼上資料夾路徑]。改動：[你想要甚麼]。我說要儲存和匯出 SVG 時才做。','標誌與記錄','操作團隊的標誌排版工具（Logo Layout Tool）。每次開始時會先彈出工具頁面，讓你即時看到腳本調整。只在你明確要求時才儲存設定或匯出 SVG；你沒有要求就不會控制你的電腦畫面。也負責按要求更新這個工具的功能及測試。不做標誌收件、工作簿寫入、標誌設計、獨立設計、Affinity 原生製作、一般 SVG 重建或團隊維護。'],
+ consultant:['顧問','記錄、Token 及時間','本週哪些代理用了最多 Token 和時間？每次執行做了甚麼？有沒有未完成或失敗的工作？','支援','回答你有關任何代理的執行記錄、交接、項目記錄、決定、團隊記憶、Token 用量和所用時間的問題。只讀不改；只在你要求時更新它自己的記憶。不做製作，也不修改記錄、其他代理的記憶、決定、設定、價格、工作簿或客戶檔案。'],
+ agent_upgrade:['團隊維護','角色及檔案整理','請檢查代理角色和允許的工具，或審核這個指定資料夾、整理檔案，並刪除已核實的重複副本。','支援','維護這個團隊的角色設定、範圍及工具用途政策、控制台和啟動說明；在你要求維護時，審核及整理指定資料夾，並移除已核實的重複檔案。不做客戶設計、圖像生成、SVG 製作、贊助標誌收件或工作簿內容更新。']
+};
+const zh=(id,i)=>lang==='zh'&&ZH[id]?ZH[id][i]:null;
+const pName=p=>zh(p[0],0)||p[1],pSub=p=>zh(p[0],1)||p[2],pPrompt=p=>zh(p[0],2)||p[4],pGroup=p=>zh(p[0],3)||p[5];
+const scopeOf=id=>zh(id,4)||(rolePolicy[id]&&rolePolicy[id].scope)||'';
+const el=id=>document.getElementById(id);
+const nameOf=id=>{if(/^coordinator_\d+$/.test(id||''))return t('coordName',id.split('_')[1]);if(id==='coordinator'&&lang==='zh')return ZH.coordinator[0];return zh(id,0)||(rolePolicy[id]&&rolePolicy[id].name)||(RETIRED[id]&&RETIRED[id][lang==='zh'?0:1])||id||t('noRequest')};
+/* Retired role ids that still appear in old logs and usage records. */
+const RETIRED={svg_designer:['SVG 設計師（已併入分層設計師）','SVG Designer (merged into Layer Designer)']};
+const sessionName=s=>s.agent==='coordinator'&&s.number?t('teamCoordName',s.number):(lang==='zh'?nameOf(s.agent):s.name);
+function applyStatic(){
+ document.documentElement.lang=lang==='zh'?'zh-Hant-HK':'en';document.title=t('docTitle');
+ document.querySelectorAll('[data-i18n]').forEach(n=>{n.textContent=t(n.dataset.i18n)});
+ document.querySelectorAll('[data-i18n-ph]').forEach(n=>{n.placeholder=t(n.dataset.i18nPh)});
+ const b=el('lang-toggle');b.textContent=t('toggle');b.setAttribute('aria-label',t('toggleLabel'))}
+const sessionSelect=el('session'),newAgent=el('new-agent');
+const wfBoxes=[el('wf-image'),el('wf-logo')];
+const recentKey='astra-recent-project-paths';
+let recentProjects=[];
+try{const saved=JSON.parse(localStorage.getItem(recentKey)||'[]');if(Array.isArray(saved))recentProjects=saved.filter(p=>typeof p==='string'&&p.trim()).slice(0,12)}catch{}
+function renderRecent(){el('recent-project-paths').replaceChildren(...recentProjects.map(p=>new Option(p,p)))}
+function rememberProject(p){if(!p)return;recentProjects=[p,...recentProjects.filter(x=>x.toLowerCase()!==p.toLowerCase())].slice(0,12);try{localStorage.setItem(recentKey,JSON.stringify(recentProjects));localStorage.setItem('astra-watch-project',p)}catch{}renderRecent()}
+renderRecent();
+async function checkProject(p){if(!p)return '';const r=await fetch('/project-path/check',{method:'POST',headers:{'X-Astra-Key':{{ token|tojson }},'Content-Type':'application/json'},body:JSON.stringify({project_path:p})});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not check the project folder.');return d.project_path}
+let sessions=[],selectedSessions={},active=0,busy=false;
+try{selectedSessions=JSON.parse(localStorage.getItem('astra-sessions')||'{}')}catch{}
+let watched='';try{watched=localStorage.getItem('astra-watch-project')||''}catch{}
+const drafts=profiles.map(p=>({text:pPrompt(p),files:[],status:'',saveIn:'',projectPath:watched,projectEdited:false,newAgent:false,workflow:''}));
+function renderAgents(){
+ el('agents').replaceChildren();let group='';
+ profiles.forEach((p,i)=>{const [id,,,icon]=p;
+  if(pGroup(p)!==group){group=pGroup(p);const g=document.createElement('div');g.className='group';g.textContent=group;el('agents').append(g)}
+  const b=document.createElement('button');b.type='button';b.className='agent'+(id==='coordinator'?' team':'');
+  const s=document.createElement('span');s.className='symbol';s.textContent=icon;s.setAttribute('aria-hidden','true');
+  const box=document.createElement('span');const l=document.createElement('b');l.textContent=pName(p);const sm=document.createElement('small');sm.textContent=pSub(p);box.append(l,sm);b.append(s,box);
+  b.onclick=()=>{if(busy)return;saveDraft();active=i;defaultEngine();render()};b.dataset.index=i;el('agents').append(b)})}
+function saveDraft(){const d=drafts[active];d.text=el('brief').value;d.saveIn=el('save-in').value;d.projectPath=el('project-path').value}
+wfBoxes.forEach(box=>box.onchange=()=>{wfBoxes.forEach(o=>{if(o!==box)o.checked=false});drafts[active].workflow=box.checked?box.value:'';if(imageSepCodex())el('engine').value='codex';showEngine()});
+const engineName=()=>el('engine').value==='claude'?'Claude':'Codex';
+el('project-path').addEventListener('input',()=>{drafts[active].projectEdited=true});
+const sessionKey=()=>profiles[active][0]+':'+el('engine').value;
+function renderSessions(){const key=sessionKey();const m=sessions.filter(s=>s.agent===profiles[active][0]&&s.engine===el('engine').value);sessionSelect.replaceChildren();
+ if(!m.length)sessionSelect.add(new Option(t('noWindow'),''));
+ m.forEach(s=>sessionSelect.add(new Option(sessionName(s)+' · '+engineName()+' · '+s.id.slice(0,6),s.id)));
+ sessionSelect.disabled=busy||newAgent.checked;if(m.some(s=>s.id===selectedSessions[key]))sessionSelect.value=selectedSessions[key];
+ const chosen=m.find(s=>s.id===sessionSelect.value);const d=drafts[active];
+ if(!newAgent.checked&&chosen&&chosen.project_path&&!d.projectEdited){d.projectPath=chosen.project_path;el('project-path').value=d.projectPath}
+ el('project-path').title=chosen&&chosen.project_path?t('windowProject',chosen.project_path):'';
+ selectedSessions[key]=sessionSelect.value;try{localStorage.setItem('astra-sessions',JSON.stringify(selectedSessions))}catch{}}
+sessionSelect.onchange=()=>{drafts[active].projectEdited=false;const chosen=sessions.find(s=>s.id===sessionSelect.value);if(chosen&&chosen.project_path){drafts[active].projectPath=chosen.project_path;el('project-path').value=chosen.project_path}selectedSessions[sessionKey()]=sessionSelect.value;try{localStorage.setItem('astra-sessions',JSON.stringify(selectedSessions))}catch{}};
+async function refreshSessions(){const r=await fetch('/sessions');if(!r.ok)throw Error(t('loadWindowsFail'));sessions=(await r.json()).sessions;renderSessions()}
+// Affinity edits need Affinity's MCP server, which only Claude can use: selecting Affinity Designer switches to Claude (still changeable).
+const CLAUDE_FIRST=new Set(['affinity_designer']);
+// Round 11: Layer Designer (image separation) runs on Codex by default.
+const CODEX_FIRST=new Set(['layer_designer']);
+// Round 9: a PC may have only Claude or only Codex; never default to an engine that is not installed.
+const hasEngine=e=>!ENGINES||ENGINES[e]!==false;
+function installedDefault(){const e=el('engine').value;if(!hasEngine(e)){const other=e==='claude'?'codex':'claude';if(hasEngine(other))el('engine').value=other}}
+// Round 10b: the image separation workflow runs on Codex by default (its Affinity step hands off to Claude by itself).
+const imageSepCodex=()=>profiles[active][0]==='coordinator'&&drafts[active].workflow==='image_separation'&&hasEngine('codex');
+function defaultEngine(){if(CLAUDE_FIRST.has(profiles[active][0])&&hasEngine('claude'))el('engine').value='claude';if((CODEX_FIRST.has(profiles[active][0])||imageSepCodex())&&hasEngine('codex'))el('engine').value='codex';installedDefault()}
+function showEngine(){const coord=profiles[active][0]==='coordinator';el('engine-note').textContent=!hasEngine(el('engine').value)?t('engineMissing',engineName()):CLAUDE_FIRST.has(profiles[active][0])?(hasEngine('claude')?t('affinityEngine'):t('affinityNoClaude')):CODEX_FIRST.has(profiles[active][0])&&el('engine').value==='codex'?t('layerEngine'):imageSepCodex()&&el('engine').value==='codex'?(hasEngine('claude')?t('imageSepEngine'):t('affinityNoClaude')):'';el('hint').textContent=newAgent.checked?(coord?t('hintNewCoord'):t('hintNew',engineName())):t('hintContinue',engineName());renderSessions()}
+newAgent.onchange=()=>{drafts[active].newAgent=newAgent.checked;showEngine()};
+try{el('engine').value=localStorage.getItem('astra-engine')||'codex'}catch{}
+installedDefault();
+el('engine').onchange=()=>{try{localStorage.setItem('astra-engine',el('engine').value)}catch{}showEngine()};
+function render(){const d=drafts[active];const id=profiles[active][0];el('role-scope').textContent=scopeOf(id);
+ el('agents').querySelectorAll('.agent').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===active)));
+ el('workflows').hidden=id!=='coordinator';wfBoxes.forEach(b=>b.checked=b.value===d.workflow);
+ el('chosen').textContent=pName(profiles[active]);el('brief').value=d.text;el('save-in').value=d.saveIn;el('project-path').value=d.projectPath;el('result').textContent=d.status;newAgent.checked=d.newAgent;showFiles();showEngine()}
+let previewUrls=[];
+function clearPreviews(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[]}
+window.addEventListener('beforeunload',clearPreviews);
+function showFiles(){
+ clearPreviews();el('list').replaceChildren();
+ drafts[active].files.forEach((f,i)=>{
+  const li=document.createElement('li');const attachment=document.createElement('div');attachment.className='attachment';
+  if(f.type.startsWith('image/')){
+   const url=URL.createObjectURL(f);previewUrls.push(url);
+   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.className='preview-link';link.title=t('openFull',f.name);
+   const img=document.createElement('img');img.src=url;img.alt=t('previewOf',f.name);img.className='preview';
+   img.onerror=()=>{const note=document.createElement('span');note.className='preview-error';note.textContent=t('previewErr');link.replaceChildren(note)};
+   link.append(img);attachment.append(link);
+  }
+  const n=document.createElement('span');n.textContent=f.name;attachment.append(n);
+  const b=document.createElement('button');b.type='button';b.textContent=t('remove');b.setAttribute('aria-label',t('removeLabel',f.name));
+  b.onclick=()=>{if(!busy){drafts[active].files.splice(i,1);showFiles()}};
+  li.append(attachment,b);el('list').append(li);
+ })
+}
+function add(items){if(!busy){drafts[active].files.push(...items);showFiles()}}
+function clipboardImages(data){
+ const files=Array.from(data.files||[]).filter(f=>f.type.startsWith('image/'));
+ if(files.length)return files;
+ return Array.from(data.items||[]).filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean)
+}
+document.addEventListener('paste',e=>{if(busy||e.defaultPrevented||!e.clipboardData)return;const imgs=clipboardImages(e.clipboardData);if(!imgs.length)return;e.preventDefault();add(imgs)});
+el('drop').onclick=()=>el('files').click();el('files').onchange=e=>{add(e.target.files);e.target.value=''};
+el('drop').ondragover=e=>{e.preventDefault();el('drop').classList.add('over')};el('drop').ondragleave=()=>el('drop').classList.remove('over');el('drop').ondrop=e=>{e.preventDefault();el('drop').classList.remove('over');add(e.dataTransfer.files)};
+function lock(on){busy=on;['brief','save-in','project-path'].forEach(i=>el(i).readOnly=on);el('run').disabled=on;el('engine').disabled=on;newAgent.disabled=on;wfBoxes.forEach(b=>b.disabled=on);sessionSelect.disabled=on||newAgent.checked}
+el('job').onsubmit=async e=>{e.preventDefault();if(busy)return;if(!newAgent.checked&&!sessionSelect.value){el('result').textContent=t('noWindowSend');return}
+ const d=drafts[active];saveDraft();const who=pName(profiles[active]);const form=new FormData();form.set('session_id',sessionSelect.value);form.set('new_agent',String(newAgent.checked));form.set('agent',profiles[active][0]);form.set('engine',el('engine').value);form.set('request',d.text);form.set('save_in',d.saveIn);form.set('workflow',profiles[active][0]==='coordinator'?d.workflow:'');d.files.forEach(f=>form.append('files',f));
+ lock(true);el('result').textContent=t('saving',who);
+ try{const checked=await checkProject(d.projectPath.trim());d.projectPath=checked;el('project-path').value=checked;form.set('project_path',checked);
+  const r=await fetch('/requests',{method:'POST',headers:{'X-Astra-Key':KEY},body:form});if(r.status===413)throw Error(t('tooBig'));
+  const data=await r.json();if(!r.ok){if(newAgent.checked&&data.session_id){selectedSessions[sessionKey()]=data.session_id;d.newAgent=false;await refreshSessions()}throw Error(data.error||t('failed'))}
+  rememberProject(checked);selectedSessions[sessionKey()]=data.session_id;d.newAgent=false;await refreshSessions().catch(()=>{});
+  const shown=lang==='zh'?(profiles[active][0]==='coordinator'&&/(\d+)$/.test(data.name||'')?t('teamCoordName',data.name.match(/(\d+)$/)[1]):who):(data.name||who);
+  d.status=(data.delivery&&data.delivery.message?trMsg(data.delivery.message):t('queued'))+'\n'+t('forWho',shown)+'\n'+t('savedIn',data.folder);d.files=[];d.text=pPrompt(profiles[active]);d.workflow='';render();pollLive()}
+ catch(err){d.status=trMsg(err.message);el('result').textContent=d.status}finally{lock(false)}};
+
+/* ---------- live board ---------- */
+function ago(min){if(min==null)return '';if(min<1)return t('justNow');if(min<60)return t('minAgo',Math.round(min));return t('hAgo',Math.round(min/60))}
+function stepLabel(c,s){const zhSteps={image_separation:{options:'1 三個方案',pick:'2 負責人揀選（或要更多方案）',standards:'3 資料管理員提供標準',separation:'4 Affinity／SVG 分層',review:'5 負責人檢查'},logo_update:{checklist:'1 Excel 記錄讀取清單',filing:'2 標誌歸檔',readback:'3 Excel 記錄更新狀態',output:'4 標誌排版（標誌排版，即時 HTML）',review:'5 負責人在 HTML 最後檢查'}};
+ return lang==='zh'&&zhSteps[c.workflow]&&zhSteps[c.workflow][s.key]||s.label}
+function card(c){const d=document.createElement('div');d.className='card s-'+c.state+(c.coordinator?' coord':'');
+ const top=document.createElement('div');top.className='top';const dot=document.createElement('span');dot.className='dot';const n=document.createElement('span');n.textContent=nameOf(c.agent)||c.name;top.append(dot,n);
+ const st=document.createElement('span');st.className='state';st.textContent=I18N.en['st_'+c.state]?t('st_'+c.state):c.state;top.append(st);
+ d.append(top);if(c.by_name&&!c.coordinator){const f=document.createElement('span');f.className='for';f.textContent=t('forCoord',c.by?nameOf(c.by):c.by_name);d.append(f)}
+ const task=document.createElement('div');task.className='task';task.textContent=c.task||(c.last_event?t('last',c.last_event.act):(c.coordinator?t('coordNoStatus'):t('noActivity')));
+ const meta=document.createElement('div');meta.className='meta';const bits=[];if(c.workflow&&I18N.en['wf_'+c.workflow])bits.push(t('wf_'+c.workflow));if(c.stage)bits.push(t('step',c.stage));if(c.project)bits.push(c.project.split(/[\\/]/).pop());if(c.age_min!=null)bits.push(ago(c.age_min));if(c.windows)bits.push(t('windowsOpen',c.windows));meta.textContent=bits.join(' · ');
+ d.append(task,meta);
+ if(c.steps){const row=document.createElement('div');row.className='steps';c.steps.forEach(s=>{const x=document.createElement('span');x.className='step '+s.state;x.textContent=stepLabel(c,s);row.append(x)});d.append(row)}
+ return d}
+function renderFeed(feed){const ul=el('feed');ul.replaceChildren();if(!feed.length){const li=document.createElement('li');li.className='hint';li.textContent=t('noSteps');ul.append(li);return}
+ feed.forEach(f=>{const li=document.createElement('li');const tm=document.createElement('time');tm.textContent=(f.t||'').slice(5).replace('T',' ');const who=document.createElement('b');who.textContent=(nameOf(f.agent)||f.name)+' ';const act=document.createElement('span');act.textContent=f.act+' ';const res=document.createElement('span');res.className='r-'+f.result;res.textContent='('+(I18N.en['res_'+f.result]?t('res_'+f.result):f.result)+')';li.append(tm,who,act,res);ul.append(li)})}
+let polling=false;
+async function pollLive(){if(polling)return;polling=true;try{const r=await fetch('/live',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('status '+r.status);const data=await r.json();
+  el('cards').replaceChildren(...data.cards.map(card));renderFeed(data.feed);
+  const working=data.cards.filter(c=>c.state==='working').length;const coords=data.cards.filter(c=>c.coordinator&&c.windows).length;
+  el('live-updated').textContent=(working?t('working',working):t('nobody'))+(coords?t('coordOpen',coords):'')+t('updated',data.updated.slice(11))}
+ catch(err){el('live-updated').textContent=t('offline',err.message)}finally{polling=false}}
+el('project-path').addEventListener('change',()=>loadUsage());
+
+/* ---------- time and subscription observations (same as the 3D team) ---------- */
+const missing=()=>t('missing');
+const numLocale=()=>lang==='zh'?'zh-HK':'en-GB';
+const pct=n=>n==null?missing():Number(n).toLocaleString(numLocale(),{maximumFractionDigits:4})+'%';
+const span=m=>m%1440===0?t('days',m/1440):m%60===0?t('hours',m/60):t('minutes',m);
+const windowLabel=r=>r.slot==null?missing():(r.slot==='primary'?t('primary'):t('secondary'))+' · '+(r.window_minutes==null?missing():span(r.window_minutes))+(r.limit_id?' · '+r.limit_id:'');
+const quotaChange=r=>r.delta_pp==null?missing():r.delta_pp===0?t('unchanged'):t('pp',Number(r.delta_pp).toLocaleString(numLocale(),{maximumFractionDigits:4}));
+function fillTable(table,cols,rows,empty,rowClass){table.replaceChildren();const h=table.createTHead().insertRow();cols.forEach(([l,,num])=>{const th=document.createElement('th');th.textContent=l;if(num)th.className='num';h.append(th)});
+ const body=table.createTBody();if(!rows.length){const c=body.insertRow().insertCell();c.colSpan=cols.length;c.textContent=empty||missing();return}
+ rows.forEach(row=>{const tr=body.insertRow();if(rowClass)tr.className=rowClass(row);cols.forEach(([,v,num])=>{const td=tr.insertCell();const val=v(row);td.textContent=val==null?(empty?'':missing()):val;if(num)td.className='num'})})}
+let usageSequence=0;
+function renderTop3(data){const box=el('quota-top3');box.replaceChildren();
+ el('quota-ranking-note').textContent=t('rankingNote',data.observed_through||missing());
+ if(!data.top3_groups.length){box.textContent=t('noComparable');return}
+ data.top3_groups.forEach(group=>{const title=document.createElement('h4');title.textContent=windowLabel(group)+' / '+group.engine;box.append(title);
+ const wrap=document.createElement('div');wrap.className='tablewrap';const table=document.createElement('table');wrap.append(table);box.append(wrap);
+ fillTable(table,[[t('c_rank'),r=>r.rank+(r.tie_count>1?t('tie',r.tie_count):'')],[t('c_taskAgent'),r=>(r.task||r.request)+' / '+nameOf(r.agent)],[t('c_obsPeriod'),r=>r.observation_start+' → '+r.observation_end],[t('c_used'),r=>pct(r.used_start)+' → '+pct(r.used_end)],[t('c_change'),quotaChange]],group.rows)})}
+async function loadUsage(){const sequence=++usageSequence;const project=(el('project-path').value||'').trim();const b=el('usage-refresh');b.disabled=true;b.textContent=t('reading');
+ el('usage-project').textContent=project?t('projectLabel',project):t('allAttributed');
+ try{const r=await fetch('/usage'+(project?'?project='+encodeURIComponent(project):''),{cache:'no-store'});const data=await r.json();if(sequence!==usageSequence)return;if(!r.ok)throw Error(trMsg(data.error)||t('readFail'));
+  el('usage-note').textContent=lang==='zh'?data.note:t('usageNote');renderTop3(data);
+  fillTable(el('usage-runs'),[[t('c_taskAgent'),r=>(r.task||r.request)+' / '+nameOf(r.agent)],[t('c_projEngine'),r=>(r.project||t('noProject'))+' / '+r.engine],[t('c_taskStart'),r=>r.task_start],[t('c_lastAct'),r=>r.task_end],[t('c_elapsed'),r=>r.elapsed_minutes],[t('c_window'),windowLabel],[t('c_snap'),r=>r.observation_start?r.observation_start+' → '+r.observation_end:missing()],[t('c_usedSub'),r=>r.used_start==null?missing():pct(r.used_start)+' → '+pct(r.used_end)],[t('c_delta'),quotaChange],[t('c_notes'),r=>[r.boundary==='window_changed'?t('b_window'):r.boundary==='decrease_uncertain'?t('b_decrease'):'',r.status==='single_sample'?t('b_single'):'',r.reset_at?t('b_reset',r.reset_at):'',r.request].filter(Boolean).join(' · ')]],data.rows);
+  b.textContent=t('refreshedAt',data.updated.slice(11))}
+ catch(err){if(sequence===usageSequence){el('usage-note').textContent=err.message;b.textContent=t('usageRefresh')}}finally{if(sequence===usageSequence)b.disabled=false}}
+el('usage-refresh').onclick=loadUsage;
+setInterval(()=>{if(document.visibilityState==='visible')loadUsage()},60000);
+
+/* ---------- token records ---------- */
+const percent=n=>n==null?'':Number(n).toFixed(2)+'%';
+async function loadTokens(){const b=el('tokens-refresh');b.disabled=true;b.textContent=t('reading');
+ try{const r=await fetch('/usage/tokens',{cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(trMsg(data.error)||t('tokensReadFail'));
+  el('tokens-note').textContent=t('tokensNote');
+  fillTable(el('tokens-summary'),[[t('t_rank'),r=>r.rank,1],[t('t_agent'),r=>nameOf(r.agent)],[t('t_usage'),r=>percent(r.usage_pct),1],[t('t_runs'),r=>r.runs,1],[t('t_time'),r=>r.minutes,1]],data.ranking,t('noUsage'));
+  fillTable(el('tokens-runs'),[[t('t_date'),r=>r.date],[t('t_agent'),r=>nameOf(r.agent)],[t('t_engine'),r=>r.engine],[t('t_calls'),r=>r.calls,1],[t('t_time'),r=>r.minutes,1],[t('t_usage'),r=>percent(r.usage_pct),1],[t('t_cache'),r=>percent(r.cache_hit_pct),1],[t('t_request'),r=>r.request]],data.recent_runs.slice(0,25),t('noUsage'),r=>r.heavy?'heavy':'');
+  b.textContent=t('tokensRefreshedAt',data.updated.slice(11))}
+ catch(err){el('tokens-note').textContent=err.message;b.textContent=t('tokensRefresh')}finally{b.disabled=false}}
+el('tokens-refresh').onclick=loadTokens;
+
+/* ---------- language switch ---------- */
+function setLang(next){saveDraft();const before=lang;
+ drafts.forEach((d,i)=>{const p=profiles[i];lang=before;const oldPrompt=pPrompt(p);lang=next;if(d.text===oldPrompt)d.text=pPrompt(p)});
+ lang=next;try{localStorage.setItem(LANG_KEY,lang)}catch{}
+ applyStatic();renderAgents();render();pollLive();loadUsage();loadTokens()}
+el('lang-toggle').onclick=()=>setLang(lang==='zh'?'en':'zh');
+applyStatic();renderAgents();render();refreshSessions().catch(err=>{el('result').textContent=err.message});
+pollLive();setInterval(pollLive,3000);setInterval(()=>refreshSessions().catch(()=>{}),10000);
+window.addEventListener('focus',()=>pollLive());
+loadUsage();loadTokens();
+</script></body></html>

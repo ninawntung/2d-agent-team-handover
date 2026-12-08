@@ -1,0 +1,5 @@
+{
+  "_help": "PC-specific folders for this team. A relative value (like \"Logo Agent\") means a folder inside this team folder. %USERPROFILE% means your Windows user folder (for example C:/Users/<name>). After any change, open this folder in Claude or Codex and type 請幫我檢查設定.",
+  "logo_tool_root": "Logo Agent",
+  "affinity_skills": "Skills/Affinity"
+}

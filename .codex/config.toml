@@ -1,0 +1,11 @@
+model = "gpt-6-astra"
+model_reasoning_effort = "medium"
+
+[role_defaults.affinity_designer]
+model = "gpt-6-astra"
+
+[role_defaults.layer_designer]
+model = "gpt-6-astra"
+
+[role_defaults.image_generator]
+model = "gpt-6-astra"

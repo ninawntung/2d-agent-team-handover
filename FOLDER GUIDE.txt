@@ -1,0 +1,51 @@
+2D 團隊資料夾地圖 / ASTRA TEAM FOLDER GUIDE
+更新：2026-12-08，團隊維護（Agent Upgrade）為交接版本更新（第 9 輪）
+
+交接 SOP.html            負責人的中文操作說明（先讀這個）。
+START HERE.md            簡短入門。
+Open Dashboard.cmd       打開控制台（只支援 Windows）；請放在團隊根資料夾。
+SETUP.md                 第一次設定：在 Claude 或 Codex 打開本資料夾，輸入「請幫我完成第一次設定」，
+                         AI 照這個檔案裝好套件；有 Claude 時再裝 Affinity 技能並連接 Claude 與 Affinity；
+                         詳細記錄寫在 Logs\setup-check-日期.txt。
+Tools/                   維護人員用的後備工具：Setup Check.cmd（同一個檢查，雙擊執行）。平時不用。
+HANDOVER-MANIFEST.json   Current distribution inventory (relative paths, bytes and SHA-256; manifest excludes itself).
+AGENTS.md / CLAUDE.md    給 AI 的團隊規則；請放在根資料夾，修改請找團隊維護。
+Dashboard/               控制台程式、網頁範本、測試及維護工具
+                         （setup_check.py、requirements.txt、token_usage.py、consult_digest.py）。
+.codex/                  角色設定 (agents/*.toml)、角色政策 (role-policy.json)、
+                         Codex 設定 (config.toml) 及本機路徑 (local-paths.json；相對路徑 = 團隊資料夾內)。
+.agents/                 團隊技能。
+Memory/                  團隊記憶：MEMORY.md 索引 + 每項一個檔案。不放客戶資料。
+Logo Agent/              標誌排版工具（logo-layout-tool.html、Open Logo Tool.vbs、runtime/node.exe 及程式）。
+                         第一次開啟時自動建立 .local/（工具狀態，可保留）。不含客戶標誌。
+Skills/Affinity/         Affinity 技能（每個資料夾一個 SKILL.md）；有 Claude 時，第一次設定會安裝到
+                         %USERPROFILE%\.claude\skills（Mac：~/.claude/skills）。
+Installers/              Python 3.11.9 官方安裝程式、wheels/（離線 Python 套件）及 README.txt（官方連結）。
+
+第一次使用時自動建立（交接時不包括，屬於每部電腦自己的記錄）：
+Requests/                每次從控制台送出的要求、附件、輸出及記錄
+                         （log.jsonl、handoff.md、usage.json）。
+Live/                    即時狀態板的目前狀態。
+.agent-sessions/         代理視窗的連線資料；視窗關閉後也請保留。
+Logs/                    沒有要求資料夾時的記錄，按月份存放；usage.csv 及 quota-cache
+                         會在每次更新用量時重建（可以刪除）。
+Archive/                 舊記錄及備份。超過 60 日的 Logs 月份資料夾可移到 Archive/Logs/。
+
+工作規則
+客戶設計和工作簿放在各自的客戶項目資料夾。控制台的「項目資料夾」指向那裏，
+「儲存位置」決定成品存放位置；兩者都不會更改已登記的清單。
+每個項目的 decisions.md、project-log.md 和 project-index.json 放在
+<項目資料夾>/AI Agent Info/；項目標準放在 <項目資料夾>/Information/（只有資料管理員寫入）。
+不要在團隊資料夾內建立 projects/ 資料夾。
+
+Requests 內的路徑請保持不變，舊要求和對話可能會引用它們。
+備份放在 Archive/Backups/<日期>-<用途>/；已核實的重複檔案放 Archive/Quarantine/<日期>/，
+並附路徑及 hash 清單。__pycache__ 是 Python 暫存，可以刪除。
+沒有設定任何自動清理或維護排程。
+
+GitHub distribution notes
+.gitignore excludes generated sessions, logs, uploads, caches and internal production records.
+Keep the bundled Node runtime and offline Python installer/wheels: the launch and setup instructions depend on them.
+The largest file is Logo Agent/runtime/node.exe (93,580,104 bytes); plan binary storage before publishing.
+Do not add account credentials, personal machine paths or client project files.
+The bundled .codex/local-paths.json contains required relative defaults, not credentials.

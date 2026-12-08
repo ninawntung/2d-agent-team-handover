@@ -1,0 +1,36 @@
+# Per-computer sessions, requests, attachments and agent history
+/Requests/
+/Live/
+/.agent-sessions/
+/Logs/
+/Archive/
+/Backups/
+
+# Internal production references and comparison previews (not distribution assets)
+/AI Agent Info/
+/Information/
+/Preview Support/
+/section-5-colour-options.html
+
+# Local Logo Tool state and uploaded client assets
+/Logo Agent/.local/
+
+# Generated Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local secrets and OS/editor residue
+.env
+.env.*
+!.env.example
+/.codex/auth.json
+/.claude/settings.local.json
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Keep bundled runtime, offline installers, tests, skills and relative local-path defaults.
