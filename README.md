@@ -4,7 +4,7 @@ A local design workspace with nine specialist agents and a Team Coordinator for 
 
 本機設計工作平台，設有九個專責代理及團隊統籌，協助管理項目標準、圖像分層、標誌歸檔及 Excel 記錄。支援 Windows，並附 macOS 預覽版啟動程式；創作方向、視覺檢查及最後發佈由你決定。
 
-**[Browse the SOP / 瀏覽操作說明](https://ninawntung.github.io/2d-agent-team-handover/)** · **[Open Logo Layout Tool / 線上開啟標誌排版工具](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-tool.html)** · **[Logo guide online / 線上標誌教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)** · **[Download ZIP / 下載完整套件](https://github.com/ninawntung/2d-agent-team-handover/archive/refs/heads/main.zip)**
+**[Browse the SOP / 瀏覽操作說明](https://ninawntung.github.io/2d-agent-team-handover/)** · **[Download ZIP / 下載完整套件](https://github.com/ninawntung/2d-agent-team-handover/archive/refs/heads/main.zip)**
 
 The website provides the SOP, tutorial and a manual browser version of the Logo Layout Tool. The dashboard, agent-controlled Logo Layout Tool and native applications run on your own computer. The dashboard supports **繁體中文 / English**; the detailed SOP is in Traditional Chinese.
 
@@ -88,6 +88,6 @@ The website publishes only `docs/`. Download the full ZIP for local use; browsin
 
 **[Open online / 線上開啟：標誌更新流程詳細教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)** — 工作卡 4 的六個步驟，加上真正標誌排版工具的 14 步示範（虛構示例標誌），每步有手動操作及代理指示；示範不會儲存或更改任何檔案。 The six steps of job card 4 plus a 14-step demo of the real Logo Layout Tool with fictional sample logos, manual controls and agent prompts; the demo saves and changes nothing.
 
-**[logo-layout-guide.html — open online / 線上開啟](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)**
+**[Open Logo Layout Tool / 線上開啟標誌排版工具](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-tool.html)** · **[Logo guide online / 線上標誌教學](https://ninawntung.github.io/2d-agent-team-handover/logo-layout-guide.html)**
 
 Offline: download and extract the complete package, then open `logo-layout-guide.html` in your browser. 離線使用：下載並解壓完整套件，再以瀏覽器開啟 `logo-layout-guide.html`。
