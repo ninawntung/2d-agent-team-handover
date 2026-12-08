@@ -1,12 +1,12 @@
 {
   "schema": "handover-distribution-inventory-v1",
-  "updated": "2026-12-08T14:28:22",
+  "updated": "2026-12-08T14:34:34",
   "purpose": "Current clean distribution inventory; historical preparation records are retained outside the deliverable.",
   "inventory_excludes": [
     "HANDOVER-MANIFEST.json (self hash would be recursive)"
   ],
   "file_count_excluding_manifest": 120,
-  "bytes_excluding_manifest": 128600663,
+  "bytes_excluding_manifest": 128602949,
   "excluded_runtime_and_development": [
     "Requests",
     "Live",
@@ -620,13 +620,13 @@
     },
     {
       "path": "docs/index.html",
-      "bytes": 110636,
-      "sha256": "6ba63535f3137f158ba605892cda6edabd16765f1f395493d2e074df435526bc"
+      "bytes": 111779,
+      "sha256": "5914988e20976b3ed7c591b314a20acefc33bf82cd2b8812f48f326611290093"
     },
     {
       "path": "交接 SOP.html",
-      "bytes": 110211,
-      "sha256": "a465be890dbe3ac535b69b84362cef45391eac89f9199e98639f3bbdcfd153f6"
+      "bytes": 111354,
+      "sha256": "d1d32e8f88c620327f4029e228a416d785d4bacf1dd6199a2e09e5306e493d40"
     }
   ]
 }
